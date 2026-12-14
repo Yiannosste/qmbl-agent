@@ -14,7 +14,7 @@ state:
   entry_point: null
   build: null
   kernel: null
-  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/COMMIT_SHA_TO_FILL"
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/42dc89b8d875048cccecc51de44d375568b9b05a"
   checkpoint_url: "CHECKPOINT_URL_TO_FILL"
   checkpoint_sha256: "9f6ff88609e8e3ce242d68a3985a74ca4c21a9ee795b0de28230a22501902aa7"
   licence: "Apache-2.0"
