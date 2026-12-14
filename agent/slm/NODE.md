@@ -21,3 +21,9 @@ it, so the runs share 60 GB.
 
 `skill`, `sh`, `start`, `tail`, `stop`, `wait`, `note`, `finish`. One tool call per turn. Read a skill before
 you use what it covers.
+
+## Shared node
+
+Other runs may use the same GPU. Stay inside your folder. Never stop a process you did not start. Begin every
+run name with `slm_`, so your files do not mix with theirs. Check free memory with `nvidia-smi` before you
+start a run.

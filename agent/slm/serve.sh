@@ -4,9 +4,9 @@
 set -e
 MODEL=$1; FRAC=${2:-0.25}
 pip install -q uv
-uv venv -q --python 3.12 /tmp/vllm-env
+[ -d /tmp/vllm-env ] || uv venv -q --python 3.12 /tmp/vllm-env
 uv pip install -q --python /tmp/vllm-env/bin/python vllm
-nohup /tmp/vllm-env/bin/vllm serve "$MODEL" --port 8000 --gpu-memory-utilization $FRAC --max-model-len ${CTX:-32768} \
+pgrep -f "vllm serve" > /dev/null || nohup /tmp/vllm-env/bin/vllm serve "$MODEL" --port 8000 --gpu-memory-utilization $FRAC --max-model-len ${CTX:-32768} \
   --enable-auto-tool-choice --tool-call-parser ${TOOL_PARSER:-hermes} > vllm.log 2>&1 &
 for i in $(seq 1 180); do
   curl -sf localhost:8000/v1/models > /dev/null && { echo "model is up after $((i * 10)) s"; exit 0; }
