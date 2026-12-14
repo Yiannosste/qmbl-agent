@@ -249,6 +249,31 @@ while meta["steps"] < a.max_steps and time.time() - meta["t0"] < a.hours * 3600:
 
 meta["ended"] = time.time()
 meta_f.write_text(json.dumps(meta))
-(S / "report.md").write_text(report or "No report: the run hit its step or time limit.\n")
+
+
+def facts():
+    """What the files say, whatever the model wrote: one line per run folder, from measure.json (the state's
+    own energy) and entry.json (the verifier's verdict). No entry.json means the run was never verified."""
+    rows = []
+    for d in sorted(Path(".").glob("out_*")):
+        row = {"run": d.name[4:], "own_energy_per_site": None, "verifier": "not verified"}
+        try:
+            row["own_energy_per_site"] = json.loads((d / "measure.json").read_text())["energy_per_site"]
+        except Exception:
+            pass
+        try:
+            e = json.loads((d / "entry.json").read_text())
+            row["verifier"] = {k: e.get(k) for k in ("energy_per_site", "sigma_per_site", "verified", "new_record")}
+        except Exception:
+            pass
+        rows.append(row)
+    return rows
+
+
+rows = facts()
+(S / "results.json").write_text(json.dumps(rows, indent=1))
+report = (report or "No report: the run hit its step or time limit.") + "\n\n## Checked against the files\n"
+report += "\n".join(f"- {r['run']}: own estimate {r['own_energy_per_site']}, verifier: {r['verifier']}" for r in rows) or "- no runs"
+(S / "report.md").write_text(report + "\n")
 sync()
 print("[loop] done.", json.dumps(meta), flush=True)
