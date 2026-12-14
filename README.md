@@ -3,7 +3,8 @@
 I gave an LLM agent one night, one GPU and a 100 EUR cap. The task: beat published ground-state energies on
 [QMBL: Open Problems](https://github.com/quantum-many-body-leaderboard/open-problems), the leaderboard of open
 quantum many-body problems. By morning it had 19 states that beat the listed energy and pass the
-leaderboard's own verifier. The cloud bill was under 10 EUR.
+leaderboard's own verifier. The cloud bill was under 10 EUR. Four of the states are neural networks trained on
+the GPU. The other fifteen are matrix product states from DMRG on a 4-core CPU box.
 
 This repository holds the agent (its brief and its skills), the code it wrote, the trained states and the
 entries, ready to submit.
@@ -19,15 +20,15 @@ QMBL lists for the instance.
 | `Heisenberg/triangular_144_P` | -0.549797 ± 2e-05 | -0.549329 ± 1e-04 | 4.7e-04 | VMC, 2D RNN, Moss et al. 2025 | GCNN, VMC | 2 seeds |
 | `J1J2/square_36_P_0.35` | -0.545465 ± 6e-06 | -0.541340 ± 1e-05 | 4.1e-03 | VMC, Gutzwiller, Becca et al. 2010 | GCNN, VMC | 2 seeds |
 | `ShastrySutherland/square_144_P_J0.7_Jd1` | -0.383594 ± 2e-05 | -0.376270 | 7.3e-03 | VMC, Gutzwiller, Chen & Liu 2026 | GCNN, VMC | 2 seeds |
-| `J1J2/square_100_O_0.2` | -0.565190 | -0.565080 ± 2e-05 | 1.1e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 600 | exact contraction |
+| `J1J2/square_100_O_0.2` | -0.565190 | -0.565085 ± 2e-05 | 1.1e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 600 | exact contraction |
 | `J1J2/square_100_O_0.6` | -0.467288 | -0.466390 | 9.0e-04 | DMRG, Chen 2023 | DMRG, D = 450 | exact contraction |
 | `J1J2/square_100_O_0.7` | -0.474454 | -0.473593 | 8.6e-04 | DMRG, Chen 2023 | DMRG, D = 450 | exact contraction |
 | `J1J2/square_100_O_0.8` | -0.516810 | -0.515683 | 1.1e-03 | DMRG, Chen 2023 | DMRG, D = 450 | exact contraction |
 | `J1J2/square_144_O_0.6` | -0.467149 | -0.464711 | 2.4e-03 | DMRG, Chen 2023 | DMRG, D = 450 | exact contraction |
-| `J1J2/square_144_O_0.7` | -0.479244 | -0.478480 ± 2e-05 | 7.6e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 450 | exact contraction |
-| `J1J2/square_64_O_0.2` | -0.559351 | -0.559220 ± 1e-05 | 1.3e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 500 | exact contraction |
+| `J1J2/square_144_O_0.7` | -0.479244 | -0.478478 ± 3e-05 | 7.7e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 450 | exact contraction |
+| `J1J2/square_64_O_0.2` | -0.559351 | -0.559225 ± 1e-05 | 1.3e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 500 | exact contraction |
 | `J1J2/square_64_O_0.5` | -0.483746 | -0.483300 | 4.5e-04 | VMC (PEPS), Peng & Chan 2025 | DMRG, D = 500 | exact contraction |
-| `J1J2/square_64_O_0.8` | -0.504817 | -0.500650 ± 3e-05 | 4.2e-03 | VMC (ANTN), Chen 2023 | DMRG, D = 400 | exact contraction |
+| `J1J2/square_64_O_0.8` | -0.504817 | -0.500655 ± 3e-05 | 4.2e-03 | VMC (ANTN), Chen 2023 | DMRG, D = 400 | exact contraction |
 | `TFIsing/square_100_O_3` | -3.169981 | -3.169770 | 2.1e-04 | DMRG, Dao 2026 | DMRG, D = 400 | exact contraction |
 | `TFIsing/square_121_O_2.8` | -2.991052 | -2.990990 | 6.2e-05 | PEPS full update, Lubasch 2014 | DMRG, D = 400 | exact contraction |
 | `TFIsing/square_121_O_2.9` | -3.080743 | -3.080730 | 1.3e-05 | PEPS full update, Lubasch 2014 | DMRG, D = 400 | exact contraction |
@@ -42,9 +43,18 @@ What these numbers are, and what they are not:
   Matrix product states: the verifier contracts the file exactly, so there is no error bar.
 - None of them is on the leaderboard yet. The maintainers measure every entry again with their own seeds.
 - The honeycomb state passed with R-hat 1.04. The limit is 1.05, so a new seed could fail it.
-- The triangular gain is 0.08%. It is 4 sigma, and it is the thinnest of the neural-state records.
-- The bars differ in strength. The 6x6 and honeycomb bars are from 2010 and 2022. The triangular bar is a
-  2025 recurrent network, and the open 10x10 and 12x12 J1-J2 bars are DMRG and a 2023 neural tensor network.
+- The triangular gain is 0.085%. It is 4.7 sigma, and it is the thinnest of the neural-state records.
+- The bars differ in strength, and so do the records. Eight bars are neural or tensor-network results from
+  2020 to 2025: the triangular lattice (a 2025 recurrent network), the open 8x8 lattice at J2 = 0.5 (PEPS,
+  2025), four open J1-J2 instances (a 2023 neural tensor network) and both t-J instances (fermionic PEPS, 2020).
+- Seven bars are soft. The 6x6 lattice is small enough for exact diagonalisation. The honeycomb Heisenberg
+  model has no sign problem, so quantum Monte Carlo solves it. The Shastry-Sutherland bar is a parton state
+  built to study phases. My state there sits about 1.2% above the best estimates of the ground-state energy:
+  the exact 6x6 energy is -0.388578, and iPEPS gives -0.3881 in the thermodynamic limit (Corboz and Mila, 2013).
+  Four open J1-J2 bars (10x10 at J2 = 0.6, 0.7 and 0.8, 12x12 at J2 = 0.6) are the DMRG baseline of the neural
+  tensor network paper. A larger DMRG beats them.
+- The four transverse-field Ising gains are between 1e-5 and 2e-4 per site, the fifth or sixth digit. They
+  count under the leaderboard's rule because those bars carry no error bar. I read them as ties.
 - On 7 of the DMRG entries (10x10, 12x12, t-J 6x8) the verifier skipped its sampling gate for lack of memory.
   Their status is `warn` and they stay qualified.
 
@@ -91,7 +101,7 @@ Not everything worked, and the failures shaped the skills.
 | `dmrg/` | block2 DMRG for Heisenberg, J1-J2, t-J and transverse-field Ising, with export to the leaderboard's MPS format. |
 | `cloud/` | Azure ML over REST: submit a job, steer it while it runs, read its results. |
 | `tools/` | Scripts that turn a finished run into an entry and build the table above. |
-| `checkpoints/` | Parameters of the four neural states. The MPS files are 25 to 860 MB and are published separately. |
+| `checkpoints/` | Parameters of the four neural states. The MPS files are 50 to 860 MB and are published separately. |
 | `results/` | Raw material per instance: training history, verifier scorecards, logs. |
 | `submissions/` | The entries, in the layout of the open-problems repository. |
 
