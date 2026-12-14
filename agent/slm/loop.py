@@ -158,12 +158,16 @@ def ask(msgs):
                                           "api-key": a.key})
     for attempt in range(5):
         try:
-            r = json.loads(urllib.request.urlopen(req, timeout=600).read())
+            t = time.time()
+            r = json.loads(urllib.request.urlopen(req, timeout=300).read())
+            if time.time() - t > 60:
+                print(f"[loop] slow model call: {time.time() - t:.0f} s", flush=True)
             u = r.get("usage", {})
             meta["tokens_in"] += u.get("prompt_tokens", 0); meta["tokens_out"] += u.get("completion_tokens", 0)
             return r["choices"][0]["message"]
         except Exception as err:
-            print(f"[loop] model call failed: {err}", flush=True)
+            detail = err.read().decode(errors="replace")[:300] if hasattr(err, "read") else ""
+            print(f"[loop] model call failed: {err} {detail}", flush=True)
             time.sleep(15 * (attempt + 1))
     raise SystemExit("model endpoint is gone")
 

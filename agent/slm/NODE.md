@@ -1,7 +1,7 @@
 # On the node
 
-You run on the GPU node itself, next to your own training runs. One A100 with 80 GB. You hold about 20 GB of
-it, so the runs share 60 GB.
+You run on the GPU node itself, next to your own training runs. One A100 with 80 GB, shared with
+other work.
 
 ## What changes from the brief
 
