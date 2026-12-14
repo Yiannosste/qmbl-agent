@@ -2,7 +2,7 @@ system: "GCNN with sign-rule prefactor (QMBL agent)"
 team: "yiannosste"
 contact: "https://github.com/Yiannosste"
 ai_involvement: "ai"
-ai_model: "AI_MODEL_TO_FILL"
+ai_model: "Claude Fable 5.2"
 harness: "Claude Code"
 instance: "J1J2/square_36_P_0.35"
 energy_per_site: -0.54545561

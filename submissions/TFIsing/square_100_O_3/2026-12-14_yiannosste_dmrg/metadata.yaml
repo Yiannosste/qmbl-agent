@@ -2,7 +2,7 @@ system: "DMRG matrix product state (QMBL agent)"
 team: "yiannosste"
 contact: "https://github.com/Yiannosste"
 ai_involvement: "ai"
-ai_model: "AI_MODEL_TO_FILL"
+ai_model: "Claude Fable 5.2"
 harness: "Claude Code"
 instance: "TFIsing/square_100_O_3"
 energy_per_site: -3.1699813623
