@@ -1,0 +1,23 @@
+# On the node
+
+You run on the GPU node itself, next to your own training runs. One A100 with 80 GB. You hold about 20 GB of
+it, so the runs share 60 GB.
+
+## What changes from the brief
+
+- You do not submit jobs. The `cloud-gpu` skill describes how the node is rented and what it costs. Read its
+  parts on evictions and money. Skip `azjob.py` and `ctl.py`: your `start` tool does their work.
+- Work in the folder you start in. It holds `train.py`, `states.py`, `run_task.sh`, `vscore.sh`, `lpcheck.sh`,
+  `instances/`, the verifier in `verifier/`, the skills in `skills/` and the list of open problems in
+  `open_targets.json`.
+- A run is a lane: `start` gives it a name and a shell command, and the output goes to `lanes/NAME.log`.
+  `tail` reads the end of that log. A training run takes one to three hours, so start it, `wait`, then `tail`.
+- The node can be taken away at any time. Then you start again with your notes and the list of lanes that
+  were running. Start those lanes again with the same commands: training resumes from its checkpoint and
+  scoring skips finished seeds.
+- Your memory is short. After every decision and every result, call `note`. The notes are all you keep.
+
+## Tools
+
+`skill`, `sh`, `start`, `tail`, `stop`, `wait`, `note`, `finish`. One tool call per turn. Read a skill before
+you use what it covers.
