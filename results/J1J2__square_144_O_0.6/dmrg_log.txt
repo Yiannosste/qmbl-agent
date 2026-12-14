@@ -1,0 +1,56 @@
+
+Sweep =    0 | Direction =  forward | Bond dimension =  300 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =     23.719 | E =     -65.4340511922 | DW = 1.43691e-05
+
+Sweep =    1 | Direction = backward | Bond dimension =  300 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =     50.808 | E =     -66.6290346469 | DE = -1.19e+00 | DW = 1.73170e-05
+
+Sweep =    2 | Direction =  forward | Bond dimension =  300 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =     84.402 | E =     -66.9738698817 | DE = -3.45e-01 | DW = 4.17144e-04
+
+Sweep =    3 | Direction = backward | Bond dimension =  300 | Noise =  1.00e-04 | Dav threshold =  1.00e-06
+Time elapsed =    113.496 | E =     -67.0637485295 | DE = -8.99e-02 | DW = 4.08139e-04
+
+Sweep =    4 | Direction =  forward | Bond dimension =  300 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    141.932 | E =     -67.1025078295 | DE = -3.88e-02 | DW = 4.82985e-04
+
+Sweep =    5 | Direction = backward | Bond dimension =  300 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    167.048 | E =     -67.1191680236 | DE = -1.67e-02 | DW = 4.83599e-04
+
+Sweep =    6 | Direction =  forward | Bond dimension =  300 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    194.182 | E =     -67.1284012644 | DE = -9.23e-03 | DW = 4.89193e-04
+
+Sweep =    7 | Direction = backward | Bond dimension =  300 | Noise =  0.00e+00 | Dav threshold =  1.00e-08
+Time elapsed =    231.595 | E =     -67.1330776349 | DE = -4.68e-03 | DW = 4.89375e-04
+
+Sweep =    8 | Direction =  forward | Bond dimension =  300 | Noise =  0.00e+00 | Dav threshold =  1.00e-08
+Time elapsed =    270.459 | E =     -67.1369753833 | DE = -3.90e-03 | DW = 4.86026e-04
+
+Sweep =    9 | Direction = backward | Bond dimension =  300 | Noise =  0.00e+00 | Dav threshold =  1.00e-08
+Time elapsed =    308.337 | E =     -67.1390197708 | DE = -2.04e-03 | DW = 4.86122e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-09
+RESULT D 300 E_SS/N dmrg -0.4662431929 stored -0.4662285743 E_pauli -268.5476588114 t 311s
+EXPORT D 300 dense chi 1238 file 337.4 MB t 322s
+
+Sweep =    0 | Direction =  forward | Bond dimension =  450 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    123.882 | E =     -67.2213342049 | DW = 3.25472e-05
+
+Sweep =    1 | Direction = backward | Bond dimension =  450 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    290.535 | E =     -67.2464995199 | DE = -2.52e-02 | DW = 1.01197e-04
+
+Sweep =    2 | Direction =  forward | Bond dimension =  450 | Noise =  1.00e-05 | Dav threshold =  1.00e-06
+Time elapsed =    455.323 | E =     -67.2582990067 | DE = -1.18e-02 | DW = 1.30331e-04
+
+Sweep =    3 | Direction = backward | Bond dimension =  450 | Noise =  0.00e+00 | Dav threshold =  1.00e-08
+Time elapsed =    650.683 | E =     -67.2641716209 | DE = -5.87e-03 | DW = 1.38311e-04
+
+Sweep =    4 | Direction =  forward | Bond dimension =  450 | Noise =  0.00e+00 | Dav threshold =  1.00e-08
+Time elapsed =    749.943 | E =     -67.2678214652 | DE = -3.65e-03 | DW = 1.43630e-04
+
+Sweep =    5 | Direction = backward | Bond dimension =  450 | Noise =  0.00e+00 | Dav threshold =  1.00e-08
+Time elapsed =    858.281 | E =     -67.2703503234 | DE = -2.53e-03 | DW = 1.46001e-04
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-09
+RESULT D 450 E_SS/N dmrg -0.4671552106 stored -0.4671493769 E_pauli -269.0780410720 t 1189s
+EXPORT D 450 dense chi 1962 file 750.5 MB t 1212s

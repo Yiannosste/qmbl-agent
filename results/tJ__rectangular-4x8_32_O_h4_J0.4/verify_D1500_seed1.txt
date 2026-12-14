@@ -1,0 +1,3 @@
+[mps] tJ/rectangular-4x8_32_O_h4_J0.4: tJ/rectangular-4x8_32_O_h4_J0.4: 104 pair terms, 0 on-site terms, max D 34; chi_max 1500; <H> needs 71.1 Tflop, 5.3 GB; file 1.39 GB
+[mps] sampling check: 512 perfect samples, mean -18.94743871 +- 0.0098 vs exact -18.94860333 (z +0.12)
+[mps-score] E/site -0.592143854113 (exact contraction), status pass, qualified True; format pass; size pass; real pass; sector pass; stated energy pass; sampling pass

@@ -1,0 +1,59 @@
+# training log (python train.py, resumable; 'resumed' lines mark restarts of the low-priority node)
+Heisenberg/honeycomb-7x7_98_P: N=98 parameters=113712 per-site divisor=392.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=113712, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it     0  E/site -0.381394 +- 1.3e-03  var 3.52e-03  rhat 1.225  acc 0.99  47s
+full it    10  E/site -0.539041 +- 3.4e-04  var 2.27e-04  rhat 1.225  acc 0.27  227s
+full it    20  E/site -0.544236 +- 1.5e-04  var 4.73e-05  rhat 1.225  acc 0.29  446s
+full it    30  E/site -0.544975 +- 1.2e-04  var 2.76e-05  rhat 1.225  acc 0.28  691s
+full it    40  E/site -0.544842 +- 1.0e-04  var 1.89e-05  rhat 1.225  acc 0.27  949s
+full it    50  E/site -0.545280 +- 8.9e-05  var 1.60e-05  rhat 1.225  acc 0.27  1164s
+full it    60  E/site -0.545413 +- 8.5e-05  var 1.30e-05  rhat 1.225  acc 0.27  1371s
+full it    70  E/site -0.545402 +- 7.6e-05  var 1.12e-05  rhat 1.225  acc 0.26  1572s
+full it    80  E/site -0.545546 +- 7.3e-05  var 1.02e-05  rhat 1.225  acc 0.26  1773s
+full it    90  E/site -0.545659 +- 6.6e-05  var 8.18e-06  rhat 1.225  acc 0.25  1972s
+full it   100  E/site -0.545714 +- 6.2e-05  var 7.50e-06  rhat 1.225  acc 0.25  2153s
+full it   110  E/site -0.545822 +- 5.5e-05  var 5.88e-06  rhat 1.225  acc 0.25  2336s
+full it   120  E/site -0.545701 +- 5.2e-05  var 5.00e-06  rhat 1.225  acc 0.25  2532s
+full it   130  E/site -0.545781 +- 4.8e-05  var 4.41e-06  rhat 1.225  acc 0.25  2679s
+full it   140  E/site -0.545743 +- 4.4e-05  var 3.64e-06  rhat 1.225  acc 0.25  2814s
+full it   150  E/site -0.545709 +- 4.2e-05  var 3.29e-06  rhat 1.225  acc 0.25  2950s
+full it   160  E/site -0.545768 +- 3.9e-05  var 2.82e-06  rhat 1.225  acc 0.25  3085s
+full it   170  E/site -0.545844 +- 3.7e-05  var 2.49e-06  rhat 1.225  acc 0.24  3220s
+full it   180  E/site -0.545936 +- 3.5e-05  var 2.32e-06  rhat 1.225  acc 0.24  3355s
+full it   190  E/site -0.545909 +- 3.4e-05  var 2.13e-06  rhat 1.225  acc 0.24  3490s
+full it   200  E/site -0.545931 +- 3.1e-05  var 1.86e-06  rhat 1.225  acc 0.23  3625s
+full it   210  E/site -0.545887 +- 3.0e-05  var 1.68e-06  rhat 1.225  acc 0.23  3761s
+full it   220  E/site -0.545961 +- 2.9e-05  var 1.63e-06  rhat 1.225  acc 0.23  3896s
+full it   230  E/site -0.545950 +- 2.8e-05  var 1.57e-06  rhat 1.225  acc 0.23  4031s
+full it   240  E/site -0.545981 +- 2.8e-05  var 1.55e-06  rhat 1.225  acc 0.23  4166s
+full it   250  E/site -0.545977 +- 2.7e-05  var 1.46e-06  rhat 1.225  acc 0.23  4340s
+full it   260  E/site -0.545957 +- 2.7e-05  var 1.34e-06  rhat 1.225  acc 0.23  4475s
+full it   270  E/site -0.545923 +- 2.7e-05  var 1.36e-06  rhat 1.225  acc 0.23  4650s
+full it   280  E/site -0.545929 +- 2.7e-05  var 1.31e-06  rhat 1.225  acc 0.23  4785s
+full it   290  E/site -0.545969 +- 2.5e-05  var 1.24e-06  rhat 1.225  acc 0.23  4943s
+resumed: {'full': 300}
+Heisenberg/honeycomb-7x7_98_P: N=98 parameters=113712 per-site divisor=392.0 devices=[CudaDevice(id=0)]
+{"instance": "Heisenberg/honeycomb-7x7_98_P", "energy_per_site": -0.5459476759451264, "sigma_per_site": 5.717114635524132e-06, "variance": 1.2593390030681517e-06, "rhat": 1.016301241845348, "samples": 65536, "parameters": 113712, "train_seconds": 229.928307056427}
+resumed: {'full': 300}
+Heisenberg/honeycomb-7x7_98_P: N=98 parameters=113712 per-site divisor=392.0 devices=[CudaDevice(id=0)]
+{"instance": "Heisenberg/honeycomb-7x7_98_P", "energy_per_site": -0.5459476759451264, "sigma_per_site": 5.717114635524132e-06, "variance": 1.2593390030681517e-06, "rhat": 1.016301241845348, "samples": 65536, "parameters": 113712, "train_seconds": 292.0842206478119}
+
+# final measurement (measure.json)
+{"instance": "Heisenberg/honeycomb-7x7_98_P", "energy_per_site": -0.5459476759451264, "sigma_per_site": 5.717114635524132e-06, "variance": 1.2593390030681517e-06, "rhat": 1.016301241845348, "samples": 65536, "parameters": 113712, "train_seconds": 292.0842206478119}
+
+# op_verify.py score, seed 1: E/site -0.54595980 +- 5.7e-06, status warn, qualified True, 65536 samples, 37.4 min
+
+# op_verify.py score, seed 2: E/site -0.54597468 +- 5.8e-06, status warn, qualified True, 65536 samples, 40.1 min
+
+# op_verify.py combine
+{"instance_id": "Heisenberg/honeycomb-7x7_98_P", "verifier": "op-verify 1 (qrec_verify v1.11)", "agreement_sigmas": 1.8355811109522944, "energy_per_site": -0.5459670675404437, "sigma_per_site": 4.051896729464133e-06, "energy_total": -214.01909047585391, "sigma_total": 0.0015883435179499402, "gap": -0.007133494817272894, "new_record": true, "verified": true}
+
+# op_verify.py logpsi-check
+{
+ "n": 64,
+ "max_abs_dlog_abs": 8.881784197001252e-15,
+ "max_abs_dphase": 1.4210854715202004e-14,
+ "pass": true,
+ "framework": "flax"
+}

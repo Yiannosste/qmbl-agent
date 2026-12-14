@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+out_*/
+runs/
+verifier/
+quantum-many-body-leaderboard/
+*.h5
+.env

@@ -1,0 +1,262 @@
+{
+ "instance_id": "Heisenberg/triangular_144_P",
+ "state": "/mnt/azureml/cr/j/02a7009794714a5dbc0c944523399f3e/exe/wd/work/out_tri144/params.msgpack",
+ "sampler": "PT exchange J1+J2 bonds, 256 chains x 16 replicas",
+ "energy_total": -316.693932604536,
+ "sigma_total": 0.014489804650642337,
+ "energy_per_site": -0.5498158552162082,
+ "sigma_per_site": 2.515591085180961e-05,
+ "variance_total": 12.975548060204343,
+ "v_score": 0.01862982248393951,
+ "einf": 0.0,
+ "dof": 144,
+ "status": "warn",
+ "gates": [
+  {
+   "name": "chains",
+   "status": "pass",
+   "detail": "M = 256"
+  },
+  {
+   "name": "rhat",
+   "status": "pass",
+   "detail": "max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0076"
+  },
+  {
+   "name": "ess",
+   "status": "pass",
+   "detail": "ESS bulk 64228, tail 65267, IAT 1.02"
+  },
+  {
+   "name": "sigma_agreement",
+   "status": "pass",
+   "detail": "sigma max/min over (IAT, blocking, chain means) = 1.02"
+  },
+  {
+   "name": "thermalisation",
+   "status": "pass",
+   "detail": "Geweke z -0.24, halves z +0.39, MSER cut 0.0% (z +0.00)"
+  },
+  {
+   "name": "tails",
+   "status": "pass",
+   "detail": "Hill tail index 3.64 (sqrt-n 4.12, 0.1% 3.64)"
+  },
+  {
+   "name": "acceptance",
+   "status": "pass",
+   "detail": "mean 0.9961, chain min 0.9961, last/first 1.02, frozen chains 0"
+  },
+  {
+   "name": "modes",
+   "status": "warn",
+   "detail": "high-log|psi| chains 0.008 at +1.06, weight 0.0656"
+  }
+ ],
+ "values": {
+  "e_rhat": 1.000255319548478,
+  "e_rhat_bulk": 1.0002091034066416,
+  "e_rhat_folded": 1.000255319548478,
+  "logabs_rhat": 1.007647723253943,
+  "logabs_rhat_bulk": 1.007647723253943,
+  "logabs_rhat_folded": 1.0009238905122122,
+  "ess_bulk": 64227.65863303236,
+  "ess_tail": 65266.53173376205,
+  "ess_raw": 64365.87429086909,
+  "iat": 1.0181792871148323,
+  "tau_netket": 0.00908964355741615,
+  "sigma": 0.014489804650642337,
+  "sigma_iat": 0.01419825654078556,
+  "sigma_blocking": 0.014489804650642337,
+  "sigma_chain_means": 0.014279001063586413,
+  "sigma_ratio_max_min": 1.0205340781820136,
+  "blocking_out_of_levels": false,
+  "geweke_z": -0.24306975529943975,
+  "halves_z": 0.38737545329307144,
+  "mser_cut_fraction": 0.0,
+  "mser_cut_steps": 0,
+  "mser_cut_z": 0.0,
+  "alpha": 3.6435567296149483,
+  "alpha_sqrt_n": 4.123426696776661,
+  "alpha_0p1pct": 3.6435567296149483,
+  "trim_1e-4_shift_iid_sigma": -0.03161281248438309,
+  "acceptance_mean": 0.99609375,
+  "acceptance_chain_min": 0.99609375,
+  "acceptance_last_over_first": 1.0158730158730158,
+  "chains_frozen_last_quarter": 0,
+  "high_chain_fraction": 0.0078125,
+  "high_chain_delta_logabs": 1.0636951787036537,
+  "mode_weight": 0.06556980972887627,
+  "logabs_chain_median_spread": 1.9394424495294516
+ },
+ "n_chains": 256,
+ "n_steps": 256,
+ "n_samples": 65536,
+ "imag_max": 72.83852467952352,
+ "wall_s": 1233.287847245,
+ "device": "cuda:0",
+ "netket": "3.22.4",
+ "jax": "0.8.3",
+ "host": "23c047c75c8d4204b8aa9caae5389d52000000",
+ "seed": 2,
+ "n_burn": 4096,
+ "record": {
+  "energy_total": -316.413360596,
+  "sigma_total": 0.056408,
+  "energy_per_site": -0.5493287510347222,
+  "method": "VMC",
+  "bound_type": "variational",
+  "reference": "Moss, Wiersema, Hibat-Allah, Carrasquilla & Melko, Leveraging recurrence in neural network wavefunctions for large-scale simulations of Heisenberg antiferromagnets on the triangular lattice, Phys. Rev. B 112, 134449 (2025), arXiv:2505.20406"
+ },
+ "margin_per_site": 0.00048710418148603353,
+ "z_vs_record": 4.817571190978751,
+ "beats_qmbl_bar": true,
+ "beats_project_bar": true,
+ "state_hash": "0670abb445c5b8d3",
+ "stop": "budget",
+ "kernel_checks": [
+  {
+   "n": 32,
+   "max_abs_diff": 3.049016035242339e-11,
+   "max_rel": 9.663242392901098e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 0"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.488820803772771e-11,
+   "max_rel": 4.689808345158928e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 1"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.6795183656363048e-11,
+   "max_rel": 5.3178445394341636e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 2"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.5019706341511124e-11,
+   "max_rel": 4.7001894262963395e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 3"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.2512914293474763e-11,
+   "max_rel": 3.920537086650742e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 4"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.617230241163846e-11,
+   "max_rel": 5.081990463494775e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 5"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.902802424878016e-11,
+   "max_rel": 5.998224523883561e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 6"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 7.06836030208764e-12,
+   "max_rel": 2.207775544450209e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 7"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.06463302277108e-11,
+   "max_rel": 6.496018097664721e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 8"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 9.836358181538114e-12,
+   "max_rel": 3.0836885225015395e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 9"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.929582414264407e-11,
+   "max_rel": 6.137634548342958e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 10"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.265666383113894e-11,
+   "max_rel": 6.890192151557598e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 11"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.0178008999562023e-11,
+   "max_rel": 6.377803344374806e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 12"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.2571650998034418e-11,
+   "max_rel": 3.963049201067526e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 13"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.2832082198441253e-11,
+   "max_rel": 7.141156519742568e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 14"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.4656738258585825e-11,
+   "max_rel": 4.7689131437265665e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 15"
+  }
+ ],
+ "repeat_check": {
+  "n": 736,
+  "max_diff": 0.0,
+  "tol": 1e-08,
+  "pass": true
+ },
+ "local_energy": "netket generic, cross-checked",
+ "budget_samples": 65536,
+ "sigma_target_per_site": null,
+ "qualified": true,
+ "__METRIC__": -0.5498158552162082,
+ "scorer": "qrec_verify.score v1.11",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "state_spec": "/mnt/azureml/cr/j/02a7009794714a5dbc0c944523399f3e/exe/wd/work/states.py:tri120_l4f8",
+ "state_framework": "flax"
+}

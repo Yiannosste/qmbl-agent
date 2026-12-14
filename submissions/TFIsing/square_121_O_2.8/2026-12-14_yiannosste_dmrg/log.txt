@@ -1,0 +1,87 @@
+# block2 DMRG log (python dmrg_tfim.py instance.json OUT D1,D2,...). RESULT lines: energy of the stored state after each stage.
+
+Sweep =    0 | Direction =  forward | Bond dimension =  100 | Noise =  1.00e-04 | Dav threshold =  1.00e-07
+Time elapsed =     22.281 | E =    -361.2513259371 | DW = 1.39336e-07
+
+Sweep =    1 | Direction = backward | Bond dimension =  100 | Noise =  1.00e-04 | Dav threshold =  1.00e-07
+Time elapsed =     26.606 | E =    -361.7458195139 | DE = -4.94e-01 | DW = 7.13041e-06
+
+Sweep =    2 | Direction =  forward | Bond dimension =  100 | Noise =  1.00e-04 | Dav threshold =  1.00e-07
+Time elapsed =     30.036 | E =    -361.8052499384 | DE = -5.94e-02 | DW = 7.49235e-06
+
+Sweep =    3 | Direction = backward | Bond dimension =  100 | Noise =  1.00e-04 | Dav threshold =  1.00e-07
+Time elapsed =     32.697 | E =    -361.8190549269 | DE = -1.38e-02 | DW = 9.07762e-06
+
+Sweep =    4 | Direction =  forward | Bond dimension =  100 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =     35.125 | E =    -361.8246705596 | DE = -5.62e-03 | DW = 8.63882e-06
+
+Sweep =    5 | Direction = backward | Bond dimension =  100 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =     38.047 | E =    -361.8280475853 | DE = -3.38e-03 | DW = 9.35183e-06
+
+Sweep =    6 | Direction =  forward | Bond dimension =  100 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =     41.110 | E =    -361.8302055571 | DE = -2.16e-03 | DW = 9.88348e-06
+
+Sweep =    7 | Direction = backward | Bond dimension =  100 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =     45.332 | E =    -361.8317892235 | DE = -1.58e-03 | DW = 1.01915e-05
+
+Sweep =    8 | Direction =  forward | Bond dimension =  100 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =     49.670 | E =    -361.8328065406 | DE = -1.02e-03 | DW = 1.00882e-05
+
+Sweep =    9 | Direction = backward | Bond dimension =  100 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =     53.592 | E =    -361.8335999987 | DE = -7.93e-04 | DW = 1.04603e-05
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-11
+RESULT D 100 E/N dmrg -2.9903603306 stored -2.9903577828 E_tot -361.8332917197 t 54s
+EXPORT D 100 dense chi 100 file 17.2 MB t 54s
+
+Sweep =    0 | Direction =  forward | Bond dimension =  200 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =     10.423 | E =    -361.8710418638 | DW = 2.47505e-09
+
+Sweep =    1 | Direction = backward | Bond dimension =  200 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =     27.107 | E =    -361.8862270259 | DE = -1.52e-02 | DW = 6.06242e-07
+
+Sweep =    2 | Direction =  forward | Bond dimension =  200 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =     44.936 | E =    -361.8926379829 | DE = -6.41e-03 | DW = 1.04206e-06
+
+Sweep =    3 | Direction = backward | Bond dimension =  200 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =     69.235 | E =    -361.8970923008 | DE = -4.45e-03 | DW = 1.39108e-06
+
+Sweep =    4 | Direction =  forward | Bond dimension =  200 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =     93.338 | E =    -361.9002743440 | DE = -3.18e-03 | DW = 1.66685e-06
+
+Sweep =    5 | Direction = backward | Bond dimension =  200 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =    119.931 | E =    -361.9017044092 | DE = -1.43e-03 | DW = 1.89245e-06
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-11
+RESULT D 200 E/N dmrg -2.9909231769 stored -2.9909229095 E_tot -361.9016720487 t 177s
+EXPORT D 200 dense chi 200 file 66.3 MB t 178s
+
+Sweep =    0 | Direction =  forward | Bond dimension =  400 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =     48.840 | E =    -361.9112033392 | DW = 2.52768e-10
+
+Sweep =    1 | Direction = backward | Bond dimension =  400 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =    144.900 | E =    -361.9155391174 | DE = -4.34e-03 | DW = 1.03319e-07
+
+Sweep =    2 | Direction =  forward | Bond dimension =  400 | Noise =  1.00e-06 | Dav threshold =  1.00e-07
+Time elapsed =    244.660 | E =    -361.9166941091 | DE = -1.15e-03 | DW = 1.72885e-07
+
+Sweep =    3 | Direction = backward | Bond dimension =  400 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =    404.032 | E =    -361.9170813179 | DE = -3.87e-04 | DW = 2.08497e-07
+
+Sweep =    4 | Direction =  forward | Bond dimension =  400 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =    555.534 | E =    -361.9172596097 | DE = -1.78e-04 | DW = 2.44357e-07
+
+Sweep =    5 | Direction = backward | Bond dimension =  400 | Noise =  0.00e+00 | Dav threshold =  1.00e-10
+Time elapsed =    694.456 | E =    -361.9173550110 | DE = -9.54e-05 | DW = 2.62871e-07
+
+ATTENTION: DMRG is not converged to desired tolerance of 1.00000e-11
+RESULT D 400 E/N dmrg -2.9910525208 stored -2.9910524964 E_tot -361.9173520660 t 881s
+EXPORT D 400 dense chi 400 file 260.3 MB t 886s
+
+# op_verify.py mps-score --variance no (verify_D400_seed1.txt)
+[mps] TFIsing/square_121_O_2.8: TFIsing/square_121_O_2.8: 220 pair terms, 121 on-site terms, max D 13; chi_max 400; <H> needs 1.41 Tflop, 4.04 GB; file 0.269 GB
+[mps] sampling check: 512 perfect samples, mean -361.92105707 +- 0.014 vs exact -361.91735207 (z -0.27)
+[mps-score] E/site -2.991052496413 (exact contraction), status pass, qualified True; format pass; size pass; real pass; sector pass; stated energy pass; sampling pass
+
+# scorecard (scalars)
+{"instance_id": "TFIsing/square_121_O_2.8", "kind": "mps", "deterministic": true, "seed": 1, "state": "/home/user/dmrg/runs/tfim121_2.8/state_D400.h5", "state_hash": "d82fc7ac375f27b5e14dd1e84b5f54787a58024744e47e64405e5622fca1a0bf", "chi_max": 400, "dtype": "float64", "local_basis": "spin-half", "producer": "block2 Z2 DMRG, D=400", "mpo": "TFIsing/square_121_O_2.8: 220 pair terms, 121 on-site terms, max D 13", "contraction_wall_s": 20.380941706000158, "log_norm": -2.1316282072803006e-14, "sector_deviation": null, "stated_energy_total": -361.9173520659765, "variance_total": null, "variance_skipped": "<H^2> needs 4.44 GB, 18.5 Tflop (limit 24.0 GB)", "status": "pass", "qualified": true, "energy_total": -361.9173520659755, "sigma_total": 0.0, "energy_per_site": -2.9910524964130203, "sigma_per_site": 0.0, "method": "exact MPS contraction", "wall_s": 96.06710404600017, "n_samples": 512, "verifier": "op-verify 1 (qrec_verify v1.11)", "__METRIC__": -2.9910524964130203}

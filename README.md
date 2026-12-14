@@ -1,0 +1,122 @@
+# qmbl-agent
+
+I gave an LLM agent one night, one GPU and a 100 EUR cap. The task: beat published ground-state energies on
+[QMBL: Open Problems](https://github.com/quantum-many-body-leaderboard/open-problems), the leaderboard of open
+quantum many-body problems. By morning it had 19 states that beat the listed energy and pass the
+leaderboard's own verifier. The cloud bill was under 10 EUR.
+
+This repository holds the agent (its brief and its skills), the code it wrote, the trained states and the
+entries, ready to submit.
+
+## Results
+
+Energies are per site, in QMBL's units. Lower is better. "Energy to beat" is the best variational energy
+QMBL lists for the instance.
+
+| Instance | Energy per site | Energy to beat | Gain | Bar from | Method | Verifier |
+|---|---|---|---|---|---|---|
+| `Heisenberg/honeycomb-7x7_98_P` | -0.545967 ± 4e-06 | -0.542100 ± 4e-04 | 3.9e-03 | VMC, LCN, Fu et al. 2022 | GCNN, VMC | 2 seeds |
+| `Heisenberg/triangular_144_P` | -0.549797 ± 2e-05 | -0.549329 ± 1e-04 | 4.7e-04 | VMC, 2D RNN, Moss et al. 2025 | GCNN, VMC | 2 seeds |
+| `J1J2/square_36_P_0.35` | -0.545465 ± 6e-06 | -0.541340 ± 1e-05 | 4.1e-03 | VMC, Gutzwiller, Becca et al. 2010 | GCNN, VMC | 2 seeds |
+| `ShastrySutherland/square_144_P_J0.7_Jd1` | -0.383594 ± 2e-05 | -0.376270 | 7.3e-03 | VMC, Gutzwiller, Chen & Liu 2026 | GCNN, VMC | 2 seeds |
+| `J1J2/square_100_O_0.2` | -0.565190 | -0.565080 ± 2e-05 | 1.1e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 600 | exact contraction |
+| `J1J2/square_100_O_0.6` | -0.467288 | -0.466390 | 9.0e-04 | DMRG, Chen 2023 | DMRG, D = 450 | exact contraction |
+| `J1J2/square_100_O_0.7` | -0.474454 | -0.473593 | 8.6e-04 | DMRG, Chen 2023 | DMRG, D = 450 | exact contraction |
+| `J1J2/square_100_O_0.8` | -0.516810 | -0.515683 | 1.1e-03 | DMRG, Chen 2023 | DMRG, D = 450 | exact contraction |
+| `J1J2/square_144_O_0.6` | -0.467149 | -0.464711 | 2.4e-03 | DMRG, Chen 2023 | DMRG, D = 450 | exact contraction |
+| `J1J2/square_144_O_0.7` | -0.479244 | -0.478480 ± 2e-05 | 7.6e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 450 | exact contraction |
+| `J1J2/square_64_O_0.2` | -0.559351 | -0.559220 ± 1e-05 | 1.3e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 500 | exact contraction |
+| `J1J2/square_64_O_0.5` | -0.483746 | -0.483300 | 4.5e-04 | VMC (PEPS), Peng & Chan 2025 | DMRG, D = 500 | exact contraction |
+| `J1J2/square_64_O_0.8` | -0.504817 | -0.500650 ± 3e-05 | 4.2e-03 | VMC (ANTN), Chen 2023 | DMRG, D = 400 | exact contraction |
+| `TFIsing/square_100_O_3` | -3.169981 | -3.169770 | 2.1e-04 | DMRG, Dao 2026 | DMRG, D = 400 | exact contraction |
+| `TFIsing/square_121_O_2.8` | -2.991052 | -2.990990 | 6.2e-05 | PEPS full update, Lubasch 2014 | DMRG, D = 400 | exact contraction |
+| `TFIsing/square_121_O_2.9` | -3.080743 | -3.080730 | 1.3e-05 | PEPS full update, Lubasch 2014 | DMRG, D = 400 | exact contraction |
+| `TFIsing/square_64_O_3` | -3.164199 | -3.164183 | 1.6e-05 | DMRG, Dao 2026 | DMRG, D = 256 | exact contraction |
+| `tJ/rectangular-4x8_32_O_h4_J0.4` | -0.592144 | -0.590500 ± 1e-05 | 1.6e-03 | VMC (fPEPS), Dong 2020 | DMRG, D = 1500 | exact contraction |
+| `tJ/rectangular-6x8_48_O_h6_J0.4` | -0.606278 | -0.603980 ± 2e-05 | 2.3e-03 | VMC (fPEPS), Dong 2020 | DMRG, D = 600 | exact contraction |
+
+What these numbers are, and what they are not:
+
+- Every row was measured by the verifier at the pinned commit `8462983`. Neural states: two seeds at the full
+  budget of 65,536 samples, then the verifier's `combine` returned `verified: true` and `new_record: true`.
+  Matrix product states: the verifier contracts the file exactly, so there is no error bar.
+- None of them is on the leaderboard yet. The maintainers measure every entry again with their own seeds.
+- The honeycomb state passed with R-hat 1.04. The limit is 1.05, so a new seed could fail it.
+- The triangular gain is 0.08%. It is 4 sigma, and it is the thinnest of the neural-state records.
+- The bars differ in strength. The 6x6 and honeycomb bars are from 2010 and 2022. The triangular bar is a
+  2025 recurrent network, and the open 10x10 and 12x12 J1-J2 bars are DMRG and a 2023 neural tensor network.
+- On 7 of the DMRG entries (10x10, 12x12, t-J 6x8) the verifier skipped its sampling gate for lack of memory.
+  Their status is `warn` and they stay qualified.
+
+## How it works
+
+The agent is an LLM in a coding-agent harness with a shell. Everything specific to this task is in
+`agent/`: a one-page brief and seven skills. A skill is a short procedure the agent reads when it reaches that
+step. I set the goal and the spending cap. The agent did the rest:
+
+1. **Pick targets.** Read the 1480 open instances, keep the ones the verifier supports, and rank them by how
+   beatable the bar looks and what a verification costs.
+2. **Build a state.** For periodic lattices, a group-convolutional network times a fixed phase prefactor. The
+   prefactor holds the sign structure of the nearby ordered phase: the Marshall sign on bipartite lattices,
+   the 120-degree phases on the triangular lattice. The network only learns the deviation. For open lattices,
+   DMRG with the bonds taken from the verifier itself.
+3. **Check before spending.** Same bonds as the verifier, exact symmetry, agreement with exact
+   diagonalisation on a small cluster.
+4. **Train.** Stochastic reconfiguration on one low-priority A100, three or four runs side by side. The agent
+   reads the energies as they come and adds, changes or stops runs on the live job.
+5. **Verify.** Only what the leaderboard's verifier confirms is a result.
+6. **Write the entry.** One folder per record in the leaderboard's format, checked with its validator.
+
+## What failed
+
+Not everything worked, and the failures shaped the skills.
+
+- **J1-J2 honeycomb at J2 = 0.2.** The run stopped at -0.45401 against a bar of -0.4538(4). The bar's error
+  is larger than its distance to the exact energy, so no method can win there by 2 sigma. The agent killed
+  the run.
+- **J1-J2 8x8 at J2 = 1.** Two runs diverged. The best energy before that was 0.9% above a bar set by a
+  vision transformer. Dropped.
+- **The triangular lattice** was still above the bar after 400 of its 600 steps. Raising the learning rate
+  on a restart lost 0.004 per site. More samples and a lower rate won it back and gave the record.
+- **Scoring with fewer samples** to save time fails the R-hat gate by construction. The agent learned it on
+  the honeycomb state and ran both seeds again at the full budget.
+- **The node was evicted** three times. Training resumed from checkpoints. Scoring had to start again.
+
+## Repository map
+
+| Folder | What is in it |
+|---|---|
+| `agent/` | The brief (`AGENT.md`) and the skills. The skills were written down from this first run, so the next run starts from what this one learned. |
+| `nqs/` | Neural states (`states.py`), training (`train.py`), scoring scripts and the lane controller (`agentd.py`). |
+| `dmrg/` | block2 DMRG for Heisenberg, J1-J2, t-J and transverse-field Ising, with export to the leaderboard's MPS format. |
+| `cloud/` | Azure ML over REST: submit a job, steer it while it runs, read its results. |
+| `tools/` | Scripts that turn a finished run into an entry and build the table above. |
+| `checkpoints/` | Parameters of the four neural states. The MPS files are 25 to 860 MB and are published separately. |
+| `results/` | Raw material per instance: training history, verifier scorecards, logs. |
+| `submissions/` | The entries, in the layout of the open-problems repository. |
+
+## Reproduce one entry
+
+The 6x6 J1-J2 record takes about an hour of training on a shared A100, and two verifier runs of 13 minutes each.
+
+```
+cd nqs
+pip install -r requirements.txt
+git clone https://github.com/quantum-many-body-leaderboard/verifier && git -C verifier checkout 8462983
+bash run_task.sh j1j2-36 instances/J1J2__square_36_P_0.35.json states.py:sq_l6f8 \
+    --iters 300 --samples 4096 --chains 1024 --dense-jacobian --chunk 65536 --chunk-bwd 512
+```
+
+To score the stored checkpoint without training, put `checkpoints/J1J2__square_36_P_0.35.msgpack` at
+`nqs/out_j1j2-36/params.msgpack` and run `bash vscore.sh j1j2-36 instances/J1J2__square_36_P_0.35.json states.py:sq_l6f8 1`.
+
+## Cost
+
+About 8 hours on one low-priority A100 at 0.87 EUR per hour, counted from node-hours, and a 4-core CPU box
+for DMRG.
+
+## Licence
+
+Apache-2.0 for the code and the checkpoints. The instance files under `nqs/instances/` come from the
+[QMBL data repository](https://github.com/quantum-many-body-leaderboard/quantum-many-body-leaderboard), also
+Apache-2.0.

@@ -1,0 +1,20 @@
+{
+ "instance_id": "TFIsing/square_64_O_3",
+ "energy_per_site": -3.1641988109666523,
+ "energy_total": -202.50872390186575,
+ "bar": -3.1641828,
+ "bar_sigma": 0,
+ "bar_method": "DMRG, Dao 2026",
+ "margin": 1.601096665249102e-05,
+ "state_file": "state_D256.h5",
+ "sha256": "9e886eb769f6ce259bf8f17000b7e569cdba8b4b94540e1ed2cb91de652848ff",
+ "dense_chi_max": 256,
+ "dmrg_D": 256,
+ "dmrg_wall_s_cumulative": 108,
+ "cpu_cores": 4,
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "verifier_wall_s": 10.587727319999885,
+ "method": "Z2-symmetric DMRG (block2, SAny mode, x basis) for a QMBL TFIsing instance; terms from the verifier's lists.",
+ "status": "record",
+ "script": "dmrg_tfim.py"
+}

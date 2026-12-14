@@ -1,0 +1,20 @@
+{
+ "instance_id": "J1J2/square_100_O_0.6",
+ "energy_per_site": -0.4672879098946776,
+ "energy_total": -186.91516395787104,
+ "bar": -0.4663902,
+ "bar_sigma": 0,
+ "bar_method": "DMRG, Chen 2023",
+ "margin": 0.0008977098946776341,
+ "state_file": "state_D450.h5",
+ "sha256": "048d80592b5363525da22812f40c07137a30aeb1a6f1dd2c0504a3de05a4a20b",
+ "dense_chi_max": 2002,
+ "dmrg_D": 450,
+ "dmrg_wall_s_cumulative": 868,
+ "cpu_cores": 4,
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "verifier_wall_s": 984.7226524049984,
+ "method": "SU(2) DMRG (block2) for a QMBL Heisenberg / J1-J2 instance; bonds from the verifier's own lists.",
+ "status": "record",
+ "script": "dmrg_b2.py"
+}

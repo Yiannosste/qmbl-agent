@@ -1,0 +1,96 @@
+# training log (python train.py, resumable; 'resumed' lines mark restarts of the low-priority node)
+Heisenberg/triangular_144_P: N=144 parameters=84128 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=84128, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it     0  E/site -0.380929 +- 1.2e-03  var 2.83e-03  rhat 1.225  acc 1.00  34s
+full it    10  E/site -0.509447 +- 7.3e-04  var 1.11e-03  rhat 1.225  acc 0.44  207s
+full it    20  E/site -0.528856 +- 5.0e-04  var 4.95e-04  rhat 1.225  acc 0.40  434s
+full it    30  E/site -0.535416 +- 4.0e-04  var 3.15e-04  rhat 1.225  acc 0.39  662s
+full it    40  E/site -0.538751 +- 3.6e-04  var 2.51e-04  rhat 1.225  acc 0.38  890s
+full it    50  E/site -0.540290 +- 3.2e-04  var 2.07e-04  rhat 1.225  acc 0.37  1117s
+full it    60  E/site -0.540640 +- 3.1e-04  var 2.01e-04  rhat 1.225  acc 0.36  1345s
+full it    70  E/site -0.540207 +- 3.1e-04  var 2.04e-04  rhat 1.225  acc 0.37  1572s
+full it    80  E/site -0.540629 +- 3.1e-04  var 1.93e-04  rhat 1.225  acc 0.36  1800s
+full it    90  E/site -0.540890 +- 3.1e-04  var 1.95e-04  rhat 1.225  acc 0.37  2028s
+full it   100  E/site -0.541112 +- 3.1e-04  var 1.89e-04  rhat 1.225  acc 0.36  2255s
+full it   110  E/site -0.541339 +- 3.1e-04  var 1.99e-04  rhat 1.225  acc 0.36  2483s
+full it   120  E/site -0.542010 +- 3.0e-04  var 1.82e-04  rhat 1.225  acc 0.36  2710s
+full it   130  E/site -0.542028 +- 2.9e-04  var 1.73e-04  rhat 1.225  acc 0.35  2938s
+full it   140  E/site -0.542638 +- 2.9e-04  var 1.67e-04  rhat 1.225  acc 0.35  3166s
+full it   150  E/site -0.542809 +- 2.7e-04  var 1.52e-04  rhat 1.225  acc 0.35  3392s
+full it   160  E/site -0.543032 +- 2.8e-04  var 1.55e-04  rhat 1.225  acc 0.34  3600s
+full it   170  E/site -0.544305 +- 2.7e-04  var 1.49e-04  rhat 1.225  acc 0.34  3801s
+full it   180  E/site -0.544192 +- 2.7e-04  var 1.44e-04  rhat 1.225  acc 0.33  4016s
+full it   190  E/site -0.544604 +- 2.6e-04  var 1.37e-04  rhat 1.225  acc 0.33  4227s
+resumed: {'full': 200}
+Heisenberg/triangular_144_P: N=144 parameters=84128 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=84128, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it   200  E/site -0.544745 +- 2.6e-04  var 1.39e-04  rhat 1.225  acc 0.35  43s
+full it   210  E/site -0.545183 +- 2.5e-04  var 1.31e-04  rhat 1.225  acc 0.33  169s
+full it   220  E/site -0.544943 +- 2.4e-04  var 1.21e-04  rhat 1.225  acc 0.32  371s
+resumed: {'full': 225}
+Heisenberg/triangular_144_P: N=144 parameters=84128 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=84128, n_samples=4096)
+online_statistics: chain_length=4, exponential moving average window: 50, decay=0.920
+full it   230  E/site -0.545739 +- 1.7e-04  var 1.13e-04  rhat 1.123  acc 0.32  353s
+full it   240  E/site -0.546044 +- 1.7e-04  var 1.13e-04  rhat 1.117  acc 0.32  780s
+full it   250  E/site -0.546325 +- 1.7e-04  var 1.17e-04  rhat 1.124  acc 0.31  1189s
+full it   260  E/site -0.546457 +- 1.6e-04  var 1.01e-04  rhat 1.117  acc 0.31  1574s
+full it   270  E/site -0.546781 +- 1.5e-04  var 9.96e-05  rhat 1.119  acc 0.31  1958s
+full it   280  E/site -0.547481 +- 1.5e-04  var 9.41e-05  rhat 1.125  acc 0.30  2235s
+full it   290  E/site -0.547643 +- 1.5e-04  var 9.11e-05  rhat 1.120  acc 0.29  2507s
+full it   300  E/site -0.547965 +- 1.6e-04  var 9.43e-05  rhat 1.123  acc 0.28  2779s
+full it   310  E/site -0.547986 +- 1.5e-04  var 9.34e-05  rhat 1.128  acc 0.28  3051s
+full it   320  E/site -0.548512 +- 1.5e-04  var 9.13e-05  rhat 1.121  acc 0.28  3324s
+full it   330  E/site -0.548610 +- 1.5e-04  var 8.83e-05  rhat 1.122  acc 0.27  3612s
+full it   340  E/site -0.548421 +- 1.5e-04  var 8.72e-05  rhat 1.117  acc 0.27  3910s
+full it   350  E/site -0.548705 +- 1.4e-04  var 8.54e-05  rhat 1.120  acc 0.27  4222s
+full it   360  E/site -0.548719 +- 1.5e-04  var 8.67e-05  rhat 1.124  acc 0.27  4529s
+full it   370  E/site -0.548988 +- 1.5e-04  var 8.37e-05  rhat 1.123  acc 0.27  4800s
+full it   380  E/site -0.548718 +- 1.6e-04  var 9.52e-05  rhat 1.118  acc 0.26  5095s
+full it   390  E/site -0.548859 +- 1.6e-04  var 9.19e-05  rhat 1.126  acc 0.26  5337s
+resumed: {'full': 400}
+Heisenberg/triangular_144_P: N=144 parameters=84128 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=84128, n_samples=4096)
+online_statistics: chain_length=4, exponential moving average window: 50, decay=0.920
+full it   400  E/site -0.549267 +- 1.5e-04  var 8.88e-05  rhat 1.123  acc 0.28  60s
+full it   410  E/site -0.549072 +- 1.6e-04  var 9.30e-05  rhat 1.123  acc 0.26  465s
+full it   420  E/site -0.549008 +- 1.5e-04  var 8.91e-05  rhat 1.119  acc 0.26  771s
+full it   430  E/site -0.549378 +- 1.5e-04  var 8.67e-05  rhat 1.117  acc 0.26  956s
+full it   440  E/site -0.549351 +- 1.5e-04  var 8.18e-05  rhat 1.127  acc 0.26  1284s
+full it   450  E/site -0.549569 +- 1.4e-04  var 8.10e-05  rhat 1.124  acc 0.26  1671s
+full it   460  E/site -0.549579 +- 1.5e-04  var 8.27e-05  rhat 1.123  acc 0.26  2066s
+full it   470  E/site -0.549534 +- 1.4e-04  var 8.14e-05  rhat 1.119  acc 0.25  2459s
+full it   480  E/site -0.549411 +- 1.4e-04  var 8.28e-05  rhat 1.117  acc 0.25  2858s
+full it   490  E/site -0.549652 +- 1.4e-04  var 7.86e-05  rhat 1.128  acc 0.25  3278s
+full it   500  E/site -0.549634 +- 1.5e-04  var 8.02e-05  rhat 1.124  acc 0.25  3676s
+full it   510  E/site -0.549603 +- 1.4e-04  var 8.03e-05  rhat 1.122  acc 0.25  4108s
+full it   520  E/site -0.549551 +- 1.4e-04  var 7.70e-05  rhat 1.117  acc 0.25  4541s
+full it   530  E/site -0.549813 +- 1.4e-04  var 7.79e-05  rhat 1.122  acc 0.25  4977s
+full it   540  E/site -0.549638 +- 1.4e-04  var 7.33e-05  rhat 1.122  acc 0.25  5416s
+full it   550  E/site -0.549676 +- 1.4e-04  var 7.47e-05  rhat 1.118  acc 0.25  5810s
+full it   560  E/site -0.549858 +- 1.4e-04  var 7.39e-05  rhat 1.124  acc 0.25  6121s
+full it   570  E/site -0.549787 +- 1.4e-04  var 7.76e-05  rhat 1.119  acc 0.25  6423s
+full it   580  E/site -0.549734 +- 1.4e-04  var 7.30e-05  rhat 1.114  acc 0.25  6727s
+full it   590  E/site -0.549975 +- 1.4e-04  var 7.41e-05  rhat 1.127  acc 0.25  7014s
+{"instance": "Heisenberg/triangular_144_P", "energy_per_site": -0.549829765133095, "sigma_per_site": 3.417676705900466e-05, "variance": 7.492900407715722e-05, "rhat": 1.0082371432757495, "samples": 65536, "parameters": 84128, "train_seconds": 7637.221260547638}
+
+# final measurement (measure.json)
+{"instance": "Heisenberg/triangular_144_P", "energy_per_site": -0.549829765133095, "sigma_per_site": 3.417676705900466e-05, "variance": 7.492900407715722e-05, "rhat": 1.0082371432757495, "samples": 65536, "parameters": 84128, "train_seconds": 7637.221260547638}
+
+# op_verify.py score, seed 1: E/site -0.54977401 +- 2.7e-05, status pass, qualified True, 65536 samples, 18.9 min
+
+# op_verify.py score, seed 2: E/site -0.54981586 +- 2.5e-05, status warn, qualified True, 65536 samples, 20.6 min
+
+# op_verify.py combine
+{"instance_id": "Heisenberg/triangular_144_P", "verifier": "op-verify 1 (qrec_verify v1.11)", "agreement_sigmas": 1.1273511630113833, "energy_per_site": -0.5497966346842128, "sigma_per_site": 1.8497073009831646e-05, "energy_total": -316.68286157810655, "sigma_total": 0.010654314053663029, "gap": -0.0008517370492792585, "new_record": true, "verified": true}
+
+# op_verify.py logpsi-check
+{
+ "n": 64,
+ "max_abs_dlog_abs": 1.4210854715202004e-13,
+ "max_abs_dphase": 1.1368683772161603e-13,
+ "pass": true,
+ "framework": "flax"
+}

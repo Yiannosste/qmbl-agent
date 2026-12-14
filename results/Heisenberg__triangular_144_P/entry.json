@@ -1,0 +1,42 @@
+{
+ "instance_id": "Heisenberg/triangular_144_P",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "measurements": [
+  {
+   "seed": 1,
+   "energy_per_site": -0.5497740112228704,
+   "sigma_per_site": 2.729209478126025e-05,
+   "status": "pass",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 1132.011653867,
+   "state_hash": "0670abb445c5b8d3"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -0.5498158552162082,
+   "sigma_per_site": 2.515591085180961e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 1233.287847245,
+   "state_hash": "0670abb445c5b8d3"
+  }
+ ],
+ "agreement_sigmas": 1.1273511630113833,
+ "energy_per_site": -0.5497966346842128,
+ "sigma_per_site": 1.8497073009831646e-05,
+ "energy_total": -316.68286157810655,
+ "sigma_total": 0.010654314053663029,
+ "target": {
+  "energy_per_site": -0.5493287510347222,
+  "sigma_per_site": 9.793055555555556e-05,
+  "method": "VMC",
+  "reference": "Moss, Wiersema, Hibat-Allah, Carrasquilla & Melko, Leveraging recurrence in neural network wavefunctions for large-scale simulations of Heisenberg antiferromagnets on the triangular lattice, Phys. Rev. B 112, 134449 (2025), arXiv:2505.20406"
+ },
+ "gap": -0.0008517370492792585,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true
+}

@@ -1,0 +1,42 @@
+{
+ "instance_id": "Heisenberg/honeycomb-7x7_98_P",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "measurements": [
+  {
+   "seed": 1,
+   "energy_per_site": -0.5459598022149434,
+   "sigma_per_site": 5.664277782442047e-06,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 2243.475393597,
+   "state_hash": "d88c3a20de46a4e4"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -0.5459746814693888,
+   "sigma_per_site": 5.798576820273668e-06,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 2406.6942054900005,
+   "state_hash": "d88c3a20de46a4e4"
+  }
+ ],
+ "agreement_sigmas": 1.8355811109522944,
+ "energy_per_site": -0.5459670675404437,
+ "sigma_per_site": 4.051896729464133e-06,
+ "energy_total": -214.01909047585391,
+ "sigma_total": 0.0015883435179499402,
+ "target": {
+  "energy_per_site": -0.5421,
+  "sigma_per_site": 0.00039999999999999996,
+  "method": "VMC",
+  "reference": "Fu, Zhang, Zhang, Ling, Xu & Ji, Lattice Convolutional Networks for Learning Ground States of Quantum Many-Body Systems, Proc. 2024 SIAM Int. Conf. on Data Mining (SDM), pp. 490-498 (2024), arXiv:2206.07370"
+ },
+ "gap": -0.007133494817272894,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true
+}

@@ -1,0 +1,27 @@
+system: "DMRG matrix product state (QMBL agent)"
+team: "yiannosste"
+contact: "https://github.com/Yiannosste"
+ai_involvement: "ai"
+ai_model: "AI_MODEL_TO_FILL"
+harness: "Claude Code"
+instance: "J1J2/square_100_O_0.8"
+energy_per_site: -0.5168101610
+sigma_per_site: null
+sigma_method: "deterministic"
+samples: null
+state:
+  framework: "mps"
+  entry_point: null
+  build: null
+  kernel: null
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/COMMIT_SHA_TO_FILL"
+  checkpoint_url: "CHECKPOINT_URL_TO_FILL"
+  checkpoint_sha256: "c45013c41e89065699693cb47e1e0ef1770b3285d5235653e4ac97eda4f413f7"
+  licence: "Apache-2.0"
+compute:
+  hardware: "4 shared CPU cores, 15 GB RAM (cloud container)"
+  gpu_hours: null
+  cpu_core_hours: 2.2
+  notes: "DMRG up to D = 450 took 2336 s of wall time on 3 threads that shared the cores with other runs; our own mps-score took 945 s on 1 thread"
+paper: null
+date: "2026-12-14"

@@ -1,0 +1,57 @@
+{
+ "j1j2-36-035-b": {
+  "instance": "J1J2/square_36_P_0.35",
+  "state": "sq_l6f8",
+  "method": "gcnn",
+  "bar": "-0.54134(1) (VMC, Gutzwiller, Becca et al. 2010)",
+  "system": "GCNN with sign-rule prefactor (QMBL agent)",
+  "what": "A group-convolutional state for the spin-1/2 J1-J2 Heisenberg model on the periodic 6 x 6 square lattice at\nJ2 = 0.35: log psi(x) = GCNN(x) + i pi N_up(A), where A is the sublattice of even x + y. The second term is the\nMarshall sign of the unfrustrated model and the network learns the deviation from it. The network is NetKet's\n`GCNN` over the full space group (translations and C4v, 288 elements) in the trivial representation: 6 layers of\n8 feature maps, complex parameters, complex output, 92,496 parameters.",
+  "train": "4096 samples per step from 1024 Metropolis chains with exchange moves on the J1 and J2 bonds, 300 steps from NetKet's default initialisation, learning rate 0.02 with cosine decay to 5 %, diagonal shift from 1e-2 to 1e-4.",
+  "bar_energy": -0.54134,
+  "bar_sigma": 1e-05
+ },
+ "ss144": {
+  "instance": "ShastrySutherland/square_144_P_J0.7_Jd1",
+  "state": "ss_l4f8",
+  "method": "gcnn",
+  "bar": "-0.37627 (VMC, Gutzwiller, Chen & Liu 2026)",
+  "system": "GCNN with sign-rule prefactor (QMBL agent)",
+  "what": "A group-convolutional state for the spin-1/2 Shastry-Sutherland model on the periodic 12 x 12 square lattice\nat J = 0.7, Jd = 1: log psi(x) = GCNN(x) + i pi N_up(A), where A is the sublattice of even x + y (the Marshall\nsign of the square-lattice bonds). The network is NetKet's `GCNN` over every permutation of the sites that maps\nsquare bonds to square bonds and dimers to dimers (the space group of the lattice, 288 elements on this torus),\nin the trivial representation: 4 layers of 8 feature maps, complex parameters, complex output, 56,480 parameters.\nThe same family on the 6 x 6 lattice reaches -0.3852 after 30 steps (exact: -0.388578); without the sign prefactor\nit stays at -0.336, so the prefactor matters.",
+  "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the bonds, 300 steps from NetKet's default initialisation, learning rate 0.02 with cosine decay to 5 %, diagonal shift from 1e-2 to 1e-4.",
+  "bar_energy": -0.37627,
+  "bar_sigma": 0
+ },
+ "tri144": {
+  "instance": "Heisenberg/triangular_144_P",
+  "state": "tri120_l4f8",
+  "method": "gcnn",
+  "bar": "-0.54933(10) (VMC, 2D RNN, Moss et al. 2025)",
+  "system": "GCNN with 120-degree phase prefactor (QMBL agent)",
+  "what": "A group-convolutional state for the spin-1/2 Heisenberg antiferromagnet on the periodic 12 x 12 triangular\nlattice: log psi(x) = GCNN(x) + i (2 pi / 3) sum_{i up} c_i, where c_i = 0, 1, 2 is the three-sublattice colour of\nsite i. The second term holds the phases of the classical 120-degree state with the ordering plane perpendicular\nto the quantisation axis, and the network learns the deviation from it. The network is NetKet's `GCNN` over the\ntranslations and the C3 rotations about a site (432 elements), which keep the colours: 4 layers of 8 feature\nmaps, complex parameters, complex output, 84,128 parameters.",
+  "train": "600 steps from NetKet's default initialisation, 1024 Metropolis chains with exchange moves on the bonds: 225 steps with 2048 samples per step and the learning rate going from 0.02 to 0.009, then 375 steps with 4096 samples per step and the learning rate going from 0.009 to 0.0007 (cosine). Diagonal shift from 1e-2 to 1e-4. The energy followed the learning rate closely (a noise floor), so the second part with more samples and a smaller rate gave the last 0.004 per site.",
+  "bar_energy": -0.549329,
+  "bar_sigma": 9.8e-05
+ },
+ "hc98h": {
+  "instance": "Heisenberg/honeycomb-7x7_98_P",
+  "state": "hc_l4f8",
+  "method": "gcnn",
+  "bar": "-0.5421(4) (VMC, LCN, Fu et al. 2022)",
+  "system": "GCNN with sign-rule prefactor (QMBL agent)",
+  "what": "A group-convolutional state for the spin-1/2 Heisenberg antiferromagnet on the periodic honeycomb lattice of\n7 x 7 two-site cells (98 sites): log psi(x) = GCNN(x) + i pi N_up(A), with A one of the two sublattices (the\nMarshall sign, exact for this bipartite model). The network is NetKet's `GCNN` over the full space group\n(49 translations times C6v, 588 elements): 4 layers of 8 feature maps, complex parameters, complex output,\n113,712 parameters.",
+  "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the bonds, 300 steps from NetKet's default initialisation, learning rate 0.02 with cosine decay to 5 %, diagonal shift from 1e-2 to 1e-4.",
+  "bar_energy": -0.5421,
+  "bar_sigma": 0.0004
+ },
+ "hc98j": {
+  "instance": "J1J2/honeycomb-7x7_98_P_0.2",
+  "state": "hc_l4f8",
+  "method": "gcnn",
+  "bar": "-0.4538(4) (VMC, LCN, Fu et al. 2022)",
+  "system": "GCNN with sign-rule prefactor (QMBL agent)",
+  "what": "A group-convolutional state for the spin-1/2 J1-J2 Heisenberg model on the periodic honeycomb lattice of\n7 x 7 two-site cells (98 sites) at J2 = 0.2: log psi(x) = GCNN(x) + i pi N_up(A), with A one of the two\nsublattices. The second term is the Marshall sign of the unfrustrated model and the network learns the deviation\nfrom it. The network is NetKet's `GCNN` over the full space group (49 translations times C6v, 588 elements):\n4 layers of 8 feature maps, complex parameters, complex output, 113,712 parameters.",
+  "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the J1 and J2 bonds, 400 steps starting from our state for the Heisenberg model on the same lattice (`Heisenberg/honeycomb-7x7_98_P`), learning rate 0.02 with cosine decay to 5 %, diagonal shift from 1e-2 to 1e-4.",
+  "bar_energy": -0.4538,
+  "bar_sigma": 0.0004
+ }
+}

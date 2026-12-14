@@ -1,0 +1,2 @@
+[mps] tJ/rectangular-6x8_48_O_h6_J0.4: tJ/rectangular-6x8_48_O_h6_J0.4: 164 pair terms, 0 on-site terms, max D 50; chi_max 1994; <H> needs 365 Tflop, 7.28 GB; file 3.87 GB
+[mps-score] E/site -0.606277759566 (exact contraction), status warn, qualified True; format pass; size pass; real pass; sector pass; stated energy pass; sampling warn

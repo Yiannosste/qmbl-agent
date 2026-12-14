@@ -1,0 +1,2 @@
+[mps] J1J2/square_100_O_0.7: J1J2/square_100_O_0.7: 342 pair terms, 0 on-site terms, max D 35; chi_max 1974; <H> needs 265 Tflop, 6.1 GB; file 4.2 GB
+[mps-score] E/site -0.474454235660 (exact contraction), status warn, qualified True; format pass; size pass; real pass; sector pass; stated energy pass; sampling warn

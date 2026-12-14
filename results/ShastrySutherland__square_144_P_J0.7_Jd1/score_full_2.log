@@ -1,0 +1,7 @@
+[ss144 s2] [score] ShastrySutherland/square_144_P_J0.7_Jd1: PT exchange J1+J2 bonds, 256 chains x 16 replicas; budget 65536 samples; cap 8.0 h; seed 2
+[ss144 s2] [score] local-energy check (block 0): max |dE| 4.54e-12, pass True
+[ss144 s2] [score] 16384 samples, 22.1 min, E_total -220.973277, sigma_total 0.0319
+[ss144 s2] [score] 32768 samples, 25.6 min, E_total -220.947665, sigma_total 0.0212
+[ss144 s2] [score] 49152 samples, 29.0 min, E_total -220.953804, sigma_total 0.0211
+[ss144 s2] [score] 65536 samples, 32.4 min, E_total -220.954407, sigma_total 0.015
+[ss144 s2] [score] E/site -0.38360140 +- 2.6e-05, status warn, qualified True, 65536 samples, 0.54 h

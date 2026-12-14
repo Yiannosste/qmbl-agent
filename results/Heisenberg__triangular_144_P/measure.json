@@ -1,0 +1,10 @@
+{
+ "instance": "Heisenberg/triangular_144_P",
+ "energy_per_site": -0.549829765133095,
+ "sigma_per_site": 3.417676705900466e-05,
+ "variance": 7.492900407715722e-05,
+ "rhat": 1.0082371432757495,
+ "samples": 65536,
+ "parameters": 84128,
+ "train_seconds": 7637.221260547638
+}

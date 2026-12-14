@@ -1,0 +1,10 @@
+{
+ "instance": "Heisenberg/honeycomb-7x7_98_P",
+ "energy_per_site": -0.5459476759451264,
+ "sigma_per_site": 5.717114635524132e-06,
+ "variance": 1.2593390030681517e-06,
+ "rhat": 1.016301241845348,
+ "samples": 65536,
+ "parameters": 113712,
+ "train_seconds": 292.0842206478119
+}

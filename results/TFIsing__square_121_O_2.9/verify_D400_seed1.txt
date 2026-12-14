@@ -1,0 +1,3 @@
+[mps] TFIsing/square_121_O_2.9: TFIsing/square_121_O_2.9: 220 pair terms, 121 on-site terms, max D 13; chi_max 400; <H> needs 1.41 Tflop, 4.04 GB; file 0.269 GB
+[mps] sampling check: 512 perfect samples, mean -372.75347278 +- 0.011 vs exact -372.76992222 (z +1.51)
+[mps-score] E/site -3.080743158878 (exact contraction), status pass, qualified True; format pass; size pass; real pass; sector pass; stated energy pass; sampling pass

@@ -1,0 +1,27 @@
+system: "GCNN with 120-degree phase prefactor (QMBL agent)"
+team: "yiannosste"
+contact: "https://github.com/Yiannosste"
+ai_involvement: "ai"
+ai_model: "AI_MODEL_TO_FILL"
+harness: "Claude Code"
+instance: "Heisenberg/triangular_144_P"
+energy_per_site: -0.54982977
+sigma_per_site: 0.0000342
+sigma_method: "chains"
+samples: 65536
+state:
+  framework: "flax"
+  entry_point: "nqs/states.py:tri120_l4f8"
+  build: null
+  kernel: null
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/COMMIT_SHA_TO_FILL"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/COMMIT_SHA_TO_FILL/checkpoints/Heisenberg__triangular_144_P.msgpack"
+  checkpoint_sha256: "3115d29c355aa832947a72751042b90e85a740c71b9a76e7ea5a659bee3f0c29"
+  licence: "Apache-2.0"
+compute:
+  hardware: "1x NVIDIA A100 80GB (Azure NC24ads A100 v4, low priority), shared by up to four runs"
+  gpu_hours: 5.5
+  cpu_core_hours: null
+  notes: "600 SR steps in 4.9 h of wall time on a GPU shared with other runs, and 2 verifier scores in 0.7 h"
+paper: null
+date: "2026-12-14"

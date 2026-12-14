@@ -1,0 +1,23 @@
+[score] ShastrySutherland/square_144_P_J0.7_Jd1: PT exchange J1+J2 bonds, 256 chains x 16 replicas; budget 65536 samples; cap 8.0 h; seed 1
+[score] burn-in 256/4096 sweeps per chain, 0.3 min
+[score] burn-in 512/4096 sweeps per chain, 0.4 min
+[score] burn-in 768/4096 sweeps per chain, 0.5 min
+[score] burn-in 1024/4096 sweeps per chain, 0.6 min
+[score] burn-in 1280/4096 sweeps per chain, 0.7 min
+[score] burn-in 1536/4096 sweeps per chain, 0.8 min
+[score] burn-in 1792/4096 sweeps per chain, 0.8 min
+[score] burn-in 2048/4096 sweeps per chain, 0.9 min
+[score] burn-in 2304/4096 sweeps per chain, 1.0 min
+[score] burn-in 2560/4096 sweeps per chain, 1.0 min
+[score] burn-in 2816/4096 sweeps per chain, 1.1 min
+[score] burn-in 3072/4096 sweeps per chain, 1.2 min
+[score] burn-in 3328/4096 sweeps per chain, 1.3 min
+[score] burn-in 3584/4096 sweeps per chain, 1.4 min
+[score] burn-in 3840/4096 sweeps per chain, 1.5 min
+[score] burn-in 4096/4096 sweeps per chain, 1.6 min
+[score] local-energy check (block 0): max |dE| 3.61e-12, pass True
+[score] 16384 samples, 63.8 min, E_total -220.939774, sigma_total 0.0305
+[score] 32768 samples, 91.6 min, E_total -220.934394, sigma_total 0.0206
+[score] 49152 samples, 113.7 min, E_total -220.945153, sigma_total 0.021
+[score] 65536 samples, 145.8 min, E_total -220.945578, sigma_total 0.0146
+[score] E/site -0.38358607 +- 2.5e-05, status warn, qualified True, 65536 samples, 2.43 h

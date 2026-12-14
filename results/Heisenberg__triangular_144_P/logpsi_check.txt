@@ -1,0 +1,7 @@
+{
+ "n": 64,
+ "max_abs_dlog_abs": 1.4210854715202004e-13,
+ "max_abs_dphase": 1.1368683772161603e-13,
+ "pass": true,
+ "framework": "flax"
+}

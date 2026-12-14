@@ -1,0 +1,38 @@
+{
+  "model": "J1J2",
+  "lattice": "square",
+  "n_sites": 36,
+  "boundary": "P",
+  "params": {
+    "J2": 0.35
+  },
+  "instance_id": "J1J2/square_36_P_0.35",
+  "rows": [
+    {
+      "energy": -77.95296,
+      "sigma": 0.00144,
+      "energy_variance": null,
+      "dof": 36,
+      "einf": 0,
+      "v_score": null,
+      "method": "VMC",
+      "ansatz": "Gutzwiller",
+      "method_detail": "projected BCS, Δ_AF = 0, no Jastrow factor",
+      "method_as_published": "pBCS (projected BCS, Delta_AF = 0, no Jastrow factor)",
+      "family": "classic VMC",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "arXiv:0905.4854",
+      "peer_reviewed": false,
+      "source": "sweep-allresults-2026-12-03",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-12-03",
+        "method": "source text of arXiv:0905.4854 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; reading of the arXiv text and the published chapter (2026-12-03)",
+        "reported_as": "-0.54134(1)",
+        "note": "Table 1.1, row 0.35, column EpBCS (sources/0905.4854.txt line 988); the published chapter (Introduction to Frustrated Magnetism, Springer Ser. Solid-State Sci. 164, pp. 379-406, doi:10.1007/978-3-642-10589-0_15) prints it as Table 15.1 with the same digits (publisher PDF read 2026-12-03). The other cells of the row are held: E0 (-0.54548) and the two bosonic RVB columns are quoted, the latter from Refs. [57] and [58]. | Same convention as the six rows of this table already filed (pass sweep-rows-2026-11-29-qrec): energies per site of the J1-J2 model with S.S couplings on the 6 x 6 torus, J1 = 1; stored x 4 x 36 on the Pauli scale.",
+        "secondary_of": null
+      }
+    }
+  ]
+}

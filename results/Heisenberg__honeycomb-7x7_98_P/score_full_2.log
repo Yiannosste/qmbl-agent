@@ -1,0 +1,7 @@
+[hc98h s2] [score] Heisenberg/honeycomb-7x7_98_P: PT exchange J1+J2 bonds, 256 chains x 16 replicas; budget 65536 samples; cap 8.0 h; seed 2
+[hc98h s2] [score] local-energy check (block 0): max |dE| 1.95e-12, pass True
+[hc98h s2] [score] 16384 samples, 12.8 min, E_total -214.023066, sigma_total 0.00479
+[hc98h s2] [score] 32768 samples, 21.9 min, E_total -214.023285, sigma_total 0.00326
+[hc98h s2] [score] 49152 samples, 30.9 min, E_total -214.022488, sigma_total 0.0031
+[hc98h s2] [score] 65536 samples, 40.1 min, E_total -214.022075, sigma_total 0.00227
+[hc98h s2] [score] E/site -0.54597468 +- 5.8e-06, status warn, qualified True, 65536 samples, 0.67 h

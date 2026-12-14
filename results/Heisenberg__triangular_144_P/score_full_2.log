@@ -1,0 +1,7 @@
+[tri144 s2] [score] Heisenberg/triangular_144_P: PT exchange J1+J2 bonds, 256 chains x 16 replicas; budget 65536 samples; cap 8.0 h; seed 2
+[tri144 s2] [score] local-energy check (block 0): max |dE| 3.05e-11, pass True
+[tri144 s2] [score] 16384 samples, 9.2 min, E_total -316.681025, sigma_total 0.029
+[tri144 s2] [score] 32768 samples, 13.9 min, E_total -316.688427, sigma_total 0.0203
+[tri144 s2] [score] 49152 samples, 16.9 min, E_total -316.687123, sigma_total 0.0202
+[tri144 s2] [score] 65536 samples, 20.6 min, E_total -316.693933, sigma_total 0.0145
+[tri144 s2] [score] E/site -0.54981586 +- 2.5e-05, status warn, qualified True, 65536 samples, 0.34 h

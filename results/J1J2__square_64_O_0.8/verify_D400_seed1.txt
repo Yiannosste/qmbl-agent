@@ -1,0 +1,3 @@
+[mps] J1J2/square_64_O_0.8: J1J2/square_64_O_0.8: 210 pair terms, 0 on-site terms, max D 29; chi_max 1698; <H> needs 85.8 Tflop, 5.29 GB; file 1.86 GB
+[mps] sampling check: 512 perfect samples, mean -129.14821797 +- 0.078 vs exact -129.23307100 (z +1.09)
+[mps-score] E/site -0.504816683592 (exact contraction), status pass, qualified True; format pass; size pass; real pass; sector pass; stated energy pass; sampling pass

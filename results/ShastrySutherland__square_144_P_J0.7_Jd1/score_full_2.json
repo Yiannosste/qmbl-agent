@@ -1,0 +1,262 @@
+{
+ "instance_id": "ShastrySutherland/square_144_P_J0.7_Jd1",
+ "state": "/mnt/azureml/cr/j/02a7009794714a5dbc0c944523399f3e/exe/wd/work/out_ss144/params.msgpack",
+ "sampler": "PT exchange J1+J2 bonds, 256 chains x 16 replicas",
+ "energy_total": -220.9544074463676,
+ "sigma_total": 0.014991591527272858,
+ "energy_per_site": -0.38360140181661045,
+ "sigma_per_site": 2.60270686237376e-05,
+ "variance_total": 14.610849742015413,
+ "v_score": 0.04309556993630859,
+ "einf": 0.0,
+ "dof": 144,
+ "status": "warn",
+ "gates": [
+  {
+   "name": "chains",
+   "status": "pass",
+   "detail": "M = 256"
+  },
+  {
+   "name": "rhat",
+   "status": "warn",
+   "detail": "max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0119"
+  },
+  {
+   "name": "ess",
+   "status": "pass",
+   "detail": "ESS bulk 66250, tail 64823, IAT 0.98"
+  },
+  {
+   "name": "sigma_agreement",
+   "status": "pass",
+   "detail": "sigma max/min over (IAT, blocking, chain means) = 1.01"
+  },
+  {
+   "name": "thermalisation",
+   "status": "pass",
+   "detail": "Geweke z -1.07, halves z +0.46, MSER cut 0.0% (z +0.00)"
+  },
+  {
+   "name": "tails",
+   "status": "warn",
+   "detail": "Hill tail index 2.46 (sqrt-n 2.46, 0.1% 2.99)"
+  },
+  {
+   "name": "acceptance",
+   "status": "pass",
+   "detail": "mean 0.9961, chain min 0.9961, last/first 1.02, frozen chains 0"
+  },
+  {
+   "name": "modes",
+   "status": "pass",
+   "detail": "high-log|psi| chains 0.000 at +0.00, weight 0"
+  }
+ ],
+ "values": {
+  "e_rhat": 1.0007299740465014,
+  "e_rhat_bulk": 1.0002006133473826,
+  "e_rhat_folded": 1.0007299740465014,
+  "logabs_rhat": 1.0118715685530113,
+  "logabs_rhat_bulk": 1.0118715685530113,
+  "logabs_rhat_folded": 1.0021038383967342,
+  "ess_bulk": 66250.11144818128,
+  "ess_tail": 64822.63797370537,
+  "ess_raw": 66698.73843856627,
+  "iat": 0.9825673098804226,
+  "tau_netket": -0.008716345059788688,
+  "sigma": 0.014991591527272858,
+  "sigma_iat": 0.014800586568229615,
+  "sigma_blocking": 0.014987881217551931,
+  "sigma_chain_means": 0.014991591527272858,
+  "sigma_ratio_max_min": 1.0129052290031022,
+  "blocking_out_of_levels": false,
+  "geweke_z": -1.071033286728687,
+  "halves_z": 0.4596018770390701,
+  "mser_cut_fraction": 0.0,
+  "mser_cut_steps": 0,
+  "mser_cut_z": 0.0,
+  "alpha": 2.464015098163514,
+  "alpha_sqrt_n": 2.464015098163514,
+  "alpha_0p1pct": 2.992397298515918,
+  "trim_1e-4_shift_iid_sigma": -0.3775674473510812,
+  "acceptance_mean": 0.99609375,
+  "acceptance_chain_min": 0.99609375,
+  "acceptance_last_over_first": 1.0158730158730158,
+  "chains_frozen_last_quarter": 0,
+  "high_chain_fraction": 0.0,
+  "high_chain_delta_logabs": 0.0,
+  "mode_weight": 0.0,
+  "logabs_chain_median_spread": 1.9999800668599264
+ },
+ "n_chains": 256,
+ "n_steps": 256,
+ "n_samples": 65536,
+ "imag_max": 22.563444140998175,
+ "wall_s": 1942.5939176840002,
+ "device": "cuda:0",
+ "netket": "3.22.4",
+ "jax": "0.8.3",
+ "host": "23c047c75c8d4204b8aa9caae5389d52000000",
+ "seed": 2,
+ "n_burn": 4096,
+ "record": {
+  "energy_total": -216.73152,
+  "sigma_total": null,
+  "energy_per_site": -0.37627,
+  "method": "VMC",
+  "bound_type": "variational",
+  "reference": "Chen & Liu, Deconfined gapless phases and criticalities in the Shastry-Sutherland antiferromagnet, Phys. Rev. B 113, 224440 (2026), doi:10.1103/hvlq-d179, arXiv:2503.20122"
+ },
+ "margin_per_site": 0.007331401816610455,
+ "z_vs_record": 281.68373175625163,
+ "beats_qmbl_bar": true,
+ "beats_project_bar": true,
+ "state_hash": "85aa431e377f90ec",
+ "stop": "budget",
+ "kernel_checks": [
+  {
+   "n": 32,
+   "max_abs_diff": 4.540008829184758e-12,
+   "max_rel": 2.0906481646049804e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 0"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 3.0696937394057734e-12,
+   "max_rel": 1.397117605229001e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 1"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 9.664000061182961e-13,
+   "max_rel": 4.354131776338668e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 2"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.791977782861122e-12,
+   "max_rel": 1.2563406927776513e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 3"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 3.0994803720326142e-12,
+   "max_rel": 1.4107999216878425e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 4"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 9.722505621900255e-13,
+   "max_rel": 4.377320077948989e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 5"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 3.2987378036310007e-12,
+   "max_rel": 1.5272906664719434e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 6"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.0614034346361752e-12,
+   "max_rel": 4.707602067058266e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 7"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.0053666891606815e-12,
+   "max_rel": 9.061149147241115e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 8"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.122586406276631e-12,
+   "max_rel": 9.65210468373888e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 9"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 3.661679325579299e-12,
+   "max_rel": 1.6415453540216772e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 10"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.2748084893777776e-12,
+   "max_rel": 1.0321774729219936e-14,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 11"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.8190262256012008e-12,
+   "max_rel": 8.181081845581887e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 12"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 9.735361019666955e-13,
+   "max_rel": 4.423101246989149e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 13"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.2133499352654948e-12,
+   "max_rel": 9.868641476371295e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 14"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.1635554317753256e-12,
+   "max_rel": 9.950326336037601e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 15"
+  }
+ ],
+ "repeat_check": {
+  "n": 736,
+  "max_diff": 0.0,
+  "tol": 1e-08,
+  "pass": true
+ },
+ "local_energy": "netket generic, cross-checked",
+ "budget_samples": 65536,
+ "sigma_target_per_site": null,
+ "qualified": true,
+ "__METRIC__": -0.38360140181661045,
+ "scorer": "qrec_verify.score v1.11",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "state_spec": "/mnt/azureml/cr/j/02a7009794714a5dbc0c944523399f3e/exe/wd/work/states.py:ss_l4f8",
+ "state_framework": "flax"
+}

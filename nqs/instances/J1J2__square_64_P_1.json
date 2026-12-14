@@ -1,0 +1,139 @@
+{
+  "model": "J1J2",
+  "lattice": "square",
+  "n_sites": 64,
+  "boundary": "P",
+  "params": {
+    "J2": 1
+  },
+  "instance_id": "J1J2/square_64_P_1",
+  "rows": [
+    {
+      "energy": -179.330048,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 64,
+      "einf": 0,
+      "v_score": null,
+      "method": "VMC",
+      "ansatz": "ViT",
+      "method_detail": "",
+      "method_as_published": "ViT",
+      "family": "transformer / ViT",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Extremely slow scaling of minimal Hamming distance in quantum sampling data, arXiv:2606.04558",
+      "peer_reviewed": false,
+      "source": "sweep-allresults-2026-09-28",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-09-28",
+        "method": "source text of arXiv:2606.04558 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.700508",
+        "note": "Table I, row J2=1.00, column '8×8, ViT (this work)' | Table I prints energy per site in S.S units: its J2 = 0 QMC column equals Sandvik's exact values on Heisenberg/square_64_P and square_100_P.",
+        "secondary_of": null,
+        "second_read": {
+          "checked_on": "2026-09-29",
+          "scope": "value",
+          "method": "arXiv:2606.04558v2 (15 Sep 2026) PDF, pypdf layout and plain mode, and v2 arXiv HTML (LaTeXML table parsed with node); v1 (3 Jun 2026) PDF and HTML read the same way; Table I agrees cell by cell in all four extractions (only citation numbers change between v1 and v2)",
+          "location": "Table I, row J2 = 1.00, column '8x8, ViT (this work)'",
+          "reported_as": "-0.700508 (energy per site, S.S units, J1 = 1; no error bar printed)",
+          "conversion": "-0.700508 x 4 x 64 = -179.330048 (stored -179.330048, exact match)",
+          "note": "Independent second read of a QMBL-added row. Hamiltonian H = J1 sum_<i,j> S_i S_j + J2 sum_<<i,j>> S_i S_j with spin-1/2 operators (v1 Eq. 4, v2 Eq. 6), 'square lattice with periodic boundary conditions and N = 36, 64 and 100 spins 1/2'; Table I is per site in S.S units with J1 = 1 (the paper's own 6x6 ED column and its quoted Sandvik QMC cells fix it). Size, boundary and J2 agree with the instance; 'ViT' is a variational NQS, so bound_type variational is right; method_as_published 'ViT' is the column header; peer_reviewed false is right (no journal reference on the abs page, 2026-09-29); primary (column '(this work)'). Kind of number: the authors' extended data (2026-09-28) states that Table I lists the best of ten checkpoints (every 150 of 1500 epochs), each a 4096-sample estimate; no error bar is printed, so sigma stays null (RULES.md 6).",
+          "source_entry": "VP5-arxiv-2606-04558#68 (qmbl-verify 2026-09-29; reader verification, not in a skeptic's scope; applied by ruling A2, 2026-10-02)"
+        }
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": 4096,
+        "wall_clock": null,
+        "reported_as": "\"The corresponding number of samples is\" ... \"4096.\"",
+        "source": "arXiv:2606.04558, located by string match in the committed source text"
+      },
+      "artifacts": {
+        "libraries": [
+          {
+            "name": "NetKet",
+            "version": null,
+            "url": "https://www.netket.org/"
+          }
+        ],
+        "libraries_read_from": {
+          "quote": "In turn, for larger systems one needs to employ an approximate scheme, such as variational neural quantum state (NQS) approach. We use the NetKet package realization [27, 28] of an attention-based vision transformer wave function [25, 26]",
+          "location": "arXiv:2606.04558 (sources/2606.04558.txt), Appendix A (Calculation details); also main text: \"wave function representation [25, 26] as realized in the NetKet package [27, 28]\"",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/libraries-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -179.016,
+      "sigma": 0.072,
+      "energy_variance": null,
+      "dof": 64,
+      "einf": 0,
+      "v_score": null,
+      "method": "VMC",
+      "ansatz": "ClebschTree",
+      "method_detail": "",
+      "method_as_published": "ClebschTree",
+      "family": "other NQS",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Vieijra & Nys, Many-Body Quantum States with Exact Conservation of Non-Abelian and Lattice Symmetries through Variational Monte Carlo, Phys. Rev. B 104, 045123 (2021), arXiv:2104.14869, doi:10.1103/PhysRevB.104.045123",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-11-11",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-11-11",
+        "method": "source text of arXiv:2104.14869 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "−44.75400± 0.01800",
+        "note": "Table I, row ClebschTree (Ours), J2/J1=1; version read: arXiv 2104.14869v2 text (sources/2104.14869.txt); journal version not read in this pass | total S.S /64; 8x8 PBC, J2=J1=1; catalogue best -0.7005 is close, consistent with S.S per site",
+        "secondary_of": null
+      },
+      "compute": {
+        "parameters": null,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": 4096,
+        "wall_clock": null,
+        "reported_as": "\"...all layers and angular momenta. We optimize our models through VMC with learning rate η = 0.001 andNsamples = 4096. Figure 2 shows the com- puted ground-state energy of theJ1-J2 model at diﬀerent ratiosJ2/J1 on a 4×4 lattice with periodic b...\"",
+        "source": "arXiv:2104.14869, located by string match in the committed source text"
+      },
+      "corrections": [
+        {
+          "field": "sigma",
+          "to": 0.072,
+          "reported_as": "−44.75400 ±  0.01800 (total energy, S.S units, J1 = 1)",
+          "location": "Table I (App. A) \"Results for 8x8 lattice for various J2/J1\", row ClebschTree (Ours), column J2/J1 = 1 (PRB p. 10 / arXiv v2 p. 10)",
+          "version_read": "Phys. Rev. B 104, 045123 (2021) publisher PDF (journals.aps.org, fetched 2026-11-11) and arXiv:2104.14869v2 (and v1), pypdf layout and plain mode; Table I identical in all three",
+          "conversion": "energy -44.754 * 4 = -179.016 (agrees with stored); sigma 0.018 * 4 = 0.072 (Pauli total); pass field sigma_per_site = 0.018/64 = 0.00028125",
+          "checked_on": "2026-11-11",
+          "reason": "The table prints an error bar beside every ClebschTree energy; the row stored none. The table is in total S.S units (RBM+symm -43.10268/64 = -0.673479 per site, the known 8x8 value), so the stored Pauli sigma is 4x the printed bar. QMBL already stores VarBench's ClebschTree uploads at J2 = 0.5 and 0.55 with exactly 4x the bars this table prints (0.0168 = 4*0.0042, 0.0204 = 4*0.0051), the same convention. The paper does not define the bar (App. B: 4096 samples per estimate); state that in the note. Energy, 8x8 PBC (Sec. III: \"We benchmark our method on the 8x8 lattice with PBC\"), J1 = 1, J2 and class are correct.",
+          "source_entry": "RP2-hubbard-heisenberg-j1j2#45 (qmbl-verify 2026-11-11)",
+          "from": null
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the J1J2-square instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 77,
+      "found": 1,
+      "note": "140 citing works, 140 on arXiv, 139 fetched; 77 read in full, 62 excluded by a text filter (no energy to four decimals, or no QMBL model named). Energies from: arXiv:2606.04558."
+    },
+    {
+      "checked_on": "2026-11-29",
+      "method": "citation screen of the seed papers of the J1J2-square instances, restricted to citing works dated before 2024 whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 101,
+      "found": 1,
+      "note": "210 citing works, 210 on arXiv, 209 fetched; 101 read in full, 108 excluded by a text filter (no energy to four decimals, or no QMBL model named). Energies from: arXiv:2104.14869."
+    }
+  ]
+}

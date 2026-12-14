@@ -1,0 +1,10 @@
+{
+ "instance": "J1J2/square_36_P_0.35",
+ "energy_per_site": -0.5454556094934684,
+ "sigma_per_site": 9.97190785433088e-06,
+ "variance": 6.495131145401124e-06,
+ "rhat": 1.008031791312186,
+ "samples": 65536,
+ "parameters": 92496,
+ "train_seconds": 183.200355052948
+}

@@ -1,0 +1,61 @@
+# training log (python train.py, resumable; 'resumed' lines mark restarts of the low-priority node)
+ShastrySutherland/square_144_P_J0.7_Jd1: N=144 parameters=56480 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=56480, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it     0  E/site -0.230419 +- 9.6e-04  var 1.79e-03  rhat 1.225  acc 0.99  98s
+full it    10  E/site -0.360237 +- 4.6e-04  var 4.13e-04  rhat 1.225  acc 0.38  295s
+full it    20  E/site -0.359404 +- 1.0e-03  var 1.24e-03  rhat 1.225  acc 0.34  494s
+full it    30  E/site -0.374096 +- 2.9e-04  var 1.65e-04  rhat 1.225  acc 0.31  692s
+full it    40  E/site -0.376437 +- 2.5e-04  var 1.27e-04  rhat 1.225  acc 0.29  891s
+full it    50  E/site -0.377965 +- 2.5e-04  var 1.25e-04  rhat 1.225  acc 0.28  1090s
+full it    60  E/site -0.378936 +- 2.1e-04  var 8.76e-05  rhat 1.225  acc 0.28  1289s
+full it    70  E/site -0.379978 +- 1.8e-04  var 7.07e-05  rhat 1.225  acc 0.27  1487s
+full it    80  E/site -0.379954 +- 1.9e-04  var 7.34e-05  rhat 1.225  acc 0.28  1686s
+full it    90  E/site -0.380879 +- 1.8e-04  var 7.25e-05  rhat 1.225  acc 0.26  1884s
+full it   100  E/site -0.380800 +- 1.9e-04  var 7.22e-05  rhat 1.225  acc 0.26  2083s
+full it   110  E/site -0.380680 +- 2.0e-04  var 7.92e-05  rhat 1.225  acc 0.26  2281s
+full it   120  E/site -0.380841 +- 1.7e-04  var 5.55e-05  rhat 1.225  acc 0.27  2480s
+full it   130  E/site -0.381286 +- 1.9e-04  var 7.20e-05  rhat 1.225  acc 0.26  2678s
+full it   140  E/site -0.381542 +- 1.7e-04  var 6.09e-05  rhat 1.225  acc 0.25  2877s
+full it   150  E/site -0.381974 +- 1.9e-04  var 7.47e-05  rhat 1.225  acc 0.25  3075s
+full it   160  E/site -0.382416 +- 1.6e-04  var 5.37e-05  rhat 1.225  acc 0.25  3274s
+full it   170  E/site -0.382529 +- 1.7e-04  var 5.45e-05  rhat 1.225  acc 0.24  3466s
+full it   180  E/site -0.382459 +- 1.7e-04  var 5.92e-05  rhat 1.225  acc 0.24  3633s
+full it   190  E/site -0.382776 +- 1.5e-04  var 4.32e-05  rhat 1.225  acc 0.24  3818s
+full it   200  E/site -0.383127 +- 1.6e-04  var 5.46e-05  rhat 1.225  acc 0.23  4003s
+full it   210  E/site -0.383088 +- 1.6e-04  var 5.58e-05  rhat 1.225  acc 0.23  4190s
+full it   220  E/site -0.383238 +- 1.5e-04  var 4.45e-05  rhat 1.225  acc 0.23  4357s
+resumed: {'full': 225}
+ShastrySutherland/square_144_P_J0.7_Jd1: N=144 parameters=56480 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=56480, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it   230  E/site -0.383152 +- 1.7e-04  var 5.65e-05  rhat 1.225  acc 0.23  394s
+full it   240  E/site -0.383260 +- 1.4e-04  var 3.94e-05  rhat 1.225  acc 0.23  636s
+full it   250  E/site -0.383210 +- 1.5e-04  var 4.51e-05  rhat 1.225  acc 0.23  882s
+full it   260  E/site -0.383282 +- 1.4e-04  var 3.79e-05  rhat 1.225  acc 0.23  1107s
+full it   270  E/site -0.383442 +- 1.4e-04  var 3.81e-05  rhat 1.225  acc 0.23  1309s
+full it   280  E/site -0.383901 +- 1.6e-04  var 5.08e-05  rhat 1.225  acc 0.22  1505s
+full it   290  E/site -0.383387 +- 1.3e-04  var 3.48e-05  rhat 1.225  acc 0.23  1702s
+{"instance": "ShastrySutherland/square_144_P_J0.7_Jd1", "energy_per_site": -0.38356395806555643, "sigma_per_site": 2.5927090960442867e-05, "variance": 4.49635530444549e-05, "rhat": 1.0079245715277976, "samples": 65536, "parameters": 56480, "train_seconds": 2293.027527332306}
+resumed: {'full': 300}
+ShastrySutherland/square_144_P_J0.7_Jd1: N=144 parameters=56480 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+{"instance": "ShastrySutherland/square_144_P_J0.7_Jd1", "energy_per_site": -0.38358025775772636, "sigma_per_site": 2.4891942437993398e-05, "variance": 4.181729857301103e-05, "rhat": 1.0073619464286956, "samples": 65536, "parameters": 56480, "train_seconds": 470.805725812912}
+
+# final measurement (measure.json)
+{"instance": "ShastrySutherland/square_144_P_J0.7_Jd1", "energy_per_site": -0.38358025775772636, "sigma_per_site": 2.4891942437993398e-05, "variance": 4.181729857301103e-05, "rhat": 1.0073619464286956, "samples": 65536, "parameters": 56480, "train_seconds": 470.805725812912}
+
+# op_verify.py score, seed 2: E/site -0.38360140 +- 2.6e-05, status warn, qualified True, 65536 samples, 32.4 min
+
+# op_verify.py score, seed 1: E/site -0.38358607 +- 2.5e-05, status warn, qualified True, 65536 samples, 145.8 min
+
+# op_verify.py combine
+{"instance_id": "ShastrySutherland/square_144_P_J0.7_Jd1", "verifier": "op-verify 1 (qrec_verify v1.11)", "agreement_sigmas": 0.4217113003631826, "energy_per_site": -0.38359354303437593, "sigma_per_site": 1.8169427451230382e-05, "energy_total": -220.94988078780054, "sigma_total": 0.0104655902119087, "gap": -0.019463531597990632, "new_record": true, "verified": true}
+
+# op_verify.py logpsi-check
+{
+ "n": 64,
+ "max_abs_dlog_abs": 3.197442310920451e-14,
+ "max_abs_dphase": 1.4210854715202004e-14,
+ "pass": true,
+ "framework": "flax"
+}

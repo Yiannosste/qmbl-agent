@@ -1,0 +1,10 @@
+{
+ "instance": "ShastrySutherland/square_144_P_J0.7_Jd1",
+ "energy_per_site": -0.38358025775772636,
+ "sigma_per_site": 2.4891942437993398e-05,
+ "variance": 4.181729857301103e-05,
+ "rhat": 1.0073619464286956,
+ "samples": 65536,
+ "parameters": 56480,
+ "train_seconds": 470.805725812912
+}

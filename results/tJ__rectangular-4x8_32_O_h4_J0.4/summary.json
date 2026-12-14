@@ -1,0 +1,20 @@
+{
+ "instance_id": "tJ/rectangular-4x8_32_O_h4_J0.4",
+ "energy_per_site": -0.5921438541125009,
+ "energy_total": -18.94860333160003,
+ "bar": -0.5905,
+ "bar_sigma": 1e-05,
+ "bar_method": "VMC (fPEPS), Dong 2020",
+ "margin": 0.0016438541125008976,
+ "state_file": "state_D1500.h5",
+ "sha256": "0bd2794d527f778a7793305ebc87f6626afbb9bd21a2d50925a7f1d7675beaf2",
+ "dense_chi_max": 1500,
+ "dmrg_D": 1500,
+ "dmrg_wall_s_cumulative": 1347,
+ "cpu_cores": 4,
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "verifier_wall_s": 1907.5416310290002,
+ "method": "U(1)xU(1) DMRG (block2, SZ mode, 3-state t-J sites) for a QMBL tJ instance; bonds from the verifier's lists.",
+ "status": "record",
+ "script": "dmrg_tj.py"
+}

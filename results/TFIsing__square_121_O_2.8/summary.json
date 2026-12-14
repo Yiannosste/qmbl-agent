@@ -1,0 +1,20 @@
+{
+ "instance_id": "TFIsing/square_121_O_2.8",
+ "energy_per_site": -2.9910524964130203,
+ "energy_total": -361.9173520659755,
+ "bar": -2.99099,
+ "bar_sigma": 0,
+ "bar_method": "PEPS full update, Lubasch 2014",
+ "margin": 6.24964130202521e-05,
+ "state_file": "state_D400.h5",
+ "sha256": "d82fc7ac375f27b5e14dd1e84b5f54787a58024744e47e64405e5622fca1a0bf",
+ "dense_chi_max": 400,
+ "dmrg_D": 400,
+ "dmrg_wall_s_cumulative": 881,
+ "cpu_cores": 4,
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "verifier_wall_s": 96.06710404600017,
+ "method": "Z2-symmetric DMRG (block2, SAny mode, x basis) for a QMBL TFIsing instance; terms from the verifier's lists.",
+ "status": "record",
+ "script": "dmrg_tfim.py"
+}
