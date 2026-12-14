@@ -5,8 +5,8 @@
 set -e
 W=$PWD; F=$W/slm_files; D=$W/slm_work
 mkdir -p $D && cd $D
-for f in train.py states.py blob.py blob_push.py run_task.sh vscore.sh lpcheck.sh instances; do
-  [ -e $f ] || cp -r $W/$f .
+for f in $W/*.py $W/*.sh $W/instances; do
+  [ -e $(basename $f) ] || cp -r $f .
 done
 [ -e verifier ] || ln -s $W/verifier verifier
 cp -r $F/AGENT.md $F/NODE.md $F/skills $F/loop.py $F/serve.sh $F/open_targets.json .

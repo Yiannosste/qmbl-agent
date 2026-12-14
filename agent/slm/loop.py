@@ -83,6 +83,7 @@ def t_start(name, cmd):
     procs[name] = subprocess.Popen(["bash", "-c", cmd], stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
     old_lanes[name] = cmd
     lanes_f.write_text(json.dumps(old_lanes, indent=1))
+    t_note(f"[auto] started lane {name}: {cmd}")
     return f"lane {name} started"
 
 
@@ -112,6 +113,9 @@ def t_wait(minutes):
     running = [n for n in procs if procs[n].poll() is None]
     while time.time() < end and (not running or all(procs[n].poll() is None for n in running)):
         time.sleep(10)
+    for n in running:
+        if procs[n].poll() is not None:
+            t_note(f"[auto] lane {n} ended, exit {procs[n].returncode}")
     return "; ".join(f"{n}: {state_of(n)}" for n in old_lanes) or "no lanes"
 
 
@@ -200,6 +204,12 @@ while meta["steps"] < a.max_steps and time.time() - meta["t0"] < a.hours * 3600:
     name = c["function"]["name"]
     try:
         args = json.loads(c["function"]["arguments"] or "{}")
+        if isinstance(args, str):                     # some models wrap the arguments twice
+            args = json.loads(args)
+        if set(args) <= {"name", "arguments"} and isinstance(args.get("arguments"), dict) and name != "skill":
+            args = args["arguments"]
+        elif name == "skill":
+            args = {"name": args.get("name", "")}
         if name == "finish":
             report = args.get("report", "")
             record(say=text, tool=name, args=args)
