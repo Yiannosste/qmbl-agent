@@ -194,7 +194,7 @@ while meta["steps"] < a.max_steps and time.time() - meta["t0"] < a.hours * 3600:
         try:
             d = json.loads(j.group(0)) if j else None
             if d and d["name"] in TOOLS:
-                calls = [{"id": f"t{meta['steps']}", "type": "function", "function": {
+                calls = [{"id": f"call{meta['steps']:05d}", "type": "function", "function": {
                     "name": d["name"], "arguments": json.dumps(d.get("arguments") or d.get("parameters") or {})}}]
                 text = ""
         except Exception:
