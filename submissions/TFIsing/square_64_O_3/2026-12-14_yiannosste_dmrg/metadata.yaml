@@ -14,7 +14,7 @@ state:
   entry_point: null
   build: null
   kernel: null
-  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/42dc89b8d875048cccecc51de44d375568b9b05a"
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/f25de08d17a9d770e150d8626f558724a208b896"
   checkpoint_url: "https://zenodo.org/records/25199641/files/TFIsing__square_64_O_3__state_D256.h5?download=1"
   checkpoint_sha256: "9e886eb769f6ce259bf8f17000b7e569cdba8b4b94540e1ed2cb91de652848ff"
   licence: "Apache-2.0"
