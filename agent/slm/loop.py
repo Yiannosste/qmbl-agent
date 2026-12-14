@@ -111,7 +111,9 @@ def t_stop(name):
 def t_wait(minutes):
     end = time.time() + 60 * min(float(minutes), 30)
     running = [n for n in procs if procs[n].poll() is None]
-    while time.time() < end and (not running or all(procs[n].poll() is None for n in running)):
+    if not running:                                   # nothing to wait for: say so instead of sleeping
+        return "no lane is running. " + ("; ".join(f"{n}: {state_of(n)}" for n in old_lanes) or "no lanes")
+    while time.time() < end and all(procs[n].poll() is None for n in running):
         time.sleep(10)
     for n in running:
         if procs[n].poll() is not None:

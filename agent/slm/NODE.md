@@ -7,6 +7,8 @@ other work.
 
 - You do not submit jobs. The `cloud-gpu` skill describes how the node is rented and what it costs. Read its
   parts on evictions and money. Skip `azjob.py` and `ctl.py`: your `start` tool does their work.
+- The skills name files as `nqs/train.py` or `nqs/run_task.sh`. Here they are in your folder, without `nqs/`.
+  The first lines of each script say how to call it. Read them (`head -12 run_task.sh`) before the first use.
 - Work in the folder you start in. It holds `train.py`, `states.py`, `run_task.sh`, `vscore.sh`, `lpcheck.sh`,
   `instances/`, the verifier in `verifier/`, the skills in `skills/` and the list of open problems in
   `open_targets.json`.
