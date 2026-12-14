@@ -43,7 +43,7 @@ state:
   build: null
   kernel: null
   code_url: "https://github.com/{GH}/tree/{COMMIT}"
-  checkpoint_url: "CHECKPOINT_URL_TO_FILL"
+  checkpoint_url: "https://zenodo.org/records/25199641/files/{iid.replace("/", "__")}__state_D{D}.h5?download=1"
   checkpoint_sha256: "{s["sha256"]}"
   licence: "Apache-2.0"
 compute:

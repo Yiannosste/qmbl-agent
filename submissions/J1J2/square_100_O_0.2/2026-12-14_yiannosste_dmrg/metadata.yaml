@@ -15,7 +15,7 @@ state:
   build: null
   kernel: null
   code_url: "https://github.com/Yiannosste/qmbl-agent/tree/42dc89b8d875048cccecc51de44d375568b9b05a"
-  checkpoint_url: "CHECKPOINT_URL_TO_FILL"
+  checkpoint_url: "https://zenodo.org/records/25199641/files/J1J2__square_100_O_0.2__state_D600.h5?download=1"
   checkpoint_sha256: "0885c8758fbfd0bfe8732d341bdc8dde95efa222ad3297a081602ad8a6e41175"
   licence: "Apache-2.0"
 compute:
