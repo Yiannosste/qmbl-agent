@@ -13,8 +13,9 @@ An entry is a folder in the open-problems repository:
 
 ## What must be true
 
-- `energy_per_site` and `sigma_per_site` are the entrant's own measurement. The verifier's numbers go in the
-  README of the entry, with every gate that did not pass.
+- `energy_per_site` and `sigma_per_site` are the verifier's combined values, and `samples` counts both seeds.
+  The estimate of the training code goes in the README of the entry, for comparison only, next to every gate
+  that did not pass.
 - `code_url` points to a public commit and `checkpoint_url` to a public file with the stated sha256. The
   licence is open.
 - `ai_involvement`, `ai_model` and `harness` say what really happened. The README of the entry says in two

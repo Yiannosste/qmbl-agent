@@ -13,12 +13,18 @@ under `results/Heisenberg__honeycomb-7x7_98_P/`.
 
 ## Measurement
 
-`energy_per_site` and `sigma_per_site` come from NetKet's estimator after training, with the parameters fixed:
-65536 samples from 1024 Metropolis chains, 4 sweeps discarded per chain, error of the mean from the chain
-statistics (split R-hat 1.0163). The raw output is in `log.txt`, together with the training log and the
-output of `op_verify.py logpsi-check`.
+`energy_per_site` and `sigma_per_site` are the verifier's. `op_verify.py score` at 8462983, 65,536 samples per seed,
+gave -0.545960 +- 5.7e-06 (seed 1) and -0.545975 +- 5.8e-06 (seed 2). `op_verify.py combine` of the two gave
+-0.545967 +- 4.1e-06, `verified: true`, `new_record: true`. `samples` counts both runs. The verifier's error bar is the
+largest of its three estimates (chain means, blocking, autocorrelation time).
 
-For reference, `op_verify.py score` on our side (verifier 8462983, seed 1, seed 2, 65,536 samples each) gave -0.545960 +- 5.7e-06 and -0.545975 +- 5.8e-06, combined -0.545967 +- 4.1e-06, `verified: true`. Seed 1: status `warn`, `qualified: true`, gates that did not pass: `rhat` (warn: max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0460); `modes` (warn: high-log|psi| chains 0.137 at +1.69, weight 4). Seed 2: status `warn`, `qualified: true`, gates that did not pass: `rhat` (warn: max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0426); `modes` (warn: high-log|psi| chains 0.184 at +1.42, weight 3.15).
+Seed 1: status `warn`, `qualified: true`, gates that did not pass: `rhat` (warn: max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0460); `modes` (warn: high-log|psi| chains 0.137 at +1.69, weight 4). Seed 2: status `warn`, `qualified: true`, gates that did not pass: `rhat` (warn: max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0426); `modes` (warn: high-log|psi| chains 0.184 at +1.42, weight 3.15).
+
+For comparison, NetKet's estimator after training, with the parameters fixed, gave -0.545948 +- 5.7e-06: 65536 samples from 1024 Metropolis chains, 4 sweeps discarded per chain, error of the mean from the chain
+statistics (split R-hat 1.0163). The two energies differ by 2.8 sigma, with both errors added in quadrature.
+
+The raw output of every run is in `log.txt`, together with the training log and the output of
+`op_verify.py logpsi-check`.
 
 The energy to beat on this instance is -0.5421(4) (VMC, LCN, Fu et al. 2022) per site.
 

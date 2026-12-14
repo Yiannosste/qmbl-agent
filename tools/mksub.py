@@ -2,13 +2,14 @@
 # It pulls the run from the blob store and writes
 #   checkpoints/<id>.msgpack, results/<id>/..., submissions/<model>/<instance>/<date>_<team>_<method>/
 # in the format of the open-problems repository. With two full verifier measurements it also runs the
-# verifier's own `combine`, which says if the entry is verified and a new record.
+# verifier's own `combine`, which says if the entry is verified and a new record. The energy in the metadata is
+# then the verifier's, not the one of the training code.
+# LOCAL=1 rebuilds the entry from results/ and checkpoints/ in this repository, without the blob store.
 # Environment: VERIFIER (clone of the verifier), QMBL_DATA (clone of the leaderboard data), and
 # TEAM, CONTACT, GH_REPO, CODE_COMMIT, AI_MODEL for the metadata.
 import sys, os, json, hashlib
 HERE=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,os.path.join(HERE,"..","cloud"))
-import azjob
 REPO=os.path.join(HERE,"..")+"/"
 TEAM=os.environ.get("TEAM","yiannosste"); CONTACT=os.environ.get("CONTACT","https://github.com/Yiannosste")
 GH=os.environ.get("GH_REPO","Yiannosste/qmbl-agent"); COMMIT=os.environ.get("CODE_COMMIT","COMMIT_SHA_TO_FILL")
@@ -29,12 +30,20 @@ def gates(sc):
 
 def main(run):
     e=E[run]; iid=e["instance"]; fid=iid.replace("/","__")
-    files={n.split("/")[-1]:n for n,_ in azjob.ls(f"runs/{run}/")}
+    rd=REPO+f"results/{fid}/"
+    if os.environ.get("LOCAL"):
+        blob={f:open(rd+f,"rb").read() for f in os.listdir(rd)}
+        blob["params.msgpack"]=open(REPO+f"checkpoints/{fid}.msgpack","rb").read()
+        files=dict.fromkeys(blob)
+    else:
+        import azjob
+        files={n.split("/")[-1]:n for n,_ in azjob.ls(f"runs/{run}/")}
+        blob=None
     need=["params.msgpack","history.json","measure.json","train.log","configs.npz"]
     miss=[f for f in need if f not in files]
     if miss: sys.exit(f"{run}: missing {miss}")
-    rd=REPO+f"results/{fid}/"; os.makedirs(rd,exist_ok=True); os.makedirs(REPO+"checkpoints",exist_ok=True)
-    blob={f:azjob.get(files[f]) for f in files}
+    os.makedirs(rd,exist_ok=True); os.makedirs(REPO+"checkpoints",exist_ok=True)
+    if blob is None: blob={f:azjob.get(files[f]) for f in files}
     ck=blob["params.msgpack"]; sha=hashlib.sha256(ck).hexdigest()
     open(REPO+f"checkpoints/{fid}.msgpack","wb").write(ck)
     # full-budget measurements only (a short test run fails the R-hat gate by construction); one file per seed
@@ -65,6 +74,10 @@ def main(run):
             ent=json.load(open(os.path.join(tmp,"entry.json"))); json.dump(ent,open(rd+"entry.json","w"),indent=1)
         else: print("combine failed:", r.stdout[-300:], r.stderr[-300:])
     lp=blob.get("logpsi_check.txt",b"").decode()
+    # The verifier decides: with a combine, the entry carries its energy and error bar. Without one it carries
+    # the estimate of the training code, and the README of the entry says so.
+    if ent: E_,S_,N_=ent["energy_per_site"],ent["sigma_per_site"],sum(x["n_samples"] for x in ent["measurements"])
+    else: E_,S_,N_=m["energy_per_site"],m["sigma_per_site"],m["samples"]
     tr_h=train_seconds(h)/3600; sc_h=sum(s["wall_s"] for s in sc)/3600
     bar=e["bar"]
     sd=REPO+f"submissions/{iid}/{DATE}_{TEAM}_{e['method']}/"; os.makedirs(sd,exist_ok=True)
@@ -75,10 +88,10 @@ ai_involvement: "ai"
 ai_model: "{AI_MODEL}"
 harness: "Claude Code"
 instance: "{iid}"
-energy_per_site: {m['energy_per_site']:.8f}
-sigma_per_site: {m['sigma_per_site']:.7f}
+energy_per_site: {E_:.8f}
+sigma_per_site: {S_:.7f}
 sigma_method: "chains"
-samples: {m['samples']}
+samples: {N_}
 state:
   framework: "flax"
   entry_point: "nqs/states.py:{e['state']}"
@@ -97,11 +110,24 @@ paper: null
 date: "{DATE}"
 '''
     open(sd+"metadata.yaml","w").write(meta)
-    ours=""
+    nk=(f"NetKet's estimator after training, with the parameters fixed, gave {m['energy_per_site']:.6f} +- {m['sigma_per_site']:.1e}: "
+        f"{m['samples']} samples from 1024 Metropolis chains, 4 sweeps discarded per chain, error of the mean from the chain\n"
+        f"statistics (split R-hat {m['rhat']:.4f}).")
+    runs=""
     if sc:
-        ours="For reference, `op_verify.py score` on our side (verifier "+VER+", "+", ".join(f"seed {s['seed']}" for s in sc)+f", {sc[0]['n_samples']:,} samples each) gave "+" and ".join(f"{s['energy_per_site']:.6f} +- {s['sigma_per_site']:.1e}" for s in sc)
-        if ent: ours+=f", combined {ent.get('energy_per_site',float('nan')):.6f} +- {ent.get('sigma_per_site',float('nan')):.1e}, `verified: {str(ent.get('verified')).lower()}`"
-        ours+=". "+" ".join(f"Seed {s['seed']}: status `{s['status']}`, `qualified: {str(s['qualified']).lower()}`, {gates(s)}." for s in sc)
+        runs=" and ".join(f"{s['energy_per_site']:.6f} +- {s['sigma_per_site']:.1e} (seed {s['seed']})" for s in sc)
+        stat=" ".join(f"Seed {s['seed']}: status `{s['status']}`, `qualified: {str(s['qualified']).lower()}`, {gates(s)}." for s in sc)
+    if ent:
+        z=abs(m['energy_per_site']-E_)/(m['sigma_per_site']**2+S_**2)**0.5
+        meas=(f"`energy_per_site` and `sigma_per_site` are the verifier's. `op_verify.py score` at {VER}, {sc[0]['n_samples']:,} samples per seed,\n"
+              f"gave {runs}. `op_verify.py combine` of the two gave\n{E_:.6f} +- {S_:.1e}, `verified: {str(ent.get('verified')).lower()}`, "
+              f"`new_record: {str(ent.get('new_record')).lower()}`. `samples` counts both runs. The verifier's error bar is the\n"
+              f"largest of its three estimates (chain means, blocking, autocorrelation time).\n\n{stat}\n\n"
+              f"For comparison, {nk} The two energies differ by {z:.1f} sigma, with both errors added in quadrature.")
+    else:
+        meas=f"`energy_per_site` and `sigma_per_site` are not the verifier's. {nk}"
+        if sc: meas+=f"\n\n`op_verify.py score` at {VER} gave {runs}. {stat}"
+    meas+="\n\nThe raw output of every run is in `log.txt`, together with the training log and the output of\n`op_verify.py logpsi-check`."
     readme=f'''# {e['system']} on {iid}
 
 {e['what'].strip()}
@@ -113,12 +139,7 @@ under `results/{fid}/`.
 
 ## Measurement
 
-`energy_per_site` and `sigma_per_site` come from NetKet's estimator after training, with the parameters fixed:
-{m['samples']} samples from 1024 Metropolis chains, 4 sweeps discarded per chain, error of the mean from the chain
-statistics (split R-hat {m['rhat']:.4f}). The raw output is in `log.txt`, together with the training log and the
-output of `op_verify.py logpsi-check`.
-
-{ours}
+{meas}
 
 The energy to beat on this instance is {bar} per site.
 
@@ -129,7 +150,7 @@ cloud GPU and measured the state with the verifier. I set the goal and the spend
 '''
     open(sd+"README.md","w").write(readme)
     log="# training log (python train.py, resumable; 'resumed' lines mark restarts of the low-priority node)\n"+blob["train.log"].decode()
-    log+="\n# final measurement (measure.json)\n"+json.dumps(m)+"\n"
+    log+="\n# measurement by the training code after training (measure.json)\n"+json.dumps(m)+"\n"
     for s in sc: log+=f"\n# op_verify.py score, seed {s['seed']}: E/site {s['energy_per_site']:.8f} +- {s['sigma_per_site']:.1e}, status {s['status']}, qualified {s['qualified']}, {s['n_samples']} samples, {s['wall_s']/60:.1f} min\n"
     if ent: log+="\n# op_verify.py combine\n"+json.dumps({k:v for k,v in ent.items() if not isinstance(v,(list,dict))})+"\n"
     log+="\n# op_verify.py logpsi-check\n"+lp

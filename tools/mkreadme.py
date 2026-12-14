@@ -16,13 +16,14 @@ for run, e in E.items():
         continue
     source = e["bar"][e["bar"].index(" (") + 2:-1]
     rows.append((e["instance"], ent["energy_per_site"], ent["sigma_per_site"], e["bar_energy"], e["bar_sigma"],
-                 source, "GCNN, VMC", "2 seeds"))
+                 source, "GCNN, VMC", "2 seeds: " + ", ".join(x["status"] for x in sorted(ent["measurements"], key=lambda x: x["seed"]))))
 for f in sorted(glob.glob(REPO + "results/*/summary.json")):
     d = json.load(open(f))
     if d.get("status") != "record":
         continue
+    card = json.load(open(os.path.dirname(f) + f"/score_D{d['dmrg_D']}_seed1.json"))
     rows.append((d["instance_id"], d["energy_per_site"], None, d["bar"], d["bar_sigma"], d["bar_method"],
-                 f"DMRG, D = {d['dmrg_D']}", "exact contraction"))
+                 f"DMRG, D = {d['dmrg_D']}", "exact contraction: " + card["status"]))
 
 
 def fmt(e, s):
