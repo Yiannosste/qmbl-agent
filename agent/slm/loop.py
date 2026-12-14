@@ -18,6 +18,7 @@ ap.add_argument("--url", default="http://localhost:8000/v1")
 ap.add_argument("--key", default=os.environ.get("LLM_API_KEY", "none"))
 ap.add_argument("--hours", type=float, default=6, help="wall-clock budget, counted across restarts")
 ap.add_argument("--max-steps", type=int, default=400)
+ap.add_argument("--text-tools", action="store_true", help="for endpoints without native tool calls")
 ap.add_argument("--keep", type=int, default=16, help="past turns the model still sees")
 ap.add_argument("--skills", default=str(HERE / "skills"))
 ap.add_argument("--brief", default=str(HERE / "AGENT.md"))
@@ -146,6 +147,10 @@ def system():
     left = a.hours - (time.time() - meta["t0"]) / 3600
     s = Path(a.brief).read_text() + "\n" + Path(a.node).read_text() + "\n## Skills\n"
     s += "\n".join(f"- `{n}`: {d}" for n, (d, _) in skills.items())
+    if a.text_tools:
+        s += ("\n\n## How to call a tool\nAnswer with one JSON object and nothing else:\n"
+              '{"name": "TOOL", "arguments": {...}}\nTools:\n')
+        s += "\n".join(f"- {n}({', '.join(p)}): {d}" for n, (_, d, p) in TOOLS.items())
     s += f"\n\n## Task\n{a.task}\n\n## Now\nHours left: {left:.1f}. Restarts so far: {meta['restarts']}.\n"
     s += "Lanes: " + ("; ".join(f"{n} ({state_of(n)}): {c}" for n, c in old_lanes.items()) or "none") + "\n"
     s += "\n## Your notes\n" + (notes.read_text() if notes.exists() else "(empty)")
@@ -153,8 +158,9 @@ def system():
 
 
 def ask(msgs):
-    body = {"model": a.model, "messages": msgs, "tools": SPEC, "tool_choice": "auto", "temperature": 0.2,
-            "max_tokens": 2048}
+    body = {"model": a.model, "messages": msgs, "temperature": 0.2, "max_tokens": 2048}
+    if not a.text_tools:
+        body.update(tools=SPEC, tool_choice="auto")
     req = urllib.request.Request(a.url.rstrip("/") + "/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": "Bearer " + a.key,
                                           "api-key": a.key})
@@ -170,6 +176,9 @@ def ask(msgs):
         except Exception as err:
             detail = err.read().decode(errors="replace")[:300] if hasattr(err, "read") else ""
             print(f"[loop] model call failed: {err} {detail}", flush=True)
+            if "tool choice" in detail.lower() and not a.text_tools:    # the endpoint has no native tool calls
+                a.text_tools = True
+                raise RuntimeError("switch to text tools")
             time.sleep(15 * (attempt + 1))
     raise SystemExit("model endpoint is gone")
 
@@ -187,7 +196,11 @@ while meta["steps"] < a.max_steps and time.time() - meta["t0"] < a.hours * 3600:
     msgs = [{"role": "system", "content": system()}, {"role": "user", "content": first}]
     for t in turns[-a.keep:]:
         msgs += t
-    m = ask(msgs)
+    try:
+        m = ask(msgs)
+    except RuntimeError:                              # first call found no tool support: rebuild in text mode
+        turns = []
+        continue
     meta["steps"] += 1
     calls = m.get("tool_calls") or []
     text = re.sub(r"<think>.*?</think>", "", m.get("content") or "", flags=re.S).strip()
@@ -225,8 +238,12 @@ while meta["steps"] < a.max_steps and time.time() - meta["t0"] < a.hours * 3600:
         args, out = c["function"].get("arguments"), f"error: {type(err).__name__}: {err}"
     print(f"[loop] {meta['steps']} {name} {json.dumps(args)[:200]} -> {str(out)[:200]!r}", flush=True)
     record(say=text, tool=name, args=args, out=out)
-    turns.append([{"role": "assistant", "content": text, "tool_calls": [c]},
-                  {"role": "tool", "tool_call_id": c.get("id", "0"), "content": str(out)}])
+    if a.text_tools:
+        turns.append([{"role": "assistant", "content": json.dumps({"name": name, "arguments": args})},
+                      {"role": "user", "content": f"Result of {name}:\n{out}"}])
+    else:
+        turns.append([{"role": "assistant", "content": text, "tool_calls": [c]},
+                      {"role": "tool", "tool_call_id": c.get("id", "0"), "content": str(out)}])
     meta_f.write_text(json.dumps(meta))
     sync()
 
