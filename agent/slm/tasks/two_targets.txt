@@ -1,0 +1,13 @@
+Two targets, in this order. Finish the first before you start the second.
+
+1. Heisenberg/honeycomb-7x7_98_P: the Heisenberg model on the periodic 7x7 honeycomb lattice (98 sites).
+   Instance file: instances/Heisenberg__honeycomb-7x7_98_P.json. The bar is -0.5421 per site, with an error
+   of 0.0004 on the bar.
+2. J1J2/square_100_P_0.55: the J1-J2 model on the periodic 10x10 square lattice at J2 = 0.55.
+   Instance file: instances/J1J2__square_100_P_0.55.json. The bar is -0.48693 per site, with an error of
+   0.00003. This one is hard. Decide from the skills which state and settings give the best chance, and stop
+   a run that cannot reach the bar.
+
+Read the skills first. One run at a time. The GPU is shared: use at most 2048 samples per step, always pass
+`--chunk 4096` to train.py, and stay under 20 GB. For each target finish with the verifier's energy per site,
+its error bar and what `entry.json` says. Report a miss as a miss.
