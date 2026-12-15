@@ -14,8 +14,8 @@ state:
   entry_point: "nqs/states.py:hc_l4f8"
   build: null
   kernel: null
-  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/COMMIT_SHA_TO_FILL"
-  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/COMMIT_SHA_TO_FILL/checkpoints/Heisenberg__honeycomb-7x7_98_P__mistral-hc7.msgpack"
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/944cd87c6af899f4941252df7a5d299613e4b821"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/944cd87c6af899f4941252df7a5d299613e4b821/checkpoints/Heisenberg__honeycomb-7x7_98_P__mistral-hc7.msgpack"
   checkpoint_sha256: "d0b643a8f950b99727180c2bbb481a57c9078c81ebfbeb717113daa8d6c62495"
   licence: "Apache-2.0"
 compute:

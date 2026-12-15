@@ -14,8 +14,8 @@ state:
   entry_point: "nqs/states.py:sq_stripe_l6f8"
   build: null
   kernel: null
-  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/COMMIT_SHA_TO_FILL"
-  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/COMMIT_SHA_TO_FILL/checkpoints/J1J2__square_36_P_0.35__oss-j36.msgpack"
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/944cd87c6af899f4941252df7a5d299613e4b821"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/944cd87c6af899f4941252df7a5d299613e4b821/checkpoints/J1J2__square_36_P_0.35__oss-j36.msgpack"
   checkpoint_sha256: "fbe7095ac2584e47db104b0018f5db23b50c71d3e868285f06bd67ab9f2dff65"
   licence: "Apache-2.0"
 compute:
