@@ -1,0 +1,262 @@
+{
+ "instance_id": "J1J2/square_36_P_0.35",
+ "state": "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_4/exe/wd/work/slm_oss120b/out_J1J2_36/params.msgpack",
+ "sampler": "PT exchange J1+J2 bonds, 256 chains x 16 replicas",
+ "energy_total": -78.54059151706306,
+ "sigma_total": 0.001984335521889435,
+ "energy_per_site": -0.545420774424049,
+ "sigma_per_site": 1.3780107790898855e-05,
+ "variance_total": 0.24678095397973696,
+ "v_score": 0.0014402099399052372,
+ "einf": 0.0,
+ "dof": 36,
+ "status": "warn",
+ "gates": [
+  {
+   "name": "chains",
+   "status": "pass",
+   "detail": "M = 256"
+  },
+  {
+   "name": "rhat",
+   "status": "warn",
+   "detail": "max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0162"
+  },
+  {
+   "name": "ess",
+   "status": "pass",
+   "detail": "ESS bulk 66107, tail 61936, IAT 0.98"
+  },
+  {
+   "name": "sigma_agreement",
+   "status": "pass",
+   "detail": "sigma max/min over (IAT, blocking, chain means) = 1.03"
+  },
+  {
+   "name": "thermalisation",
+   "status": "pass",
+   "detail": "Geweke z -0.35, halves z +0.66, MSER cut 0.0% (z +0.00)"
+  },
+  {
+   "name": "tails",
+   "status": "warn",
+   "detail": "Hill tail index 2.07 (sqrt-n 2.16, 0.1% 2.07)"
+  },
+  {
+   "name": "acceptance",
+   "status": "pass",
+   "detail": "mean 0.9740, chain min 0.9062, last/first 1.01, frozen chains 0"
+  },
+  {
+   "name": "modes",
+   "status": "warn",
+   "detail": "high-log|psi| chains 0.008 at +1.03, weight 0.0618"
+  }
+ ],
+ "values": {
+  "e_rhat": 1.0081322434448778,
+  "e_rhat_bulk": 0.9998745285609661,
+  "e_rhat_folded": 1.0081322434448778,
+  "logabs_rhat": 1.0161504960764585,
+  "logabs_rhat_bulk": 1.0161504960764585,
+  "logabs_rhat_folded": 1.0083549932050913,
+  "ess_bulk": 66107.25556949305,
+  "ess_tail": 61935.933046056336,
+  "ess_raw": 66537.0202292716,
+  "iat": 0.9849554394557751,
+  "tau_netket": -0.007522280272112436,
+  "sigma": 0.001984335521889435,
+  "sigma_iat": 0.0019258574836601488,
+  "sigma_blocking": 0.0019432222289250533,
+  "sigma_chain_means": 0.001984335521889435,
+  "sigma_ratio_max_min": 1.030364675852414,
+  "blocking_out_of_levels": false,
+  "geweke_z": -0.3493545590192126,
+  "halves_z": 0.6581690382745137,
+  "mser_cut_fraction": 0.0,
+  "mser_cut_steps": 0,
+  "mser_cut_z": 0.0,
+  "alpha": 2.068049903846417,
+  "alpha_sqrt_n": 2.1630441987954288,
+  "alpha_0p1pct": 2.068049903846417,
+  "trim_1e-4_shift_iid_sigma": 0.6384446890043513,
+  "acceptance_mean": 0.9740447998046875,
+  "acceptance_chain_min": 0.90625,
+  "acceptance_last_over_first": 1.0131045834388452,
+  "chains_frozen_last_quarter": 0,
+  "high_chain_fraction": 0.0078125,
+  "high_chain_delta_logabs": 1.0336991060404301,
+  "mode_weight": 0.06175180631489808,
+  "logabs_chain_median_spread": 1.5992847467988653
+ },
+ "n_chains": 256,
+ "n_steps": 256,
+ "n_samples": 65536,
+ "imag_max": 11.245052972220993,
+ "wall_s": 244.75197143900004,
+ "device": "cuda:0",
+ "netket": "3.22.4",
+ "jax": "0.8.3",
+ "host": "d7de65603e54445981a8e62d61daeb54000000",
+ "seed": 2,
+ "n_burn": 4096,
+ "record": {
+  "energy_total": -77.95296,
+  "sigma_total": 0.00144,
+  "energy_per_site": -0.54134,
+  "method": "VMC",
+  "bound_type": "variational",
+  "reference": "arXiv:0905.4854"
+ },
+ "margin_per_site": 0.004080774424049021,
+ "z_vs_record": 239.67621891420356,
+ "beats_qmbl_bar": true,
+ "beats_project_bar": true,
+ "state_hash": "20b3e822e22f4976",
+ "stop": "budget",
+ "kernel_checks": [
+  {
+   "n": 32,
+   "max_abs_diff": 2.2737459118988307e-13,
+   "max_rel": 2.8776514873227842e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 0"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.2810361930449353e-13,
+   "max_rel": 1.6315856625517609e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 1"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 7.624258076232058e-14,
+   "max_rel": 9.81763061261301e-16,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 2"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.1692464496184373e-13,
+   "max_rel": 1.488137351074133e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 3"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.8489227755625855e-14,
+   "max_rel": 3.6294104262293485e-16,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 4"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 4.365778472044509e-14,
+   "max_rel": 5.531780925894552e-16,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 5"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.4213842733304968e-13,
+   "max_rel": 1.804313041221238e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 6"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.1368781688748635e-13,
+   "max_rel": 1.4553144790810009e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 7"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.0490709863876899e-13,
+   "max_rel": 2.711289270403528e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 8"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 8.527357815554291e-14,
+   "max_rel": 1.0814032224341352e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 9"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.4210887140645021e-13,
+   "max_rel": 1.8098575251742525e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 10"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 8.536460765998235e-14,
+   "max_rel": 1.0865421695769261e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 11"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.137274550130589e-13,
+   "max_rel": 1.447837166837946e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 12"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.505553897071476e-13,
+   "max_rel": 1.918304041226355e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 13"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.8456662131862717e-13,
+   "max_rel": 3.713487694766044e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 14"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 6.294224593126926e-14,
+   "max_rel": 8.015429298486479e-16,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 15"
+  }
+ ],
+ "repeat_check": {
+  "n": 736,
+  "max_diff": 0.0,
+  "tol": 1e-08,
+  "pass": true
+ },
+ "local_energy": "netket generic, cross-checked",
+ "budget_samples": 65536,
+ "sigma_target_per_site": null,
+ "qualified": true,
+ "__METRIC__": -0.545420774424049,
+ "scorer": "qrec_verify.score v1.11",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "state_spec": "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_4/exe/wd/work/slm_oss120b/states.py:sq_stripe_l6f8",
+ "state_framework": "flax"
+}

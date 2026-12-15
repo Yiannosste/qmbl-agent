@@ -1,0 +1,27 @@
+system: "GCNN with sign-rule prefactor (QMBL agent driven by gpt-oss-120b)"
+team: "yiannosste"
+contact: "https://github.com/Yiannosste"
+ai_involvement: "ai"
+ai_model: "gpt-oss-120b"
+harness: "own loop (agent/slm/loop.py in the code repository), built with Claude Code"
+instance: "J1J2/square_36_P_0.35"
+energy_per_site: -0.54541257
+sigma_per_site: 0.0000104
+sigma_method: "chains"
+samples: 131072
+state:
+  framework: "flax"
+  entry_point: "nqs/states.py:sq_stripe_l6f8"
+  build: null
+  kernel: null
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/COMMIT_SHA_TO_FILL"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/COMMIT_SHA_TO_FILL/checkpoints/J1J2__square_36_P_0.35__oss-j36.msgpack"
+  checkpoint_sha256: "fbe7095ac2584e47db104b0018f5db23b50c71d3e868285f06bd67ab9f2dff65"
+  licence: "Apache-2.0"
+compute:
+  hardware: "1x NVIDIA A100 80GB (Azure NC24ads A100 v4, low priority), shared with other runs"
+  gpu_hours: 0.8
+  cpu_core_hours: null
+  notes: "800 SR steps in 0.6 h and 2 verifier measurements in 0.1 h on a shared GPU. The model ran on Azure AI Foundry (pay per token): 479,714 input and 13,771 output tokens in 83 agent steps."
+paper: null
+date: "2026-12-15"

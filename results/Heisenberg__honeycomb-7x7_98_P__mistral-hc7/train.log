@@ -1,0 +1,189 @@
+Heisenberg/honeycomb-7x7_98_P: N=98 parameters=113712 per-site divisor=392.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=113712, n_samples=2048)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_2/exe/wd/work/slm_mistral_two/train.py", line 155, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_2/exe/wd/work/slm_mistral_two/train.py", line 133, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 496, in compute_loss_and_update
+    self._dp, self._old_updates, self.info = compute_sr_update_fun(
+                                             ~~~~~~~~~~~~~~~~~~~~~^
+        self.state._apply_fun,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        weights=pdf,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/ngd/srt_onthefly.py", line 166, in srt_onthefly
+    ntk_local = jacobian_contraction(
+                ~~~~~~~~~~~~~~~~~~~~^
+        samples, all_samples, parameters_real, model_state
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).real
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/ngd/srt_onthefly.py", line 133, in jacobian_contraction
+    _all_samples, _ = nkjax.chunk(all_samples, chunk_size=chunk_size)
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 104, in chunk
+    return _chunk_without_rest(x, chunk_size), _unchunk
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 72, in _chunk_without_rest
+    jax.tree.map(_check, x, x_rest)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/jax/_src/tree.py", line 155, in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 66, in _check
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: The first dimension of x must be divisible by chunk_size.
+Got x.shape=(2048, 98) but chunk_size=4096.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+Heisenberg/honeycomb-7x7_98_P: N=98 parameters=113712 per-site divisor=392.0 devices=[CudaDevice(id=0)]
+W1215 03:24:28.844397    8166 hlo_rematerialization.cc:3204] Can't reduce memory use below 56.46GiB (60628204258 bytes) by rematerialization; only reduced to 57.00GiB (61203153961 bytes), down from 64.65GiB (69422597681 bytes) originally
+W1215 03:24:41.000484    8166 bfc_allocator.cc:502] Allocator (GPU_0_bfc) ran out of memory trying to allocate 61.74GiB (rounded to 66297061888)requested by op 
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. 
+Current allocation summary follows.
+Current allocation summary follows.
+W1215 03:24:41.000641    8166 bfc_allocator.cc:513] _______________________________________________________________________________________________**__*
+E1215 03:24:41.000668    8166 pjrt_stream_executor_client.cc:2091] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 61.74GiB. [tf-allocator-allocation-error='']
+Automatic SR implementation choice: NTK (n_parameters=113712, n_samples=2048)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_2/exe/wd/work/slm_mistral_two/train.py", line 155, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_2/exe/wd/work/slm_mistral_two/train.py", line 133, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 496, in compute_loss_and_update
+    self._dp, self._old_updates, self.info = compute_sr_update_fun(
+                                             ~~~~~~~~~~~~~~~~~~~~~^
+        self.state._apply_fun,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        weights=pdf,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 61.74GiB.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+Heisenberg/honeycomb-7x7_98_P: N=98 parameters=113712 per-site divisor=392.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=113712, n_samples=1024)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=1, exponential moving average window: 50, decay=0.980
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_2/exe/wd/work/slm_mistral_two/train.py", line 155, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_2/exe/wd/work/slm_mistral_two/train.py", line 133, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 496, in compute_loss_and_update
+    self._dp, self._old_updates, self.info = compute_sr_update_fun(
+                                             ~~~~~~~~~~~~~~~~~~~~~^
+        self.state._apply_fun,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        weights=pdf,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/ngd/srt_onthefly.py", line 166, in srt_onthefly
+    ntk_local = jacobian_contraction(
+                ~~~~~~~~~~~~~~~~~~~~^
+        samples, all_samples, parameters_real, model_state
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).real
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/ngd/srt_onthefly.py", line 133, in jacobian_contraction
+    _all_samples, _ = nkjax.chunk(all_samples, chunk_size=chunk_size)
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 104, in chunk
+    return _chunk_without_rest(x, chunk_size), _unchunk
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 72, in _chunk_without_rest
+    jax.tree.map(_check, x, x_rest)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/jax/_src/tree.py", line 155, in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 66, in _check
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: The first dimension of x must be divisible by chunk_size.
+Got x.shape=(1024, 98) but chunk_size=2048.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+Heisenberg/honeycomb-7x7_98_P: N=98 parameters=113712 per-site divisor=392.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=113712, n_samples=1024)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=1, exponential moving average window: 50, decay=0.980
+full it     0  E/site -0.380259 +- 1.9e-03  var 3.63e-03  rhat nan  acc 0.99  44s
+full it    10  E/site -0.532788 +- 8.2e-04  var 6.94e-04  rhat nan  acc 0.24  135s
+full it    20  E/site -0.541951 +- 3.4e-04  var 1.20e-04  rhat nan  acc 0.33  225s
+full it    30  E/site -0.544225 +- 2.2e-04  var 5.10e-05  rhat nan  acc 0.29  304s
+full it    40  E/site -0.544796 +- 1.8e-04  var 3.38e-05  rhat nan  acc 0.28  375s
+full it    50  E/site -0.545154 +- 1.7e-04  var 2.88e-05  rhat nan  acc 0.26  466s
+full it    60  E/site -0.544867 +- 1.5e-04  var 2.35e-05  rhat nan  acc 0.27  556s
+full it    70  E/site -0.545109 +- 1.4e-04  var 1.99e-05  rhat nan  acc 0.27  646s
+full it    80  E/site -0.545138 +- 1.3e-04  var 1.65e-05  rhat nan  acc 0.27  706s
+full it    90  E/site -0.544876 +- 1.2e-04  var 1.56e-05  rhat nan  acc 0.27  796s
+full it   100  E/site -0.545157 +- 1.1e-04  var 1.31e-05  rhat nan  acc 0.27  886s
+full it   110  E/site -0.545121 +- 1.1e-04  var 1.19e-05  rhat nan  acc 0.26  976s
+full it   120  E/site -0.545518 +- 9.8e-05  var 9.89e-06  rhat nan  acc 0.27  1066s
+full it   130  E/site -0.545529 +- 9.0e-05  var 8.26e-06  rhat nan  acc 0.26  1126s
+full it   140  E/site -0.545392 +- 8.7e-05  var 7.76e-06  rhat nan  acc 0.26  1217s
+full it   150  E/site -0.545534 +- 8.7e-05  var 7.67e-06  rhat nan  acc 0.26  1307s
+full it   160  E/site -0.545518 +- 8.4e-05  var 7.17e-06  rhat nan  acc 0.25  1397s
+full it   170  E/site -0.545655 +- 7.8e-05  var 6.20e-06  rhat nan  acc 0.25  1469s
+full it   180  E/site -0.545599 +- 7.1e-05  var 5.15e-06  rhat nan  acc 0.26  1546s
+full it   190  E/site -0.545847 +- 7.0e-05  var 5.08e-06  rhat nan  acc 0.25  1636s
+full it   200  E/site -0.545562 +- 6.8e-05  var 4.76e-06  rhat nan  acc 0.25  1727s
+full it   210  E/site -0.545637 +- 6.4e-05  var 4.22e-06  rhat nan  acc 0.25  1817s
+full it   220  E/site -0.545642 +- 6.4e-05  var 4.18e-06  rhat nan  acc 0.25  1876s
+full it   230  E/site -0.545686 +- 6.2e-05  var 3.97e-06  rhat nan  acc 0.25  1994s
+full it   240  E/site -0.545813 +- 6.2e-05  var 3.95e-06  rhat nan  acc 0.25  2130s
+full it   250  E/site -0.545744 +- 6.1e-05  var 3.82e-06  rhat nan  acc 0.25  2266s
+full it   260  E/site -0.545701 +- 6.0e-05  var 3.66e-06  rhat nan  acc 0.25  2397s
+full it   270  E/site -0.545819 +- 5.8e-05  var 3.41e-06  rhat nan  acc 0.25  2497s
+full it   280  E/site -0.545856 +- 5.7e-05  var 3.31e-06  rhat nan  acc 0.25  2587s
+full it   290  E/site -0.545792 +- 5.7e-05  var 3.36e-06  rhat nan  acc 0.25  2678s
+{"instance": "Heisenberg/honeycomb-7x7_98_P", "energy_per_site": -0.545806815553525, "sigma_per_site": 1.1215804485376182e-05, "variance": 3.311285592870283e-06, "rhat": 1.0257978029805246, "samples": 65536, "parameters": 113712, "train_seconds": 2888.0490255355835}
