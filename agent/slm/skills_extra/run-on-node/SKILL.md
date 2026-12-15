@@ -22,7 +22,7 @@ bash run_task.sh NAME INSTANCE_FILE STATE [train.py options]
 The J1-J2 model on the periodic 6x6 square lattice, Neel side, 4 layers:
 
 ```
-bash run_task.sh slm_j36 instances/J1J2__square_36_P_0.35.json states.py:sq_l4f8 --iters 300 --samples 2048 --chains 1024 --lr 0.02 --chunk 4096
+bash run_task.sh slm_j36 instances/J1J2__square_36_P_0.35.json states.py:sq_l4f8 --iters 300 --samples 2048 --chains 1024 --lr 0.02 --chunk 2048
 ```
 
 Start it with the `start` tool, not with `sh`. It runs for 20 to 60 minutes.
