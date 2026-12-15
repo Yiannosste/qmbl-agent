@@ -132,7 +132,7 @@ date: "{DATE}"
 
 {e['what'].strip()}
 
-It was trained with NetKet's `VMC_SR` (stochastic reconfiguration in its sample-space form) on the verifier's own
+It was trained with {e.get('solver', "NetKet's `VMC_SR` (stochastic reconfiguration in its sample-space form)")} on the verifier's own
 Hamiltonian (`qrec_verify/hamiltonians.py` at {VER}): {e['train'].strip()}
 Code and checkpoint: https://github.com/{GH} (Apache-2.0), with the training history and our verifier scores
 under `results/{fid}/`.

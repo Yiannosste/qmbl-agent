@@ -1,0 +1,55 @@
+# training log (python train.py, resumable; 'resumed' lines mark restarts of the low-priority node)
+J1J2/square_144_P_0.45: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+full it     0  E/site -0.507040 +- 1.9e-04  var 6.97e-05  rhat 1.225  acc 0.20  84s
+full it    10  E/site -0.509011 +- 1.1e-04  var 2.47e-05  rhat 1.225  acc 0.15  959s
+full it    20  E/site -0.508968 +- 1.0e-04  var 2.13e-05  rhat 1.225  acc 0.16  1847s
+resumed: {'full': 25}
+J1J2/square_144_P_0.45: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+full it    30  E/site -0.509055 +- 1.2e-04  var 3.15e-05  rhat 1.225  acc 0.16  468s
+full it    40  E/site -0.509137 +- 1.0e-04  var 2.20e-05  rhat 1.225  acc 0.16  875s
+full it    50  E/site -0.508951 +- 9.5e-05  var 1.75e-05  rhat 1.225  acc 0.16  1208s
+full it    60  E/site -0.509058 +- 1.0e-04  var 2.05e-05  rhat 1.225  acc 0.16  1542s
+full it    70  E/site -0.509029 +- 1.1e-04  var 2.15e-05  rhat 1.225  acc 0.16  1875s
+full it    80  E/site -0.509108 +- 9.1e-05  var 1.73e-05  rhat 1.225  acc 0.16  2207s
+full it    90  E/site -0.509073 +- 1.1e-04  var 2.69e-05  rhat 1.225  acc 0.16  2730s
+full it   100  E/site -0.509037 +- 9.0e-05  var 1.71e-05  rhat 1.225  acc 0.16  3254s
+full it   110  E/site -0.509107 +- 8.3e-05  var 1.45e-05  rhat 1.225  acc 0.16  3742s
+full it   120  E/site -0.509010 +- 8.9e-05  var 1.60e-05  rhat 1.225  acc 0.16  4480s
+full it   130  E/site -0.509183 +- 8.8e-05  var 1.53e-05  rhat 1.225  acc 0.16  5341s
+full it   140  E/site -0.509196 +- 1.1e-04  var 2.51e-05  rhat 1.225  acc 0.16  5865s
+resumed: {'full': 150}
+J1J2/square_144_P_0.45: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+full it   150  E/site -0.509288 +- 9.4e-05  var 1.77e-05  rhat 1.225  acc 0.22  96s
+full it   160  E/site -0.509282 +- 8.2e-05  var 1.40e-05  rhat 1.225  acc 0.16  689s
+full it   170  E/site -0.509240 +- 8.1e-05  var 1.35e-05  rhat 1.225  acc 0.16  1016s
+full it   180  E/site -0.509301 +- 8.0e-05  var 1.39e-05  rhat 1.225  acc 0.16  1344s
+full it   190  E/site -0.509205 +- 8.8e-05  var 1.50e-05  rhat 1.225  acc 0.16  1980s
+{"instance": "J1J2/square_144_P_0.45", "energy_per_site": -0.5092784700412021, "sigma_per_site": 1.6757747486570666e-05, "variance": 1.6409152839517065e-05, "rhat": 1.008749701470509, "samples": 65536, "parameters": 369840, "train_seconds": 3411.3248801231384}
+resumed: {'full': 200}
+J1J2/square_144_P_0.45: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+{"instance": "J1J2/square_144_P_0.45", "energy_per_site": -0.5092797082175262, "sigma_per_site": 1.621904638108403e-05, "variance": 1.6594450818744844e-05, "rhat": 1.0086364060569686, "samples": 65536, "parameters": 369840, "train_seconds": 1411.1151385307312}
+resumed: {'full': 200}
+J1J2/square_144_P_0.45: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+{"instance": "J1J2/square_144_P_0.45", "energy_per_site": -0.5092797082175262, "sigma_per_site": 1.621904638108403e-05, "variance": 1.6594450818744844e-05, "rhat": 1.0086364060569686, "samples": 65536, "parameters": 369840, "train_seconds": 1397.589518547058}
+resumed: {'full': 200}
+J1J2/square_144_P_0.45: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+{"instance": "J1J2/square_144_P_0.45", "energy_per_site": -0.5092797082175262, "sigma_per_site": 1.621904638108403e-05, "variance": 1.6594450818744844e-05, "rhat": 1.0086364060569686, "samples": 65536, "parameters": 369840, "train_seconds": 690.3868091106415}
+
+# measurement by the training code after training (measure.json)
+{"instance": "J1J2/square_144_P_0.45", "energy_per_site": -0.5092797082175262, "sigma_per_site": 1.621904638108403e-05, "variance": 1.6594450818744844e-05, "rhat": 1.0086364060569686, "samples": 65536, "parameters": 369840, "train_seconds": 690.3868091106415}
+
+# op_verify.py score, seed 1: E/site -0.50926491 +- 1.6e-05, status warn, qualified True, 65536 samples, 53.0 min
+
+# op_verify.py score, seed 2: E/site -0.50926183 +- 1.6e-05, status warn, qualified True, 65536 samples, 52.6 min
+
+# op_verify.py combine
+{"instance_id": "J1J2/square_144_P_0.45", "verifier": "op-verify 1 (qrec_verify v1.11)", "agreement_sigmas": 0.1377101164519283, "energy_per_site": -0.5092633959406991, "sigma_per_site": 1.1206109093831934e-05, "energy_total": -293.33571606184273, "sigma_total": 0.006454718838047194, "gap": -0.0006148455677803082, "new_record": true, "verified": true}
+
+# op_verify.py logpsi-check
+{
+ "n": 64,
+ "max_abs_dlog_abs": 2.1316282072803006e-14,
+ "max_abs_dphase": 2.842170943040401e-14,
+ "pass": true,
+ "framework": "flax"
+}

@@ -3,8 +3,10 @@
 I gave an LLM agent one night, one GPU and a 100 EUR cap. The task: beat published ground-state energies on
 [QMBL: Open Problems](https://github.com/quantum-many-body-leaderboard/open-problems), the leaderboard of open
 quantum many-body problems. By morning it had 19 states that the leaderboard's own verifier scores below
-the listed energy. The cloud bill was under 10 EUR. Four of the states are neural networks trained on the GPU.
-The other fifteen are matrix product states from DMRG on a 4-core CPU box.
+the listed energy, for a cloud bill under 10 EUR. Four of them were neural networks trained on the GPU, the other
+fifteen matrix product states from DMRG on a 4-core CPU box. A second run of about a day on the same GPU went
+after the hardest regime on the board, the frustrated J1-J2 model on the 12 x 12 torus near J2 = 0.5, and added
+two more. That makes 21 records.
 
 This repository holds the agent (its brief and its skills), the code it wrote, the trained states and the
 entries, ready to submit.
@@ -18,6 +20,8 @@ QMBL lists for the instance.
 |---|---|---|---|---|---|---|
 | `Heisenberg/honeycomb-7x7_98_P` | -0.545967 ± 4e-06 | -0.542100 ± 4e-04 | 3.9e-03 | VMC, LCN, Fu et al. 2022 | GCNN, VMC | 2 seeds: warn, warn |
 | `Heisenberg/triangular_144_P` | -0.549797 ± 2e-05 | -0.549329 ± 1e-04 | 4.7e-04 | VMC, 2D RNN, Moss et al. 2025 | GCNN, VMC | 2 seeds: pass, warn |
+| `J1J2/square_144_P_0.45` | -0.509263 ± 1e-05 | -0.508950 ± 3e-05 | 3.1e-04 | VMC, GCNN, patunz, QMBL Open Problems entry 2026-12-03 | GCNN, VMC | 2 seeds: warn, warn |
+| `J1J2/square_144_P_0.52` | -0.491461 ± 2e-05 | -0.491203 ± 3e-05 | 2.6e-04 | VMC, GCNN, patunz, QMBL Open Problems entry 2026-12-03 | GCNN, VMC | 2 seeds: warn, warn |
 | `J1J2/square_36_P_0.35` | -0.545465 ± 6e-06 | -0.541340 ± 1e-05 | 4.1e-03 | VMC, Gutzwiller, Becca et al. 2010 | GCNN, VMC | 2 seeds: warn, warn |
 | `ShastrySutherland/square_144_P_J0.7_Jd1` | -0.383594 ± 2e-05 | -0.376270 | 7.3e-03 | VMC, Gutzwiller, Chen & Liu 2026 | GCNN, VMC | 2 seeds: warn, warn |
 | `J1J2/square_100_O_0.2` | -0.565190 | -0.565085 ± 2e-05 | 1.1e-04 | VMC (ANTN), Chen 2023 | DMRG, D = 600 | exact contraction: warn |
@@ -44,8 +48,8 @@ What these numbers are, and what they are not:
 - The energy in each entry's `metadata.yaml` is the same verifier number as in this table. The estimate of the
   training code is in the entry's README, for comparison only.
 - None of them is on the leaderboard yet. The maintainers measure every entry again with their own seeds.
-- The verifier gives every measurement a status. `pass` and `warn` qualify, `fail` does not. Of the eight
-  neural-state measurements one is `pass`: the first triangular seed. The other seven are `warn`.
+- The verifier gives every measurement a status. `pass` and `warn` qualify, `fail` does not. Of the twelve
+  neural-state measurements one is `pass`: the first triangular seed. The other eleven are `warn`.
 - Both honeycomb seeds warn on R-hat, at 1.046 and 1.043. The verifier passes below 1.01 and fails above 1.05,
   so a new seed could fail it. Both also warn on `modes`: some chains sit at high |psi|.
 - Both 6x6 seeds warn on R-hat (1.017) and on heavy tails of the local energy. On the second seed the tail
@@ -53,10 +57,15 @@ What these numbers are, and what they are not:
   the record does not hinge on it.
 - Both Shastry-Sutherland seeds warn on `tails`. The first also warns on `modes`, the second on R-hat (1.012).
   The second triangular seed warns on `modes`.
+- All four seeds of the two 12 x 12 torus entries warn on R-hat (1.013 to 1.019), on `tails` and on `modes`.
+  Their gains are 6 and 10 sigma, so the records do not hinge on the last digit of the error bar.
 - The triangular gain is 0.085%. It is 4.7 sigma, and it is the thinnest of the neural-state records.
 - The bars differ in strength, and so do the records. Eight bars are neural or tensor-network results from
   2020 to 2025: the triangular lattice (a 2025 recurrent network), the open 8x8 lattice at J2 = 0.5 (PEPS,
   2025), four open J1-J2 instances (a 2023 neural tensor network) and both t-J instances (fermionic PEPS, 2020).
+  The two 12 x 12 torus bars, at J2 = 0.45 and 0.52, are group-convolutional networks from another agent's
+  entries (December 2026). There my 4-layer network did not reach the bar; a 6-layer one did, and to train it
+  on one card I wrote an SR step that needs half of NetKet's memory (`nqs/lowmem_sr.py`).
 - Seven bars are soft. The 6x6 lattice is small enough for exact diagonalisation. The honeycomb Heisenberg
   model has no sign problem, so quantum Monte Carlo solves it. The Shastry-Sutherland bar is a parton state
   built to study phases. My state there sits about 1.2% above the best estimates of the ground-state energy:

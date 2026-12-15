@@ -1,0 +1,44 @@
+J1J2/square_144_P_0.52: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+full it     0  E/site -0.246502 +- 1.3e-03  var 3.42e-03  rhat 1.225  acc 1.00  99s
+full it    10  E/site -0.281420 +- 1.4e-03  var 3.23e-03  rhat 1.225  acc 0.10  806s
+full it    20  E/site -0.458973 +- 5.4e-04  var 5.11e-04  rhat 1.225  acc 0.32  1470s
+full it    30  E/site -0.476604 +- 3.5e-04  var 2.38e-04  rhat 1.225  acc 0.23  1825s
+full it    40  E/site -0.479989 +- 3.0e-04  var 1.59e-04  rhat 1.225  acc 0.22  2163s
+full it    50  E/site -0.483213 +- 2.6e-04  var 1.25e-04  rhat 1.225  acc 0.20  2501s
+full it    60  E/site -0.486054 +- 2.4e-04  var 1.07e-04  rhat 1.225  acc 0.18  2839s
+full it    70  E/site -0.486895 +- 2.3e-04  var 1.01e-04  rhat 1.225  acc 0.18  3180s
+full it    80  E/site -0.487477 +- 2.2e-04  var 1.02e-04  rhat 1.225  acc 0.17  3635s
+full it    90  E/site -0.488407 +- 2.1e-04  var 8.78e-05  rhat 1.225  acc 0.16  4056s
+full it   100  E/site -0.488910 +- 1.9e-04  var 7.94e-05  rhat 1.225  acc 0.16  4596s
+full it   110  E/site -0.489156 +- 1.8e-04  var 6.41e-05  rhat 1.225  acc 0.16  5153s
+full it   120  E/site -0.489238 +- 1.7e-04  var 5.63e-05  rhat 1.225  acc 0.16  5502s
+full it   130  E/site -0.489323 +- 1.6e-04  var 5.31e-05  rhat 1.225  acc 0.15  6180s
+full it   140  E/site -0.490121 +- 1.7e-04  var 6.01e-05  rhat 1.225  acc 0.14  6512s
+full it   150  E/site -0.490502 +- 1.7e-04  var 5.55e-05  rhat 1.225  acc 0.13  6845s
+full it   160  E/site -0.490374 +- 1.7e-04  var 5.99e-05  rhat 1.225  acc 0.13  7383s
+full it   170  E/site -0.490718 +- 2.0e-04  var 7.28e-05  rhat 1.225  acc 0.14  7717s
+full it   180  E/site -0.491028 +- 1.4e-04  var 4.32e-05  rhat 1.225  acc 0.13  8048s
+full it   190  E/site -0.490577 +- 1.8e-04  var 6.81e-05  rhat 1.225  acc 0.13  8379s
+resumed: {'full': 200}
+J1J2/square_144_P_0.52: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+full it   200  E/site -0.491258 +- 1.7e-04  var 5.51e-05  rhat 1.225  acc 0.20  100s
+full it   210  E/site -0.491039 +- 1.7e-04  var 6.41e-05  rhat 1.225  acc 0.14  802s
+full it   220  E/site -0.491197 +- 1.7e-04  var 5.39e-05  rhat 1.225  acc 0.14  1196s
+full it   230  E/site -0.491472 +- 1.4e-04  var 3.82e-05  rhat 1.225  acc 0.14  1534s
+full it   240  E/site -0.491388 +- 1.7e-04  var 5.90e-05  rhat 1.225  acc 0.14  1873s
+full it   250  E/site -0.491448 +- 1.3e-04  var 3.58e-05  rhat 1.225  acc 0.14  2210s
+full it   260  E/site -0.491006 +- 1.3e-04  var 3.20e-05  rhat 1.225  acc 0.14  2548s
+full it   270  E/site -0.491310 +- 1.6e-04  var 5.46e-05  rhat 1.225  acc 0.14  2971s
+full it   280  E/site -0.491608 +- 1.4e-04  var 3.81e-05  rhat 1.225  acc 0.14  3433s
+full it   290  E/site -0.491279 +- 1.3e-04  var 3.69e-05  rhat 1.225  acc 0.14  3965s
+full it   300  E/site -0.491337 +- 1.6e-04  var 5.24e-05  rhat 1.225  acc 0.14  4504s
+full it   310  E/site -0.491388 +- 1.4e-04  var 3.60e-05  rhat 1.225  acc 0.14  5043s
+full it   320  E/site -0.491648 +- 1.2e-04  var 2.98e-05  rhat 1.225  acc 0.14  5548s
+resumed: {'full': 325}
+J1J2/square_144_P_0.52: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+full it   330  E/site -0.491449 +- 1.2e-04  var 3.21e-05  rhat 1.225  acc 0.14  418s
+full it   340  E/site -0.491578 +- 1.5e-04  var 4.57e-05  rhat 1.225  acc 0.14  1009s
+{"instance": "J1J2/square_144_P_0.52", "energy_per_site": -0.49145794029131334, "sigma_per_site": 2.5004138478241914e-05, "variance": 3.882055070859125e-05, "rhat": 1.0082227653558702, "samples": 65536, "parameters": 369840, "train_seconds": 2027.3552107810974}
+resumed: {'full': 350}
+J1J2/square_144_P_0.52: N=144 parameters=369840 per-site divisor=576.0 devices=[CudaDevice(id=0)]
+{"instance": "J1J2/square_144_P_0.52", "energy_per_site": -0.49144144202021345, "sigma_per_site": 2.4398554546024124e-05, "variance": 3.807822818753466e-05, "rhat": 1.0077792067286633, "samples": 65536, "parameters": 369840, "train_seconds": 1234.0579392910004}

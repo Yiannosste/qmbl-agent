@@ -53,5 +53,29 @@
   "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the J1 and J2 bonds, 400 steps starting from our state for the Heisenberg model on the same lattice (`Heisenberg/honeycomb-7x7_98_P`), learning rate 0.02 with cosine decay to 5 %, diagonal shift from 1e-2 to 1e-4.",
   "bar_energy": -0.4538,
   "bar_sigma": 0.0004
+ },
+ "j144-052-l6": {
+  "instance": "J1J2/square_144_P_0.52",
+  "state": "sq_l6f8",
+  "method": "gcnn",
+  "bar": "-0.49120333(3.3e-5) (VMC, GCNN, patunz, QMBL Open Problems entry 2026-12-03)",
+  "system": "GCNN with sign-rule prefactor (QMBL agent)",
+  "what": "A group-convolutional state for the spin-1/2 J1-J2 Heisenberg model on the periodic 12 x 12 square lattice at\nJ2 = 0.52: log psi(x) = GCNN(x) + i pi N_up(A), where A is the sublattice of even x + y. The second term is the\nMarshall sign of the unfrustrated model and the network learns the deviation from it. The network is NetKet's\n`GCNN` over the full space group (translations and C4v, 1152 elements) in the trivial representation: 6 layers of\n8 feature maps, complex parameters, complex output, 369,840 parameters. The same family with 4 layers, trained\nfor 400 steps, stopped at -0.49078 at J2 = 0.52, above the bar, so the depth is what made the difference.",
+  "solver": "my own stochastic reconfiguration step (`nqs/lowmem_sr.py`, the sample-space form with one real copy of the\nJacobian, half the memory of NetKet's dense mode; it gives the same update as NetKet's `VMC_SR` to 1e-14,\n`nqs/check_lowmem_sr.py`)",
+  "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the J1 and J2 bonds, 350 steps from NetKet's default initialisation, learning rate 0.02 with cosine decay to 5 %, diagonal shift from 1e-2 to 1e-4.",
+  "bar_energy": -0.49120333,
+  "bar_sigma": 3.31e-05
+ },
+ "j144-045-l6": {
+  "instance": "J1J2/square_144_P_0.45",
+  "state": "sq_l6f8",
+  "method": "gcnn",
+  "bar": "-0.50895047(2.8e-5) (VMC, GCNN, patunz, QMBL Open Problems entry 2026-12-03)",
+  "system": "GCNN with sign-rule prefactor (QMBL agent)",
+  "what": "A group-convolutional state for the spin-1/2 J1-J2 Heisenberg model on the periodic 12 x 12 square lattice at\nJ2 = 0.45: log psi(x) = GCNN(x) + i pi N_up(A), where A is the sublattice of even x + y. The second term is the\nMarshall sign of the unfrustrated model and the network learns the deviation from it. The network is NetKet's\n`GCNN` over the full space group (translations and C4v, 1152 elements) in the trivial representation: 6 layers of\n8 feature maps, complex parameters, complex output, 369,840 parameters. The training starts from the state of the J2 = 0.52 entry.",
+  "solver": "my own stochastic reconfiguration step (`nqs/lowmem_sr.py`, the sample-space form with one real copy of the\nJacobian, half the memory of NetKet's dense mode; it gives the same update as NetKet's `VMC_SR` to 1e-14,\n`nqs/check_lowmem_sr.py`)",
+  "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the J1 and J2 bonds, 200 steps starting from the trained J2 = 0.52 state, learning rate 0.01 with cosine decay to 5 %, diagonal shift from 1e-3 to 1e-4.",
+  "bar_energy": -0.50895047,
+  "bar_sigma": 2.8e-05
  }
 }

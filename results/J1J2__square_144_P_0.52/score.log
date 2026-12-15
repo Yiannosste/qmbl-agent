@@ -1,0 +1,86 @@
+[score] J1J2/square_144_P_0.52: PT exchange J1+J2 bonds, 256 chains x 16 replicas; budget 65536 samples; cap 8.0 h; seed 1
+[score] burn-in 256/4096 sweeps per chain, 0.2 min
+[score] burn-in 512/4096 sweeps per chain, 0.4 min
+[score] burn-in 768/4096 sweeps per chain, 0.5 min
+[score] burn-in 1024/4096 sweeps per chain, 0.6 min
+[score] burn-in 1280/4096 sweeps per chain, 0.8 min
+[score] burn-in 1536/4096 sweeps per chain, 1.0 min
+[score] burn-in 1792/4096 sweeps per chain, 1.3 min
+[score] burn-in 2048/4096 sweeps per chain, 1.6 min
+[score] burn-in 2304/4096 sweeps per chain, 2.1 min
+[score] burn-in 2560/4096 sweeps per chain, 2.5 min
+[score] burn-in 2816/4096 sweeps per chain, 3.0 min
+[score] burn-in 3072/4096 sweeps per chain, 3.4 min
+[score] burn-in 3328/4096 sweeps per chain, 3.9 min
+[score] burn-in 3584/4096 sweeps per chain, 4.3 min
+[score] burn-in 3840/4096 sweeps per chain, 4.7 min
+[score] burn-in 4096/4096 sweeps per chain, 5.2 min
+[score] local-energy check (block 0): max |dE| 1.93e-12, pass True
+[score] 16384 samples, 37.1 min, E_total -283.110408, sigma_total 0.0263
+[score] 32768 samples, 56.8 min, E_total -283.081047, sigma_total 0.0196
+[score] 49152 samples, 69.2 min, E_total -283.071048, sigma_total 0.0201
+[score] 65536 samples, 85.7 min, E_total -283.077170, sigma_total 0.0136
+[score] E/site -0.49145342 +- 2.4e-05, status warn, qualified True, 65536 samples, 1.43 h
+[score] J1J2/square_144_P_0.52: PT exchange J1+J2 bonds, 256 chains x 16 replicas; budget 65536 samples; cap 8.0 h; seed 2
+[score] burn-in 256/4096 sweeps per chain, 0.3 min
+[score] burn-in 512/4096 sweeps per chain, 0.4 min
+[score] burn-in 768/4096 sweeps per chain, 0.6 min
+[score] burn-in 1024/4096 sweeps per chain, 0.9 min
+[score] burn-in 1280/4096 sweeps per chain, 1.2 min
+[score] burn-in 1536/4096 sweeps per chain, 1.5 min
+[score] burn-in 1792/4096 sweeps per chain, 1.8 min
+[score] burn-in 2048/4096 sweeps per chain, 2.1 min
+[score] burn-in 2304/4096 sweeps per chain, 2.4 min
+[score] burn-in 2560/4096 sweeps per chain, 2.7 min
+[score] burn-in 2816/4096 sweeps per chain, 3.0 min
+[score] burn-in 3072/4096 sweeps per chain, 3.3 min
+[score] burn-in 3328/4096 sweeps per chain, 3.6 min
+[score] burn-in 3584/4096 sweeps per chain, 3.9 min
+[score] burn-in 3840/4096 sweeps per chain, 4.2 min
+[score] burn-in 4096/4096 sweeps per chain, 4.5 min
+[score] local-energy check (block 0): max |dE| 1.42e-12, pass True
+[score] 16384 samples, 22.9 min, E_total -283.078148, sigma_total 0.0263
+[score] 32768 samples, 35.5 min, E_total -283.065778, sigma_total 0.0188
+[score] 49152 samples, 57.3 min, E_total -283.084489, sigma_total 0.0189
+[score] 65536 samples, 85.8 min, E_total -283.085706, sigma_total 0.0136
+[score] E/site -0.49146824 +- 2.4e-05, status warn, qualified True, 65536 samples, 1.43 h
+   "state_hash": "fc3fb225d2fff772"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -0.4914682403457911,
+   "sigma_per_site": 2.3599620841415084e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 5147.310546683,
+   "state_hash": "fc3fb225d2fff772"
+  }
+ ],
+ "agreement_sigmas": 0.44327372981710017,
+ "energy_per_site": -0.4914608563458747,
+ "sigma_per_site": 1.6716973082086006e-05,
+ "energy_total": -283.08145325522383,
+ "sigma_total": 0.009628976495281539,
+ "target": {
+  "energy_per_site": -0.49120333,
+  "sigma_per_site": 3.31e-05,
+  "method": "VMC",
+  "reference": "patunz, https://github.com/patunz/qmbl-j1j2-square @ d6857bd, QMBL: Open Problems entry 2026-12-03_patunz_gcnn (unpublished, https://github.com/quantum-many-body-leaderboard/open-problems/pull/6)"
+ },
+ "gap": -0.0005242764658674559,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true
+}
+ "max_abs_dlog_abs": 1.7763568394002505e-14,
+ "max_abs_dphase": 2.842170943040401e-14,
+ "pass": true,
+ "framework": "flax"
+}
+already scored
+already scored
+already scored
+already scored
+already scored

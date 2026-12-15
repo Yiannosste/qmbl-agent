@@ -23,6 +23,10 @@ ap.add_argument("--shift1", type=float, default=1e-4)
 ap.add_argument("--chunk", type=int, default=None)
 ap.add_argument("--chunk-bwd", type=int, default=None)
 ap.add_argument("--dense-jacobian", action="store_true")
+ap.add_argument("--lowmem", action="store_true", help="my own SR step with one real copy of the Jacobian (lowmem_sr.py)")
+ap.add_argument("--col-block", type=int, default=16384)
+ap.add_argument("--switch", type=int, default=0, help="from this step on use --samples2 samples")
+ap.add_argument("--samples2", type=int, default=0)
 ap.add_argument("--init", default=None)
 ap.add_argument("--phase-iters", type=int, default=0)
 ap.add_argument("--seed", type=int, default=0)
@@ -40,7 +44,7 @@ import netket as nk
 sys.path.insert(0, str(Path(a.verifier).resolve()))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from qrec_verify import hamiltonians as Hm, instance as I, score as SC
-import blob
+import blob, lowmem_sr
 
 if a.small:
     inst, system = SC.small_system(a.small)
@@ -95,7 +99,7 @@ def run(state, iters, lr, shift, tag):
     if start >= iters:
         return
     opt = optax.sgd(lambda c: lr(c + start))
-    driver = nk.driver.VMC_SR(system.hamiltonian, opt, diag_shift=lambda c: shift(c + start),
+    driver = None if a.lowmem else nk.driver.VMC_SR(system.hamiltonian, opt, diag_shift=lambda c: shift(c + start),
                               variational_state=state, chunk_size_bwd=a.chunk_bwd,
                               on_the_fly=False if a.dense_jacobian else None)
 
@@ -120,7 +124,14 @@ def run(state, iters, lr, shift, tag):
         return True
 
     flag = {}
-    driver.run(iters - start, callback=callback, show_progress=False)
+    if a.lowmem:
+        step = lowmem_sr.make_step(state, system.hamiltonian, chunk_bwd=a.chunk_bwd or 64, col_block=a.col_block)
+        for k in range(iters - start):
+            stats = step(float(lr(k + start)), float(shift(k + start)))
+            if not callback(k, {"Energy": stats}, None):
+                break
+    else:
+        driver.run(iters - start, callback=callback, show_progress=False)
     if flag.get("bad"):
         sys.exit("non-finite energy: stopped without saving (the last checkpoint is kept)")
     end = flag.get("end", iters)
@@ -137,8 +148,13 @@ if a.phase_iters:
     run(vp, a.phase_iters, lambda c: a.lr, lambda c: a.shift0, "phase")
     vs.variables = vp.variables
 
-run(vs, a.iters, optax.cosine_decay_schedule(a.lr, a.iters, alpha=a.lr_final),
-    optax.exponential_decay(a.shift0, a.iters, a.shift1 / a.shift0), "full")
+lr_full = optax.cosine_decay_schedule(a.lr, a.iters, alpha=a.lr_final)
+shift_full = optax.exponential_decay(a.shift0, a.iters, a.shift1 / a.shift0)
+if a.switch and a.samples2:
+    # cheap steps first, more samples once the energy is near the noise floor
+    run(vs, min(a.switch, a.iters), lr_full, shift_full, "full")
+    vs.n_samples = a.samples2
+run(vs, a.iters, lr_full, shift_full, "full")
 
 vs.n_samples = a.final_samples
 e = vs.expect(system.hamiltonian)

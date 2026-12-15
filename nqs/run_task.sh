@@ -8,6 +8,14 @@ set -eo pipefail
 N=$1; I=$2; S=$3; shift 3
 export BLOB_PREFIX=runs/$N
 R=out_$N; mkdir -p $R
+# INIT_FROM=OTHER: start from the saved parameters of the finished run OTHER. A restart of this run still
+# resumes from its own checkpoint.
+if [ -n "$INIT_FROM" ]; then
+  mkdir -p init_$INIT_FROM
+  BLOB_PREFIX=runs/$INIT_FROM python -c "import blob; blob.pull('init_$INIT_FROM')"
+  [ -f init_$INIT_FROM/measure.json ] || { echo "run $INIT_FROM has not finished"; exit 4; }
+  set -- "$@" --init init_$INIT_FROM/params.msgpack
+fi
 python train.py --verifier verifier --state $S --instance-file $I --out $R "$@" 2>&1 | tee -a $R/train.log
 python blob_push.py $R
 if [ -n "$SCORE_BELOW" ]; then

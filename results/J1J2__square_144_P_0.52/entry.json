@@ -1,0 +1,42 @@
+{
+ "instance_id": "J1J2/square_144_P_0.52",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "measurements": [
+  {
+   "seed": 1,
+   "energy_per_site": -0.4914534198628441,
+   "sigma_per_site": 2.3683341625403988e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 5142.8119406549995,
+   "state_hash": "fc3fb225d2fff772"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -0.4914682403457911,
+   "sigma_per_site": 2.3599620841415084e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 5147.310546683,
+   "state_hash": "fc3fb225d2fff772"
+  }
+ ],
+ "agreement_sigmas": 0.44327372981710017,
+ "energy_per_site": -0.4914608563458747,
+ "sigma_per_site": 1.6716973082086006e-05,
+ "energy_total": -283.08145325522383,
+ "sigma_total": 0.009628976495281539,
+ "target": {
+  "energy_per_site": -0.49120333,
+  "sigma_per_site": 3.31e-05,
+  "method": "VMC",
+  "reference": "patunz, https://github.com/patunz/qmbl-j1j2-square @ d6857bd, QMBL: Open Problems entry 2026-12-03_patunz_gcnn (unpublished, https://github.com/quantum-many-body-leaderboard/open-problems/pull/6)"
+ },
+ "gap": -0.0005242764658674559,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true
+}

@@ -1,0 +1,267 @@
+{
+ "instance_id": "J1J2/square_144_P_0.52",
+ "state": "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_2/exe/wd/work/out_j144-052-l6/params.msgpack",
+ "sampler": "PT exchange J1+J2 bonds, 256 chains x 16 replicas",
+ "energy_total": -283.0857064391757,
+ "sigma_total": 0.013593381604655088,
+ "energy_per_site": -0.4914682403457911,
+ "sigma_per_site": 2.3599620841415084e-05,
+ "variance_total": 12.118588252361898,
+ "v_score": 0.021776026629313064,
+ "einf": 0.0,
+ "dof": 144,
+ "status": "warn",
+ "gates": [
+  {
+   "name": "chains",
+   "status": "pass",
+   "detail": "M = 256"
+  },
+  {
+   "name": "rhat",
+   "status": "warn",
+   "detail": "max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0138"
+  },
+  {
+   "name": "ess",
+   "status": "pass",
+   "detail": "ESS bulk 65683, tail 62267, IAT 1.00"
+  },
+  {
+   "name": "sigma_agreement",
+   "status": "pass",
+   "detail": "sigma max/min over (IAT, blocking, chain means) = 1.02"
+  },
+  {
+   "name": "thermalisation",
+   "status": "pass",
+   "detail": "Geweke z +1.35, halves z +1.55, MSER cut 0.0% (z +0.00)"
+  },
+  {
+   "name": "tails",
+   "status": "warn",
+   "detail": "Hill tail index 2.60 (sqrt-n 2.60, 0.1% 3.05)"
+  },
+  {
+   "name": "acceptance",
+   "status": "pass",
+   "detail": "mean 0.9961, chain min 0.9961, last/first 1.02, frozen chains 0"
+  },
+  {
+   "name": "modes",
+   "status": "warn",
+   "detail": "high-log|psi| chains 0.016 at +1.08, weight 0.135"
+  }
+ ],
+ "values": {
+  "e_rhat": 1.0012856244036827,
+  "e_rhat_bulk": 1.0000398233977885,
+  "e_rhat_folded": 1.0012856244036827,
+  "logabs_rhat": 1.013763759240272,
+  "logabs_rhat_bulk": 1.013763759240272,
+  "logabs_rhat_folded": 1.0037454660264802,
+  "ess_bulk": 65682.51412191593,
+  "ess_tail": 62266.996234713544,
+  "ess_raw": 65794.57125731115,
+  "iat": 0.9960700213958393,
+  "tau_netket": -0.0019649893020803333,
+  "sigma": 0.013593381604655088,
+  "sigma_iat": 0.013571597914605011,
+  "sigma_blocking": 0.013593381604655088,
+  "sigma_chain_means": 0.013320026416257477,
+  "sigma_ratio_max_min": 1.0205221205915909,
+  "blocking_out_of_levels": false,
+  "geweke_z": 1.348586325199718,
+  "halves_z": 1.5476074821911816,
+  "mser_cut_fraction": 0.0,
+  "mser_cut_steps": 0,
+  "mser_cut_z": 0.0,
+  "alpha": 2.6040070375969857,
+  "alpha_sqrt_n": 2.6040070375969857,
+  "alpha_0p1pct": 3.049198399168461,
+  "trim_1e-4_shift_iid_sigma": -0.020879175614130142,
+  "acceptance_mean": 0.99609375,
+  "acceptance_chain_min": 0.99609375,
+  "acceptance_last_over_first": 1.0158730158730158,
+  "chains_frozen_last_quarter": 0,
+  "high_chain_fraction": 0.015625,
+  "high_chain_delta_logabs": 1.0776037565106726,
+  "mode_weight": 0.13483876194228261,
+  "logabs_chain_median_spread": 2.7708146761556414
+ },
+ "n_chains": 256,
+ "n_steps": 256,
+ "n_samples": 65536,
+ "imag_max": 68.31576231051551,
+ "wall_s": 5147.310546683,
+ "device": "cuda:0",
+ "netket": "3.22.4",
+ "jax": "0.8.3",
+ "host": "11c10f89950d499e8c0a567b01ccaf70000000",
+ "seed": 2,
+ "n_burn": 4096,
+ "record": {
+  "energy_total": -282.93311808,
+  "sigma_total": 0.0190656,
+  "energy_per_site": -0.49120333,
+  "method": "VMC",
+  "bound_type": "variational",
+  "reference": "patunz, https://github.com/patunz/qmbl-j1j2-square @ d6857bd, QMBL: Open Problems entry 2026-12-03_patunz_gcnn (unpublished, https://github.com/quantum-many-body-leaderboard/open-problems/pull/6)"
+ },
+ "margin_per_site": 0.0002649103457911374,
+ "z_vs_record": 6.5166041228379665,
+ "beats_qmbl_bar": true,
+ "beats_project_bar": true,
+ "qmbl_record": {
+  "energy_per_site": -0.492,
+  "bound_type": "extrapolated",
+  "method": "cluster update"
+ },
+ "state_hash": "fc3fb225d2fff772",
+ "stop": "budget",
+ "kernel_checks": [
+  {
+   "n": 32,
+   "max_abs_diff": 1.4216140975833837e-12,
+   "max_rel": 5.040872690073888e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 0"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 8.563390955462707e-13,
+   "max_rel": 3.0193814658209454e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 1"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.6999558481062877e-12,
+   "max_rel": 9.54596920253544e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 2"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 7.390009757965631e-13,
+   "max_rel": 2.600669841685897e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 3"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.3076174994736314e-12,
+   "max_rel": 4.612246867924178e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 4"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.3081122703220225e-12,
+   "max_rel": 4.6562945085247076e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 5"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.7078902636440696e-12,
+   "max_rel": 6.1224554423114805e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 6"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.42928904774771e-12,
+   "max_rel": 5.05448409387559e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 7"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 5.685913508810611e-13,
+   "max_rel": 2.0163361537351947e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 8"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 2.160143258125955e-12,
+   "max_rel": 7.648466395668765e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 9"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 1.3702780190320177e-12,
+   "max_rel": 4.886390071392308e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 10"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 7.987266900973945e-13,
+   "max_rel": 2.849797189229011e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 11"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 7.967613984464948e-13,
+   "max_rel": 2.793387026594563e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 12"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 7.390699909894901e-13,
+   "max_rel": 2.6560386543645504e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 13"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 6.252970704815451e-13,
+   "max_rel": 2.2257677161719648e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 14"
+  },
+  {
+   "n": 4,
+   "max_abs_diff": 6.921500963381999e-13,
+   "max_rel": 2.452243446752191e-15,
+   "rtol": 1e-07,
+   "pass": true,
+   "when": "block 15"
+  }
+ ],
+ "repeat_check": {
+  "n": 736,
+  "max_diff": 0.0,
+  "tol": 1e-08,
+  "pass": true
+ },
+ "local_energy": "netket generic, cross-checked",
+ "budget_samples": 65536,
+ "sigma_target_per_site": null,
+ "qualified": true,
+ "__METRIC__": -0.4914682403457911,
+ "scorer": "qrec_verify.score v1.11",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "state_spec": "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_2/exe/wd/work/states.py:sq_l6f8",
+ "state_framework": "flax"
+}

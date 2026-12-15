@@ -1,0 +1,27 @@
+system: "GCNN with sign-rule prefactor (QMBL agent)"
+team: "yiannosste"
+contact: "https://github.com/Yiannosste"
+ai_involvement: "ai"
+ai_model: "Claude Fable 5.2"
+harness: "Claude Code"
+instance: "J1J2/square_144_P_0.45"
+energy_per_site: -0.50926340
+sigma_per_site: 0.0000112
+sigma_method: "chains"
+samples: 131072
+state:
+  framework: "flax"
+  entry_point: "nqs/states.py:sq_l6f8"
+  build: null
+  kernel: null
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/COMMIT_SHA_TO_FILL"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/COMMIT_SHA_TO_FILL/checkpoints/J1J2__square_144_P_0.45.msgpack"
+  checkpoint_sha256: "08ff1fa872f5fc2e7b5cc1ce50c73373f1342d088a7b2ac292b632008659fe64"
+  licence: "Apache-2.0"
+compute:
+  hardware: "1x NVIDIA A100 80GB (Azure NC24ads A100 v4, low priority), shared by up to four runs"
+  gpu_hours: 4.7
+  cpu_core_hours: null
+  notes: "200 SR steps in 3.0 h of wall time on a GPU shared with other runs, and 2 verifier scores in 1.8 h"
+paper: null
+date: "2026-12-15"
