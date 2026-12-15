@@ -1,0 +1,191 @@
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+E1214 07:36:57.818684     585 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (172078661648) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:57.819132     585 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (177465196560) exceeds the base limit (68075860787). This indicates an error in the calculation!
+W1214 07:36:57.819288     585 hlo_rematerialization.cc:3204] Can't reduce memory use below 80.13GiB (86037757968 bytes) by rematerialization; only reduced to 160.25GiB (172071321616 bytes), down from 160.25GiB (172071321616 bytes) originally
+E1214 07:36:57.820954     585 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (102169362448) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:57.821392     585 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (258109079568) exceeds the base limit (68075860787). This indicates an error in the calculation!
+W1214 07:36:57.821536     585 hlo_rematerialization.cc:3204] Can't reduce memory use below 80.13GiB (86037757968 bytes) by rematerialization; only reduced to 160.25GiB (172071321616 bytes), down from 160.25GiB (172071321616 bytes) originally
+E1214 07:36:57.821900     585 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (172075515920) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:57.968475     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (118297722880) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:58.474979     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (86035726360) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:58.498448     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (87515725824) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:58.627166     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (86036070424) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:58.650787     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (172069224448) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:58.981127     577 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (86044065792) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:59.034773     577 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (137117564928) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:59.084491     577 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (137115992064) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:59.629242     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (86054567936) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:36:59.943775     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (87514152960) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:37:00.131318     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (86035185712) exceeds the base limit (68075860787). This indicates an error in the calculation!
+E1214 07:37:00.164003     573 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (118296150016) exceeds the base limit (68075860787). This indicates an error in the calculation!
+W1214 07:37:00.446090     237 hlo_rematerialization.cc:3204] Can't reduce memory use below 56.46GiB (60627924498 bytes) by rematerialization; only reduced to 240.63GiB (258375493608 bytes), down from 240.91GiB (258670684176 bytes) originally
+W1214 07:37:12.366995     237 bfc_allocator.cc:502] Allocator (GPU_0_bfc) ran out of memory trying to allocate 240.64GiB (rounded to 258389619200)requested by op 
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. 
+Current allocation summary follows.
+Current allocation summary follows.
+W1214 07:37:12.367177     237 bfc_allocator.cc:513] __________________________________________________________________________________________________**
+E1214 07:37:12.367208     237 pjrt_stream_executor_client.cc:2091] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 240.64GiB. [tf-allocator-allocation-error='']
+Automatic SR implementation choice: NTK (n_parameters=100384, n_samples=2048)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/1b18927dd55944efaf1f5ef53ed048ae/exe/wd/work/train.py", line 146, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/1b18927dd55944efaf1f5ef53ed048ae/exe/wd/work/train.py", line 124, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 458, in compute_loss_and_update
+    local_energies = self.state.local_estimators(self._ham)
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/vqs/mc/mc_state/state.py", line 692, in local_estimators
+    return _local_estimators_dispatch(self, op, chunk_size)
+  File "src/plum/_function.py", line 502, in __call__
+  File "/usr/local/lib/python3.13/site-packages/netket/vqs/mc/mc_state/local_estimators.py", line 46, in local_estimators
+    data = _local_estimators_impl(
+        get_local_kernel(vstate, Ô, None),
+    ...<4 lines>...
+        args,
+    )
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 240.64GiB.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+W1214 07:46:04.836706    2331 bfc_allocator.cc:502] Allocator (GPU_0_bfc) ran out of memory trying to allocate 12.39GiB (rounded to 13299185152)requested by op 
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. 
+Current allocation summary follows.
+Current allocation summary follows.
+W1214 07:46:04.836830    2331 bfc_allocator.cc:513] _________________________________________________________________________________________________*_*
+E1214 07:46:04.836852    2331 pjrt_stream_executor_client.cc:2091] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 12.39GiB. [tf-allocator-allocation-error='']
+Automatic SR implementation choice: NTK (n_parameters=100384, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/1b18927dd55944efaf1f5ef53ed048ae/exe/wd/work/train.py", line 146, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/1b18927dd55944efaf1f5ef53ed048ae/exe/wd/work/train.py", line 124, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 496, in compute_loss_and_update
+    self._dp, self._old_updates, self.info = compute_sr_update_fun(
+                                             ~~~~~~~~~~~~~~~~~~~~~^
+        self.state._apply_fun,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        weights=pdf,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 12.39GiB.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+W1214 07:52:03.633745    4220 bfc_allocator.cc:502] Allocator (GPU_0_bfc) ran out of memory trying to allocate 12.39GiB (rounded to 13299178496)requested by op 
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. 
+Current allocation summary follows.
+Current allocation summary follows.
+W1214 07:52:03.633868    4220 bfc_allocator.cc:513] _________________________________________________________________________________________________*_*
+E1214 07:52:03.633887    4220 pjrt_stream_executor_client.cc:2091] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 12.39GiB. [tf-allocator-allocation-error='']
+Automatic SR implementation choice: NTK (n_parameters=100384, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/1b18927dd55944efaf1f5ef53ed048ae/exe/wd/work/train.py", line 146, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/1b18927dd55944efaf1f5ef53ed048ae/exe/wd/work/train.py", line 124, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 496, in compute_loss_and_update
+    self._dp, self._old_updates, self.info = compute_sr_update_fun(
+                                             ~~~~~~~~~~~~~~~~~~~~~^
+        self.state._apply_fun,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        weights=pdf,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 12.39GiB.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=100384, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it     0  E/site -0.227363 +- 6.4e-04  var 8.72e-04  rhat 1.225  acc 1.00  130s
+full it    10  E/site -0.267522 +- 6.3e-04  var 7.92e-04  rhat 1.225  acc 0.33  703s
+full it    20  E/site -0.347455 +- 5.7e-04  var 5.59e-04  rhat 1.225  acc 0.33  1284s
+full it    30  E/site -0.366392 +- 3.1e-04  var 1.81e-04  rhat 1.225  acc 0.35  1856s
+full it    40  E/site -0.367307 +- 3.1e-04  var 1.89e-04  rhat 1.225  acc 0.34  2428s
+full it    50  E/site -0.368300 +- 2.7e-04  var 1.47e-04  rhat 1.225  acc 0.33  2999s
+full it    60  E/site -0.368327 +- 2.6e-04  var 1.34e-04  rhat 1.225  acc 0.33  3571s
+full it    70  E/site -0.373106 +- 2.4e-04  var 1.17e-04  rhat 1.225  acc 0.30  4142s
+resumed: {'full': 75}
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=100384, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it    80  E/site -0.375086 +- 2.3e-04  var 1.14e-04  rhat 1.225  acc 0.27  473s
+full it    90  E/site -0.374959 +- 2.5e-04  var 1.30e-04  rhat 1.225  acc 0.28  1031s
+full it   100  E/site -0.371606 +- 2.6e-04  var 1.34e-04  rhat 1.225  acc 0.32  1588s
+full it   110  E/site -0.374017 +- 2.1e-04  var 8.80e-05  rhat 1.225  acc 0.31  2146s
+full it   120  E/site -0.377456 +- 2.1e-04  var 9.22e-05  rhat 1.225  acc 0.26  2703s
+full it   130  E/site -0.373750 +- 2.9e-04  var 1.42e-04  rhat 1.225  acc 0.21  3261s
+full it   140  E/site -0.374204 +- 2.7e-04  var 1.28e-04  rhat 1.225  acc 0.23  3832s
+full it   150  E/site -0.377672 +- 2.1e-04  var 8.62e-05  rhat 1.225  acc 0.25  4406s
+full it   160  E/site -0.375511 +- 2.8e-04  var 1.31e-04  rhat 1.225  acc 0.22  4980s
+full it   170  E/site -0.367724 +- 3.0e-04  var 1.49e-04  rhat 1.225  acc 0.13  5549s
+full it   180  E/site -0.369860 +- 3.0e-04  var 1.43e-04  rhat 1.225  acc 0.14  6111s
+full it   190  E/site -0.375216 +- 2.4e-04  var 9.87e-05  rhat 1.225  acc 0.19  6672s
+full it   200  E/site -0.376914 +- 2.3e-04  var 9.70e-05  rhat 1.225  acc 0.21  7234s
+full it   210  E/site -0.377506 +- 2.2e-04  var 9.61e-05  rhat 1.225  acc 0.22  7792s
+full it   220  E/site -0.378835 +- 2.0e-04  var 8.16e-05  rhat 1.225  acc 0.22  8349s
+full it   230  E/site -0.380027 +- 1.8e-04  var 6.82e-05  rhat 1.225  acc 0.23  8905s
+full it   240  E/site -0.379772 +- 1.8e-04  var 6.67e-05  rhat 1.225  acc 0.23  9467s
+resumed: {'full': 250}
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=100384, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it   250  E/site -0.380397 +- 1.9e-04  var 7.03e-05  rhat 1.225  acc 0.29  166s
+full it   260  E/site -0.380084 +- 1.7e-04  var 6.13e-05  rhat 1.225  acc 0.23  823s
+full it   270  E/site -0.380065 +- 2.3e-04  var 1.08e-04  rhat 1.225  acc 0.23  1426s
+resumed: {'full': 275}
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=100384, n_samples=2048)
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it   280  E/site -0.380425 +- 1.6e-04  var 5.53e-05  rhat 1.225  acc 0.23  500s
+full it   290  E/site -0.380296 +- 1.6e-04  var 5.23e-05  rhat 1.225  acc 0.23  1079s
+{"instance": "ShastrySutherland/square_256_P_J0.7_Jd1", "energy_per_site": -0.3804788814559416, "sigma_per_site": 2.9048213250460876e-05, "variance": 5.660287411845931e-05, "rhat": 1.007819090211795, "samples": 65536, "parameters": 100384, "train_seconds": 2727.8405916690826}
+resumed: {'full': 300}
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+{"instance": "ShastrySutherland/square_256_P_J0.7_Jd1", "energy_per_site": -0.3804583037271913, "sigma_per_site": 3.1129569304503706e-05, "variance": 5.890782647696067e-05, "rhat": 1.0082635733827774, "samples": 65536, "parameters": 100384, "train_seconds": 1101.2906024456024}
+resumed: {'full': 300}
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+{"instance": "ShastrySutherland/square_256_P_J0.7_Jd1", "energy_per_site": -0.3804583037271913, "sigma_per_site": 3.1129569304503706e-05, "variance": 5.8907826476960664e-05, "rhat": 1.0082635733827774, "samples": 65536, "parameters": 100384, "train_seconds": 1100.3929784297943}
+resumed: {'full': 300}
+ShastrySutherland/square_256_P_J0.7_Jd1: N=256 parameters=100384 per-site divisor=1024.0 devices=[CudaDevice(id=0)]
+{"instance": "ShastrySutherland/square_256_P_J0.7_Jd1", "energy_per_site": -0.3804583037271913, "sigma_per_site": 3.1129569304503706e-05, "variance": 5.8907826476960664e-05, "rhat": 1.0082635733827774, "samples": 65536, "parameters": 100384, "train_seconds": 1160.7871644496918}

@@ -77,5 +77,16 @@
   "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the J1 and J2 bonds, 200 steps starting from the trained J2 = 0.52 state, learning rate 0.01 with cosine decay to 5 %, diagonal shift from 1e-3 to 1e-4.",
   "bar_energy": -0.50895047,
   "bar_sigma": 2.8e-05
+ },
+ "ss256": {
+  "instance": "ShastrySutherland/square_256_P_J0.7_Jd1",
+  "state": "ss_l4f8",
+  "method": "gcnn",
+  "bar": "-0.37642 (VMC, Gutzwiller, Chen & Liu 2026)",
+  "system": "GCNN with sign-rule prefactor (QMBL agent)",
+  "what": "A group-convolutional state for the spin-1/2 Shastry-Sutherland model on the periodic 16 x 16 square lattice\nat J = 0.7, Jd = 1: log psi(x) = GCNN(x) + i pi N_up(A), where A is the sublattice of even x + y (the Marshall\nsign of the square-lattice bonds). The network is NetKet's `GCNN` over every permutation of the sites that maps\nsquare bonds to square bonds and dimers to dimers (the space group of the lattice, 512 elements on this torus),\nin the trivial representation: 4 layers of 8 feature maps, complex parameters, complex output, 100,384 parameters.\nIt is the same state as the 12 x 12 entry, on a larger lattice.",
+  "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the bonds, 300 steps from NetKet's default initialisation, learning rate 0.02 with cosine decay to 5 %, diagonal shift from 1e-2 to 1e-4.",
+  "bar_energy": -0.37642,
+  "bar_sigma": null
  }
 }

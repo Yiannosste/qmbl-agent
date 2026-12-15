@@ -1,0 +1,42 @@
+{
+ "instance_id": "ShastrySutherland/square_256_P_J0.7_Jd1",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "measurements": [
+  {
+   "seed": 1,
+   "energy_per_site": -0.3804186906582528,
+   "sigma_per_site": 2.9868320719642914e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 5257.757828469,
+   "state_hash": "5fd0edf0442797b5"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -0.3804870251582573,
+   "sigma_per_site": 2.9792942929850952e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 6344.553443168,
+   "state_hash": "5fd0edf0442797b5"
+  }
+ ],
+ "agreement_sigmas": 1.6198030957160503,
+ "energy_per_site": -0.38045294424392817,
+ "sigma_per_site": 2.1093391544679088e-05,
+ "energy_total": -389.58381490578245,
+ "sigma_total": 0.021599632941751386,
+ "target": {
+  "energy_per_site": -0.37642,
+  "sigma_per_site": null,
+  "method": "VMC",
+  "reference": "Chen & Liu, Deconfined gapless phases and criticalities in the Shastry-Sutherland antiferromagnet, Phys. Rev. B 113, 224440 (2026), doi:10.1103/hvlq-d179, arXiv:2503.20122"
+ },
+ "gap": -0.01071394783467455,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true
+}

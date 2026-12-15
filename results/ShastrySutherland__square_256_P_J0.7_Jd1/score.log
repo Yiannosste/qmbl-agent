@@ -1,0 +1,82 @@
+[score] ShastrySutherland/square_256_P_J0.7_Jd1: PT exchange J1+J2 bonds, 256 chains x 16 replicas; budget 65536 samples; cap 8.0 h; seed 1
+[score] burn-in 256/4096 sweeps per chain, 0.3 min
+[score] burn-in 512/4096 sweeps per chain, 0.5 min
+[score] burn-in 768/4096 sweeps per chain, 0.6 min
+[score] burn-in 1024/4096 sweeps per chain, 0.8 min
+[score] burn-in 1280/4096 sweeps per chain, 0.9 min
+[score] burn-in 1536/4096 sweeps per chain, 1.1 min
+[score] burn-in 1792/4096 sweeps per chain, 1.2 min
+[score] burn-in 2048/4096 sweeps per chain, 1.4 min
+[score] burn-in 2304/4096 sweeps per chain, 1.5 min
+[score] burn-in 2560/4096 sweeps per chain, 1.7 min
+[score] burn-in 2816/4096 sweeps per chain, 1.8 min
+[score] burn-in 3072/4096 sweeps per chain, 2.0 min
+[score] burn-in 3328/4096 sweeps per chain, 2.1 min
+[score] burn-in 3584/4096 sweeps per chain, 2.3 min
+[score] burn-in 3840/4096 sweeps per chain, 2.4 min
+[score] burn-in 4096/4096 sweeps per chain, 2.6 min
+[score] local-energy check (block 0): max |dE| 6.52e-11, pass True
+[score] 16384 samples, 32.9 min, E_total -389.554639, sigma_total 0.0634
+[score] 32768 samples, 51.6 min, E_total -389.549353, sigma_total 0.0455
+[score] 49152 samples, 69.8 min, E_total -389.537711, sigma_total 0.0437
+[score] 65536 samples, 87.6 min, E_total -389.548739, sigma_total 0.0306
+[score] E/site -0.38041869 +- 3e-05, status warn, qualified True, 65536 samples, 1.46 h
+[score] ShastrySutherland/square_256_P_J0.7_Jd1: PT exchange J1+J2 bonds, 256 chains x 16 replicas; budget 65536 samples; cap 8.0 h; seed 2
+[score] burn-in 256/4096 sweeps per chain, 0.3 min
+[score] burn-in 512/4096 sweeps per chain, 0.5 min
+[score] burn-in 768/4096 sweeps per chain, 0.6 min
+[score] burn-in 1024/4096 sweeps per chain, 0.8 min
+[score] burn-in 1280/4096 sweeps per chain, 0.9 min
+[score] burn-in 1536/4096 sweeps per chain, 1.1 min
+[score] burn-in 1792/4096 sweeps per chain, 1.2 min
+[score] burn-in 2048/4096 sweeps per chain, 1.4 min
+[score] burn-in 2304/4096 sweeps per chain, 1.5 min
+[score] burn-in 2560/4096 sweeps per chain, 1.7 min
+[score] burn-in 2816/4096 sweeps per chain, 1.8 min
+[score] burn-in 3072/4096 sweeps per chain, 2.0 min
+[score] burn-in 3328/4096 sweeps per chain, 2.1 min
+[score] burn-in 3584/4096 sweeps per chain, 2.3 min
+[score] burn-in 3840/4096 sweeps per chain, 2.5 min
+[score] burn-in 4096/4096 sweeps per chain, 2.6 min
+[score] local-energy check (block 0): max |dE| 7.41e-11, pass True
+[score] 16384 samples, 43.7 min, E_total -389.605000, sigma_total 0.0585
+[score] 32768 samples, 68.0 min, E_total -389.628465, sigma_total 0.0412
+[score] 49152 samples, 86.8 min, E_total -389.623549, sigma_total 0.0419
+[score] 65536 samples, 105.7 min, E_total -389.618714, sigma_total 0.0305
+[score] E/site -0.38048703 +- 3e-05, status warn, qualified True, 65536 samples, 1.76 h
+   "state_hash": "5fd0edf0442797b5"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -0.3804870251582573,
+   "sigma_per_site": 2.9792942929850952e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 6344.553443168,
+   "state_hash": "5fd0edf0442797b5"
+  }
+ ],
+ "agreement_sigmas": 1.6198030957160503,
+ "energy_per_site": -0.38045294424392817,
+ "sigma_per_site": 2.1093391544679088e-05,
+ "energy_total": -389.58381490578245,
+ "sigma_total": 0.021599632941751386,
+ "target": {
+  "energy_per_site": -0.37642,
+  "sigma_per_site": null,
+  "method": "VMC",
+  "reference": "Chen & Liu, Deconfined gapless phases and criticalities in the Shastry-Sutherland antiferromagnet, Phys. Rev. B 113, 224440 (2026), doi:10.1103/hvlq-d179, arXiv:2503.20122"
+ },
+ "gap": -0.01071394783467455,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true
+}
+ "max_abs_dlog_abs": 6.821210263296962e-13,
+ "max_abs_dphase": 2.2737367544323206e-13,
+ "pass": true,
+ "framework": "flax"
+}
+already scored
