@@ -13,12 +13,18 @@ under `results/J1J2__square_36_P_0.35/`.
 
 ## Measurement
 
-`energy_per_site` and `sigma_per_site` come from NetKet's estimator after training, with the parameters fixed:
-65536 samples from 1024 Metropolis chains, 4 sweeps discarded per chain, error of the mean from the chain
-statistics (split R-hat 1.0080). The raw output is in `log.txt`, together with the training log and the
-output of `op_verify.py logpsi-check`.
+`energy_per_site` and `sigma_per_site` are the verifier's. `op_verify.py score` at 8462983, 65,536 samples per seed,
+gave -0.545472 +- 9.0e-06 (seed 1) and -0.545458 +- 9.2e-06 (seed 2). `op_verify.py combine` of the two gave
+-0.545465 +- 6.4e-06, `verified: true`, `new_record: true`. `samples` counts both runs. The verifier's error bar is the
+largest of its three estimates (chain means, blocking, autocorrelation time).
 
-For reference, `op_verify.py score` on our side (verifier 8462983, seed 1, seed 2, 65,536 samples each) gave -0.545472 +- 9.0e-06 and -0.545458 +- 9.2e-06, combined -0.545465 +- 6.4e-06, `verified: true`. Seed 1: status `warn`, `qualified: true`, gates that did not pass: `rhat` (warn: max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0168); `tails` (warn: Hill tail index 2.20 (sqrt-n 2.20, 0.1% 2.21)). Seed 2: status `warn`, `qualified: true`, gates that did not pass: `rhat` (warn: max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0171); `tails` (warn: Hill tail index 1.99 (sqrt-n 2.15, 0.1% 1.99); below 2: variance infinite, sigma unreliable).
+Seed 1: status `warn`, `qualified: true`, gates that did not pass: `rhat` (warn: max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0168); `tails` (warn: Hill tail index 2.20 (sqrt-n 2.20, 0.1% 2.21)). Seed 2: status `warn`, `qualified: true`, gates that did not pass: `rhat` (warn: max split R-hat (bulk/folded, e_loc and log|psi|) = 1.0171); `tails` (warn: Hill tail index 1.99 (sqrt-n 2.15, 0.1% 1.99); below 2: variance infinite, sigma unreliable).
+
+For comparison, NetKet's estimator after training, with the parameters fixed, gave -0.545456 +- 1.0e-05: 65536 samples from 1024 Metropolis chains, 4 sweeps discarded per chain, error of the mean from the chain
+statistics (split R-hat 1.0080). The two energies differ by 0.8 sigma, with both errors added in quadrature.
+
+The raw output of every run is in `log.txt`, together with the training log and the output of
+`op_verify.py logpsi-check`.
 
 The energy to beat on this instance is -0.54134(1) (VMC, Gutzwiller, Becca et al. 2010) per site.
 

@@ -15,7 +15,7 @@ sweep. It is deterministic, so there is no error bar. On our side `op_verify.py 
 `pass`, `qualified: true`, all gates pass. The variance step was switched off because it does not fit in
 15 GB of memory. The raw output of DMRG and of the verifier is in `log.txt`.
 
-The energy to beat on this instance is -0.50065 +- 3e-05 per site (VMC (ANTN), Chen 2023).
+The energy to beat on this instance is -0.500655 +- 2.8e-05 per site (VMC (ANTN), Chen 2023).
 
 ## AI involvement
 

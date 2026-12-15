@@ -25,9 +25,10 @@ The verifier is pinned: `github.com/quantum-many-body-leaderboard/verifier` at c
 ## Lessons
 
 - **Never score with a reduced budget.** With 16,384 samples each chain has 64 steps and R-hat on log|psi|
-  came out at 1.14. The same state passed at the full budget.
+  came out at 1.14. The same state came out at 1.046 at the full budget, a `warn`.
 - **Scoring restarts from zero** after a node eviction. Give each seed its own lane and keep the node quiet:
   Shastry-Sutherland at 144 sites took 32 minutes alone and 2.4 hours next to three training runs.
-- **The maintainers measure again** with their own seeds. A state at R-hat 1.04 passed here twice and can
-  still fail there. Report that risk with the entry.
-- The verifier's energy and NetKet's own estimate agree within about one sigma. Quote the verifier's.
+- **The maintainers measure again** with their own seeds. The honeycomb state got `warn` here twice, at R-hat
+  1.046 and 1.043, and can still fail there. Report that risk with the entry, with the unrounded number.
+- NetKet's own estimate agreed with the verifier within one sigma on three states. On the honeycomb it was
+  2.8 sigma off, the state with the `modes` warning. Quote the verifier's, in the table and in the metadata.

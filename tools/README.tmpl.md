@@ -2,8 +2,9 @@
 
 I gave an LLM agent one night, one GPU and a 100 EUR cap. The task: beat published ground-state energies on
 [QMBL: Open Problems](https://github.com/quantum-many-body-leaderboard/open-problems), the leaderboard of open
-quantum many-body problems. By morning it had N_RECORDS states that beat the listed energy and pass the
-leaderboard's own verifier. The cloud bill was under 10 EUR.
+quantum many-body problems. By morning it had N_RECORDS states that the leaderboard's own verifier scores below
+the listed energy. The cloud bill was under 10 EUR. Four of the states are neural networks trained on the GPU.
+The other fifteen are matrix product states from DMRG on a 4-core CPU box.
 
 This repository holds the agent (its brief and its skills), the code it wrote, the trained states and the
 entries, ready to submit.
@@ -20,13 +21,33 @@ What these numbers are, and what they are not:
 - Every row was measured by the verifier at the pinned commit `8462983`. Neural states: two seeds at the full
   budget of 65,536 samples, then the verifier's `combine` returned `verified: true` and `new_record: true`.
   Matrix product states: the verifier contracts the file exactly, so there is no error bar.
+- The energy in each entry's `metadata.yaml` is the same verifier number as in this table. The estimate of the
+  training code is in the entry's README, for comparison only.
 - None of them is on the leaderboard yet. The maintainers measure every entry again with their own seeds.
-- The honeycomb state passed with R-hat 1.04. The limit is 1.05, so a new seed could fail it.
-- The triangular gain is 0.08%. It is 4 sigma, and it is the thinnest of the neural-state records.
-- The bars differ in strength. The 6x6 and honeycomb bars are from 2010 and 2022. The triangular bar is a
-  2025 recurrent network, and the open 10x10 and 12x12 J1-J2 bars are DMRG and a 2023 neural tensor network.
+- The verifier gives every measurement a status. `pass` and `warn` qualify, `fail` does not. Of the eight
+  neural-state measurements one is `pass`: the first triangular seed. The other seven are `warn`.
+- Both honeycomb seeds warn on R-hat, at 1.046 and 1.043. The verifier passes below 1.01 and fails above 1.05,
+  so a new seed could fail it. Both also warn on `modes`: some chains sit at high |psi|.
+- Both 6x6 seeds warn on R-hat (1.017) and on heavy tails of the local energy. On the second seed the tail
+  index is 1.99, and below 2 the verifier calls the error bar unreliable. The gain there is over 300 sigma, so
+  the record does not hinge on it.
+- Both Shastry-Sutherland seeds warn on `tails`. The first also warns on `modes`, the second on R-hat (1.012).
+  The second triangular seed warns on `modes`.
+- The triangular gain is 0.085%. It is 4.7 sigma, and it is the thinnest of the neural-state records.
+- The bars differ in strength, and so do the records. Eight bars are neural or tensor-network results from
+  2020 to 2025: the triangular lattice (a 2025 recurrent network), the open 8x8 lattice at J2 = 0.5 (PEPS,
+  2025), four open J1-J2 instances (a 2023 neural tensor network) and both t-J instances (fermionic PEPS, 2020).
+- Seven bars are soft. The 6x6 lattice is small enough for exact diagonalisation. The honeycomb Heisenberg
+  model has no sign problem, so quantum Monte Carlo solves it. The Shastry-Sutherland bar is a parton state
+  built to study phases. My state there sits about 1.2% above the best estimates of the ground-state energy:
+  the exact 6x6 energy is -0.388578, and iPEPS gives -0.3881 in the thermodynamic limit (Corboz and Mila, 2013).
+  Four open J1-J2 bars (10x10 at J2 = 0.6, 0.7 and 0.8, 12x12 at J2 = 0.6) are the DMRG baseline of the neural
+  tensor network paper. A larger DMRG beats them.
+- The four transverse-field Ising gains are between 1e-5 and 2e-4 per site, the fifth or sixth digit. They
+  count under the leaderboard's rule because those bars carry no error bar. I read them as ties.
 - On 7 of the DMRG entries (10x10, 12x12, t-J 6x8) the verifier skipped its sampling gate for lack of memory.
-  Their status is `warn` and they stay qualified.
+  Their status is `warn` and they stay qualified. The other 8 are `pass`. On all 15 I switched off the
+  verifier's variance step, which needs more memory than the box has.
 
 ## How it works
 
@@ -71,7 +92,7 @@ Not everything worked, and the failures shaped the skills.
 | `dmrg/` | block2 DMRG for Heisenberg, J1-J2, t-J and transverse-field Ising, with export to the leaderboard's MPS format. |
 | `cloud/` | Azure ML over REST: submit a job, steer it while it runs, read its results. |
 | `tools/` | Scripts that turn a finished run into an entry and build the table above. |
-| `checkpoints/` | Parameters of the four neural states. The MPS files are 25 to 860 MB and are published separately. |
+| `checkpoints/` | Parameters of the four neural states. The MPS files are 50 to 860 MB and are published separately. |
 | `results/` | Raw material per instance: training history, verifier scorecards, logs. |
 | `submissions/` | The entries, in the layout of the open-problems repository. |
 

@@ -14,12 +14,18 @@ under `results/Heisenberg__triangular_144_P/`.
 
 ## Measurement
 
-`energy_per_site` and `sigma_per_site` come from NetKet's estimator after training, with the parameters fixed:
-65536 samples from 1024 Metropolis chains, 4 sweeps discarded per chain, error of the mean from the chain
-statistics (split R-hat 1.0082). The raw output is in `log.txt`, together with the training log and the
-output of `op_verify.py logpsi-check`.
+`energy_per_site` and `sigma_per_site` are the verifier's. `op_verify.py score` at 8462983, 65,536 samples per seed,
+gave -0.549774 +- 2.7e-05 (seed 1) and -0.549816 +- 2.5e-05 (seed 2). `op_verify.py combine` of the two gave
+-0.549797 +- 1.8e-05, `verified: true`, `new_record: true`. `samples` counts both runs. The verifier's error bar is the
+largest of its three estimates (chain means, blocking, autocorrelation time).
 
-For reference, `op_verify.py score` on our side (verifier 8462983, seed 1, seed 2, 65,536 samples each) gave -0.549774 +- 2.7e-05 and -0.549816 +- 2.5e-05, combined -0.549797 +- 1.8e-05, `verified: true`. Seed 1: status `pass`, `qualified: true`, all gates pass. Seed 2: status `warn`, `qualified: true`, gates that did not pass: `modes` (warn: high-log|psi| chains 0.008 at +1.06, weight 0.0656).
+Seed 1: status `pass`, `qualified: true`, all gates pass. Seed 2: status `warn`, `qualified: true`, gates that did not pass: `modes` (warn: high-log|psi| chains 0.008 at +1.06, weight 0.0656).
+
+For comparison, NetKet's estimator after training, with the parameters fixed, gave -0.549830 +- 3.4e-05: 65536 samples from 1024 Metropolis chains, 4 sweeps discarded per chain, error of the mean from the chain
+statistics (split R-hat 1.0082). The two energies differ by 0.9 sigma, with both errors added in quadrature.
+
+The raw output of every run is in `log.txt`, together with the training log and the output of
+`op_verify.py logpsi-check`.
 
 The energy to beat on this instance is -0.54933(10) (VMC, 2D RNN, Moss et al. 2025) per site.
 

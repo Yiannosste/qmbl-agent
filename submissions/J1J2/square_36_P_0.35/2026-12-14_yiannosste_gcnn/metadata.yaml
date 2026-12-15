@@ -2,20 +2,20 @@ system: "GCNN with sign-rule prefactor (QMBL agent)"
 team: "yiannosste"
 contact: "https://github.com/Yiannosste"
 ai_involvement: "ai"
-ai_model: "AI_MODEL_TO_FILL"
+ai_model: "Claude Fable 5.2"
 harness: "Claude Code"
 instance: "J1J2/square_36_P_0.35"
-energy_per_site: -0.54545561
-sigma_per_site: 0.0000100
+energy_per_site: -0.54546540
+sigma_per_site: 0.0000064
 sigma_method: "chains"
-samples: 65536
+samples: 131072
 state:
   framework: "flax"
   entry_point: "nqs/states.py:sq_l6f8"
   build: null
   kernel: null
-  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/42dc89b8d875048cccecc51de44d375568b9b05a"
-  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/42dc89b8d875048cccecc51de44d375568b9b05a/checkpoints/J1J2__square_36_P_0.35.msgpack"
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/f25de08d17a9d770e150d8626f558724a208b896"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/f25de08d17a9d770e150d8626f558724a208b896/checkpoints/J1J2__square_36_P_0.35.msgpack"
   checkpoint_sha256: "2716bddc63f93ea6d3287028aac49940e96f9576f0adebf4f6d92000a552f2d3"
   licence: "Apache-2.0"
 compute:

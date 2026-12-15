@@ -76,7 +76,7 @@ full it   580  E/site -0.549734 +- 1.4e-04  var 7.30e-05  rhat 1.114  acc 0.25  
 full it   590  E/site -0.549975 +- 1.4e-04  var 7.41e-05  rhat 1.127  acc 0.25  7014s
 {"instance": "Heisenberg/triangular_144_P", "energy_per_site": -0.549829765133095, "sigma_per_site": 3.417676705900466e-05, "variance": 7.492900407715722e-05, "rhat": 1.0082371432757495, "samples": 65536, "parameters": 84128, "train_seconds": 7637.221260547638}
 
-# final measurement (measure.json)
+# measurement by the training code after training (measure.json)
 {"instance": "Heisenberg/triangular_144_P", "energy_per_site": -0.549829765133095, "sigma_per_site": 3.417676705900466e-05, "variance": 7.492900407715722e-05, "rhat": 1.0082371432757495, "samples": 65536, "parameters": 84128, "train_seconds": 7637.221260547638}
 
 # op_verify.py score, seed 1: E/site -0.54977401 +- 2.7e-05, status pass, qualified True, 65536 samples, 18.9 min

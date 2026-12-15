@@ -2,7 +2,7 @@ system: "DMRG matrix product state (QMBL agent)"
 team: "yiannosste"
 contact: "https://github.com/Yiannosste"
 ai_involvement: "ai"
-ai_model: "AI_MODEL_TO_FILL"
+ai_model: "Claude Fable 5.2"
 harness: "Claude Code"
 instance: "J1J2/square_100_O_0.6"
 energy_per_site: -0.4672879099
@@ -14,8 +14,8 @@ state:
   entry_point: null
   build: null
   kernel: null
-  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/42dc89b8d875048cccecc51de44d375568b9b05a"
-  checkpoint_url: "CHECKPOINT_URL_TO_FILL"
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/f25de08d17a9d770e150d8626f558724a208b896"
+  checkpoint_url: "https://zenodo.org/records/25199641/files/J1J2__square_100_O_0.6__state_D450.h5?download=1"
   checkpoint_sha256: "048d80592b5363525da22812f40c07137a30aeb1a6f1dd2c0504a3de05a4a20b"
   licence: "Apache-2.0"
 compute:

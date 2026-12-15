@@ -2,20 +2,20 @@ system: "GCNN with 120-degree phase prefactor (QMBL agent)"
 team: "yiannosste"
 contact: "https://github.com/Yiannosste"
 ai_involvement: "ai"
-ai_model: "AI_MODEL_TO_FILL"
+ai_model: "Claude Fable 5.2"
 harness: "Claude Code"
 instance: "Heisenberg/triangular_144_P"
-energy_per_site: -0.54982977
-sigma_per_site: 0.0000342
+energy_per_site: -0.54979663
+sigma_per_site: 0.0000185
 sigma_method: "chains"
-samples: 65536
+samples: 131072
 state:
   framework: "flax"
   entry_point: "nqs/states.py:tri120_l4f8"
   build: null
   kernel: null
-  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/42dc89b8d875048cccecc51de44d375568b9b05a"
-  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/42dc89b8d875048cccecc51de44d375568b9b05a/checkpoints/Heisenberg__triangular_144_P.msgpack"
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/f25de08d17a9d770e150d8626f558724a208b896"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/f25de08d17a9d770e150d8626f558724a208b896/checkpoints/Heisenberg__triangular_144_P.msgpack"
   checkpoint_sha256: "3115d29c355aa832947a72751042b90e85a740c71b9a76e7ea5a659bee3f0c29"
   licence: "Apache-2.0"
 compute:
