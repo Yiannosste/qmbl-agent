@@ -46,6 +46,9 @@ def sync(pull=False):
 
 
 sync(pull=True)
+if (S / "report.md").exists():                       # this run already ended: a replayed lane does nothing
+    print("[loop] already finished", flush=True)
+    sys.exit(0)
 notes, lanes_f, log_f, meta_f = S / "notes.md", S / "lanes.json", S / "transcript.jsonl", S / "meta.json"
 meta = json.loads(meta_f.read_text()) if meta_f.exists() else {"t0": time.time(), "steps": 0, "tokens_in": 0,
                                                                 "tokens_out": 0, "restarts": -1}
