@@ -1,0 +1,27 @@
+system: "GCNN with sign-rule prefactor (QMBL agent driven by Mistral Small 3.1)"
+team: "yiannosste"
+contact: "https://github.com/Yiannosste"
+ai_involvement: "ai"
+ai_model: "Mistral Small 3.1 (mistral-small-2503)"
+harness: "own loop (agent/slm/loop.py in the code repository), built with Claude Code"
+instance: "Heisenberg/honeycomb-7x7_98_P"
+energy_per_site: -0.54578966
+sigma_per_site: 0.0000077
+sigma_method: "chains"
+samples: 131072
+state:
+  framework: "flax"
+  entry_point: "nqs/states.py:hc_l4f8"
+  build: null
+  kernel: null
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/944cd87c6af899f4941252df7a5d299613e4b821"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/944cd87c6af899f4941252df7a5d299613e4b821/checkpoints/Heisenberg__honeycomb-7x7_98_P__mistral-hc7.msgpack"
+  checkpoint_sha256: "d0b643a8f950b99727180c2bbb481a57c9078c81ebfbeb717113daa8d6c62495"
+  licence: "Apache-2.0"
+compute:
+  hardware: "1x NVIDIA A100 80GB (Azure NC24ads A100 v4, low priority), shared with other runs"
+  gpu_hours: 2.1
+  cpu_core_hours: null
+  notes: "300 SR steps in 0.8 h and 3 verifier measurements in 1.4 h on a shared GPU. The model ran on Azure AI Foundry (pay per token): 1,541,486 input and 22,759 output tokens in 130 agent steps."
+paper: null
+date: "2026-12-15"

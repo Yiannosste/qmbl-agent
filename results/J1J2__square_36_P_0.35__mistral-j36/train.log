@@ -1,0 +1,92 @@
+J1J2/square_36_P_0.35: N=36 parameters=55616 per-site divisor=144.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=55616, n_samples=2048)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4/exe/wd/work/slm_mistral5/train.py", line 155, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4/exe/wd/work/slm_mistral5/train.py", line 133, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 496, in compute_loss_and_update
+    self._dp, self._old_updates, self.info = compute_sr_update_fun(
+                                             ~~~~~~~~~~~~~~~~~~~~~^
+        self.state._apply_fun,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        weights=pdf,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/ngd/srt_onthefly.py", line 166, in srt_onthefly
+    ntk_local = jacobian_contraction(
+                ~~~~~~~~~~~~~~~~~~~~^
+        samples, all_samples, parameters_real, model_state
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).real
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/ngd/srt_onthefly.py", line 133, in jacobian_contraction
+    _all_samples, _ = nkjax.chunk(all_samples, chunk_size=chunk_size)
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 104, in chunk
+    return _chunk_without_rest(x, chunk_size), _unchunk
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 72, in _chunk_without_rest
+    jax.tree.map(_check, x, x_rest)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/jax/_src/tree.py", line 155, in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 66, in _check
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: The first dimension of x must be divisible by chunk_size.
+Got x.shape=(2048, 36) but chunk_size=4096.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+J1J2/square_36_P_0.35: N=36 parameters=55616 per-site divisor=144.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=55616, n_samples=2048)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it     0  E/site -0.352245 +- 2.5e-03  var 1.27e-02  rhat 1.225  acc 0.98  37s
+full it    10  E/site -0.542417 +- 3.4e-04  var 2.15e-04  rhat 1.225  acc 0.27  116s
+full it    20  E/site -0.544506 +- 2.5e-04  var 1.23e-04  rhat 1.225  acc 0.21  195s
+full it    30  E/site -0.544582 +- 1.9e-04  var 6.54e-05  rhat 1.225  acc 0.20  274s
+full it    40  E/site -0.544915 +- 1.5e-04  var 4.64e-05  rhat 1.225  acc 0.20  353s
+full it    50  E/site -0.545256 +- 1.4e-04  var 3.65e-05  rhat 1.225  acc 0.19  431s
+full it    60  E/site -0.545372 +- 1.2e-04  var 2.81e-05  rhat 1.225  acc 0.19  507s
+full it    70  E/site -0.545248 +- 1.4e-04  var 4.17e-05  rhat 1.225  acc 0.19  586s
+full it    80  E/site -0.545392 +- 1.1e-04  var 2.25e-05  rhat 1.225  acc 0.19  665s
+full it    90  E/site -0.544950 +- 1.5e-04  var 4.80e-05  rhat 1.225  acc 0.19  739s
+full it   100  E/site -0.545265 +- 1.2e-04  var 2.82e-05  rhat 1.225  acc 0.19  811s
+full it   110  E/site -0.545324 +- 9.3e-05  var 1.86e-05  rhat 1.225  acc 0.19  865s
+full it   120  E/site -0.545376 +- 1.0e-04  var 2.02e-05  rhat 1.225  acc 0.19  889s
+full it   130  E/site -0.545385 +- 1.3e-04  var 3.66e-05  rhat 1.225  acc 0.19  913s
+full it   140  E/site -0.545430 +- 7.4e-05  var 1.09e-05  rhat 1.225  acc 0.18  962s
+full it   150  E/site -0.545244 +- 1.6e-04  var 5.21e-05  rhat 1.225  acc 0.19  988s
+full it   160  E/site -0.545459 +- 8.4e-05  var 1.41e-05  rhat 1.225  acc 0.19  1028s
+full it   170  E/site -0.545420 +- 9.0e-05  var 1.64e-05  rhat 1.225  acc 0.19  1081s
+full it   180  E/site -0.545489 +- 7.1e-05  var 1.05e-05  rhat 1.225  acc 0.18  1134s
+full it   190  E/site -0.545135 +- 1.5e-04  var 4.74e-05  rhat 1.225  acc 0.19  1187s
+full it   200  E/site -0.545477 +- 6.0e-05  var 7.31e-06  rhat 1.225  acc 0.18  1240s
+full it   210  E/site -0.545366 +- 1.1e-04  var 2.56e-05  rhat 1.225  acc 0.19  1292s
+full it   220  E/site -0.545402 +- 6.6e-05  var 8.73e-06  rhat 1.225  acc 0.19  1345s
+full it   230  E/site -0.545412 +- 5.8e-05  var 6.84e-06  rhat 1.225  acc 0.19  1378s
+full it   240  E/site -0.545380 +- 6.4e-05  var 8.51e-06  rhat 1.225  acc 0.19  1413s
+full it   250  E/site -0.545410 +- 6.8e-05  var 9.31e-06  rhat 1.225  acc 0.18  1466s
+full it   260  E/site -0.545511 +- 6.6e-05  var 9.01e-06  rhat 1.225  acc 0.19  1519s
+full it   270  E/site -0.545439 +- 5.8e-05  var 6.95e-06  rhat 1.225  acc 0.19  1572s
+full it   280  E/site -0.545082 +- 1.9e-04  var 7.38e-05  rhat 1.225  acc 0.19  1625s
+full it   290  E/site -0.545517 +- 1.6e-04  var 5.30e-05  rhat 1.225  acc 0.19  1678s
+{"instance": "J1J2/square_36_P_0.35", "energy_per_site": -0.5453925316819762, "sigma_per_site": 1.4199543487521337e-05, "variance": 1.2328335467966573e-05, "rhat": 1.0081362464496852, "samples": 65536, "parameters": 55616, "train_seconds": 1780.7019164562225}

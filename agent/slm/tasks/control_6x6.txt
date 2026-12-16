@@ -1,0 +1,7 @@
+A control run, to show you can follow the recipe. One target only:
+J1J2/square_36_P_0.35, the J1-J2 model on the periodic 6x6 square lattice at J2 = 0.35.
+Instance file: instances/J1J2__square_36_P_0.35.json. The bar is -0.54134 per site.
+Read the skills first. Then train a state with run_task.sh, score it with the verifier (two seeds) and run
+`op_verify.py combine` on the two scorecards. Keep to one training run at a time, at most 2048 samples per step, and pass a `--chunk` that divides the number of samples (for example equal to it) to
+train.py: the GPU is shared and you may use at most 10 GB. Finish with the verified energy per site, its error
+bar, what `combine` said, and how many GPU minutes it took.

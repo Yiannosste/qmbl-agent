@@ -1,0 +1,42 @@
+{
+ "instance_id": "J1J2/square_36_P_0.35",
+ "verifier": "op-verify 1 (qrec_verify v1.11)",
+ "measurements": [
+  {
+   "seed": 1,
+   "energy_per_site": -0.5453740435445593,
+   "sigma_per_site": 1.3974514687889009e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 536.3436474139999,
+   "state_hash": "f98630135b648e98"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -0.5453796551678849,
+   "sigma_per_site": 1.3678572225940462e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 65536,
+   "wall_s": 445.8789815380005,
+   "state_hash": "f98630135b648e98"
+  }
+ ],
+ "agreement_sigmas": 0.28696902491578524,
+ "energy_per_site": -0.54537690940476,
+ "sigma_per_site": 9.775163107083196e-06,
+ "energy_total": -78.53427495428545,
+ "sigma_total": 0.0014076234874199802,
+ "target": {
+  "energy_per_site": -0.54134,
+  "sigma_per_site": 1e-05,
+  "method": "VMC",
+  "reference": "arXiv:0905.4854"
+ },
+ "gap": -0.007457253121439355,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true
+}

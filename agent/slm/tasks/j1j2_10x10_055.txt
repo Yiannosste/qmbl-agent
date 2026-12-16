@@ -1,0 +1,9 @@
+One target: J1J2/square_100_P_0.55, the J1-J2 model on the periodic 10x10 square lattice at J2 = 0.55.
+Instance file: instances/J1J2__square_100_P_0.55.json. The bar is -0.48693 per site, with an error of
+0.00003 on the bar. This one is hard. Decide from the skills which state and settings give the best chance,
+and stop a run that cannot reach the bar.
+
+Read the skills first. One run at a time. The GPU is shared: use at most 2048 samples per step, pass a
+`--chunk` that divides the number of samples, and stay under 20 GB. Do not install software. run_task.sh
+already scores the state with the verifier when training ends: do not start vscore.sh yourself. Finish with
+the verifier's energy per site, its error bar and what `entry.json` says. Report a miss as a miss.

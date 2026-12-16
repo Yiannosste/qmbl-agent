@@ -1,0 +1,230 @@
+usage: train.py [-h] (--instance-file INSTANCE_FILE | --small SMALL)
+                --verifier VERIFIER --state STATE --out OUT [--iters ITERS]
+                [--samples SAMPLES] [--chains CHAINS] [--switch SWITCH]
+                [--samples2 SAMPLES2] [--discard DISCARD] [--lr LR]
+                [--lr-final LR_FINAL] [--shift0 SHIFT0] [--shift1 SHIFT1]
+                [--chunk CHUNK] [--chunk-bwd CHUNK_BWD] [--dense-jacobian]
+                [--lowmem] [--col-block COL_BLOCK] [--init INIT]
+                [--phase-iters PHASE_ITERS] [--seed SEED]
+                [--save-every SAVE_EVERY] [--final-samples FINAL_SAMPLES]
+                [--deadline DEADLINE]
+train.py: error: unrecognized arguments: --samples-per-step 2048
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/slm_oss120b/train.py", line 58, in <module>
+    model = SC.build_model(a.state, inst)
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/verifier/qrec_verify/score.py", line 213, in build_model
+    f = load_callable(spec)
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/verifier/qrec_verify/score.py", line 201, in load_callable
+    raise ValueError(f"expected <file.py>:<function>, got {spec!r}")
+ValueError: expected <file.py>:<function>, got 'SignGCNN'
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/slm_oss120b/train.py", line 58, in <module>
+    model = SC.build_model(a.state, inst)
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/verifier/qrec_verify/score.py", line 213, in build_model
+    f = load_callable(spec)
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/verifier/qrec_verify/score.py", line 206, in load_callable
+    mod = importlib.util.module_from_spec(sp)
+  File "<frozen importlib._bootstrap>", line 810, in module_from_spec
+AttributeError: 'NoneType' object has no attribute 'loader'
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/slm_oss120b/train.py", line 58, in <module>
+    model = SC.build_model(a.state, inst)
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/verifier/qrec_verify/score.py", line 213, in build_model
+    f = load_callable(spec)
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/verifier/qrec_verify/score.py", line 206, in load_callable
+    mod = importlib.util.module_from_spec(sp)
+  File "<frozen importlib._bootstrap>", line 810, in module_from_spec
+AttributeError: 'NoneType' object has no attribute 'loader'
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/slm_oss120b/train.py", line 58, in <module>
+    model = SC.build_model(a.state, inst)
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/verifier/qrec_verify/score.py", line 218, in build_model
+    return f(inst) if nparams >= 1 else f()
+           ~^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/flax/linen/kw_only_dataclasses.py", line 243, in init_wrapper
+    dataclass_init(self, *args, **kwargs)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: SignGCNN.__init__() missing 2 required positional arguments: 'layers' and 'features'
+J1J2/square_36_P_0.35: N=36 parameters=46416 per-site divisor=144.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=46416, n_samples=2048)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/slm_oss120b/train.py", line 155, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/slm_oss120b/train.py", line 133, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 496, in compute_loss_and_update
+    self._dp, self._old_updates, self.info = compute_sr_update_fun(
+                                             ~~~~~~~~~~~~~~~~~~~~~^
+        self.state._apply_fun,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        weights=pdf,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/ngd/srt_onthefly.py", line 166, in srt_onthefly
+    ntk_local = jacobian_contraction(
+                ~~~~~~~~~~~~~~~~~~~~^
+        samples, all_samples, parameters_real, model_state
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).real
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/ngd/srt_onthefly.py", line 133, in jacobian_contraction
+    _all_samples, _ = nkjax.chunk(all_samples, chunk_size=chunk_size)
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 104, in chunk
+    return _chunk_without_rest(x, chunk_size), _unchunk
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 72, in _chunk_without_rest
+    jax.tree.map(_check, x, x_rest)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/jax/_src/tree.py", line 155, in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/jax/_chunk_utils.py", line 66, in _check
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: The first dimension of x must be divisible by chunk_size.
+Got x.shape=(2048, 36) but chunk_size=4096.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+J1J2/square_36_P_0.35: N=36 parameters=46416 per-site divisor=144.0 devices=[CudaDevice(id=0)]
+W1215 07:01:34.908906    4460 bfc_allocator.cc:502] Allocator (GPU_0_bfc) ran out of memory trying to allocate 15.98GiB (rounded to 17155232512)requested by op 
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. 
+Current allocation summary follows.
+Current allocation summary follows.
+W1215 07:01:34.909076    4460 bfc_allocator.cc:513] __________________________________________________________________________________________________**
+E1215 07:01:34.909098    4460 pjrt_stream_executor_client.cc:2091] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 15.98GiB. [tf-allocator-allocation-error='']
+Automatic SR implementation choice: NTK (n_parameters=46416, n_samples=4096)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=4, exponential moving average window: 50, decay=0.920
+Traceback (most recent call last):
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/slm_oss120b/train.py", line 155, in <module>
+    run(vs, a.iters, lr_full, shift_full, "full")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/azureml/cr/j/86fb973604204831be5326cff62e1db4_3/exe/wd/work/slm_oss120b/train.py", line 133, in run
+    driver.run(iters - start, callback=callback, show_progress=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 500, in run
+    raise error
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/abstract_variational_driver.py", line 456, in run
+    self._loss_stats, self._dp = self.compute_loss_and_update()
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+  File "/usr/local/lib/python3.13/site-packages/netket/_src/driver/vmc_sr.py", line 496, in compute_loss_and_update
+    self._dp, self._old_updates, self.info = compute_sr_update_fun(
+                                             ~~~~~~~~~~~~~~~~~~~~~^
+        self.state._apply_fun,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        weights=pdf,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/netket/utils/timing.py", line 292, in timed_function
+    result = fun(*args, **kwargs)  # type: ignore[misc]
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 15.98GiB.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+J1J2/square_36_P_0.35: N=36 parameters=46416 per-site divisor=144.0 devices=[CudaDevice(id=0)]
+full it     0  E/site -0.198378 +- 2.0e-03  var 8.07e-03  rhat 1.225  acc 0.98  27s
+full it    10  E/site -0.466648 +- 9.7e-04  var 1.75e-03  rhat 1.225  acc 0.13  78s
+full it    20  E/site -0.511170 +- 9.5e-04  var 1.75e-03  rhat 1.225  acc 0.11  129s
+full it    30  E/site -0.535990 +- 5.9e-04  var 6.72e-04  rhat 1.225  acc 0.17  180s
+full it    40  E/site -0.543345 +- 3.3e-04  var 2.24e-04  rhat 1.225  acc 0.20  230s
+resumed: {'full': 50}
+J1J2/square_36_P_0.35: N=36 parameters=46416 per-site divisor=144.0 devices=[CudaDevice(id=0)]
+Automatic SR implementation choice: NTK (n_parameters=46416, n_samples=2048)
+Automatic SR on_the_fly choice: True
+online_statistics: chain_length=2, exponential moving average window: 50, decay=0.960
+full it    50  E/site -0.544183 +- 2.7e-04  var 1.42e-04  rhat 1.225  acc 0.27  26s
+full it    60  E/site -0.544674 +- 2.5e-04  var 1.38e-04  rhat 1.225  acc 0.20  69s
+full it    70  E/site -0.544857 +- 2.0e-04  var 8.27e-05  rhat 1.225  acc 0.20  98s
+full it    80  E/site -0.544991 +- 1.6e-04  var 5.19e-05  rhat 1.225  acc 0.19  127s
+full it    90  E/site -0.544792 +- 1.8e-04  var 6.93e-05  rhat 1.225  acc 0.19  155s
+full it   100  E/site -0.545079 +- 1.6e-04  var 5.17e-05  rhat 1.225  acc 0.19  184s
+full it   110  E/site -0.545095 +- 1.7e-04  var 6.10e-05  rhat 1.225  acc 0.19  213s
+full it   120  E/site -0.545065 +- 1.6e-04  var 4.83e-05  rhat 1.225  acc 0.19  242s
+full it   130  E/site -0.545339 +- 1.4e-04  var 3.90e-05  rhat 1.225  acc 0.19  271s
+full it   140  E/site -0.545159 +- 1.4e-04  var 4.13e-05  rhat 1.225  acc 0.18  300s
+full it   150  E/site -0.545233 +- 1.3e-04  var 3.49e-05  rhat 1.225  acc 0.19  329s
+full it   160  E/site -0.545323 +- 1.2e-04  var 3.00e-05  rhat 1.225  acc 0.18  358s
+full it   170  E/site -0.545081 +- 2.1e-04  var 9.12e-05  rhat 1.225  acc 0.19  385s
+full it   180  E/site -0.545245 +- 1.4e-04  var 3.83e-05  rhat 1.225  acc 0.19  398s
+full it   190  E/site -0.545674 +- 1.2e-04  var 2.99e-05  rhat 1.225  acc 0.18  414s
+full it   200  E/site -0.545217 +- 1.2e-04  var 2.69e-05  rhat 1.225  acc 0.18  443s
+full it   210  E/site -0.545459 +- 1.7e-04  var 5.95e-05  rhat 1.225  acc 0.19  472s
+full it   220  E/site -0.545244 +- 1.2e-04  var 2.77e-05  rhat 1.225  acc 0.19  501s
+full it   230  E/site -0.545294 +- 1.1e-04  var 2.51e-05  rhat 1.225  acc 0.19  530s
+full it   240  E/site -0.545013 +- 1.3e-04  var 3.41e-05  rhat 1.225  acc 0.19  558s
+full it   250  E/site -0.545527 +- 9.9e-05  var 1.91e-05  rhat 1.225  acc 0.19  587s
+full it   260  E/site -0.545260 +- 1.7e-04  var 6.18e-05  rhat 1.225  acc 0.18  616s
+full it   270  E/site -0.545353 +- 9.2e-05  var 1.71e-05  rhat 1.225  acc 0.19  645s
+full it   280  E/site -0.545261 +- 9.9e-05  var 2.03e-05  rhat 1.225  acc 0.18  674s
+full it   290  E/site -0.545354 +- 9.4e-05  var 1.75e-05  rhat 1.225  acc 0.19  703s
+full it   300  E/site -0.545408 +- 9.9e-05  var 1.98e-05  rhat 1.225  acc 0.18  732s
+full it   310  E/site -0.545356 +- 8.9e-05  var 1.59e-05  rhat 1.225  acc 0.19  761s
+full it   320  E/site -0.545305 +- 8.5e-05  var 1.41e-05  rhat 1.225  acc 0.18  777s
+full it   330  E/site -0.545325 +- 7.9e-05  var 1.29e-05  rhat 1.225  acc 0.18  792s
+full it   340  E/site -0.545305 +- 8.2e-05  var 1.33e-05  rhat 1.225  acc 0.19  821s
+full it   350  E/site -0.545375 +- 1.1e-04  var 2.58e-05  rhat 1.225  acc 0.18  850s
+full it   360  E/site -0.545284 +- 8.6e-05  var 1.46e-05  rhat 1.225  acc 0.18  878s
+full it   370  E/site -0.545304 +- 7.7e-05  var 1.26e-05  rhat 1.225  acc 0.18  907s
+full it   380  E/site -0.545315 +- 1.2e-04  var 3.26e-05  rhat 1.225  acc 0.18  936s
+full it   390  E/site -0.545337 +- 1.5e-04  var 4.19e-05  rhat 1.225  acc 0.19  965s
+full it   400  E/site -0.545280 +- 8.1e-05  var 1.36e-05  rhat 1.225  acc 0.18  994s
+full it   410  E/site -0.545536 +- 6.8e-05  var 9.04e-06  rhat 1.225  acc 0.18  1023s
+full it   420  E/site -0.545357 +- 8.5e-05  var 1.38e-05  rhat 1.225  acc 0.19  1052s
+full it   430  E/site -0.545321 +- 1.2e-04  var 2.64e-05  rhat 1.225  acc 0.18  1081s
+full it   440  E/site -0.545340 +- 8.9e-05  var 1.50e-05  rhat 1.225  acc 0.18  1110s
+full it   450  E/site -0.545363 +- 1.6e-04  var 4.76e-05  rhat 1.225  acc 0.18  1139s
+full it   460  E/site -0.545275 +- 9.3e-05  var 1.84e-05  rhat 1.225  acc 0.18  1156s
+full it   470  E/site -0.545447 +- 8.5e-05  var 1.42e-05  rhat 1.225  acc 0.19  1170s
+full it   480  E/site -0.545339 +- 8.8e-05  var 1.52e-05  rhat 1.225  acc 0.19  1199s
+full it   490  E/site -0.545444 +- 7.0e-05  var 1.04e-05  rhat 1.225  acc 0.19  1227s
+full it   500  E/site -0.545488 +- 7.5e-05  var 1.27e-05  rhat 1.225  acc 0.18  1257s
+full it   510  E/site -0.545507 +- 7.2e-05  var 9.72e-06  rhat 1.225  acc 0.18  1285s
+full it   520  E/site -0.545333 +- 7.2e-05  var 1.04e-05  rhat 1.225  acc 0.19  1314s
+full it   530  E/site -0.545327 +- 1.1e-04  var 2.59e-05  rhat 1.225  acc 0.19  1343s
+full it   540  E/site -0.545319 +- 7.5e-05  var 1.08e-05  rhat 1.225  acc 0.19  1372s
+full it   550  E/site -0.545425 +- 7.4e-05  var 1.13e-05  rhat 1.225  acc 0.19  1401s
+full it   560  E/site -0.545479 +- 5.8e-05  var 6.55e-06  rhat 1.225  acc 0.18  1430s
+full it   570  E/site -0.545173 +- 2.0e-04  var 8.49e-05  rhat 1.225  acc 0.18  1459s
+full it   580  E/site -0.545283 +- 6.4e-05  var 9.15e-06  rhat 1.225  acc 0.18  1488s
+full it   590  E/site -0.545481 +- 5.8e-05  var 6.63e-06  rhat 1.225  acc 0.19  1517s
+full it   600  E/site -0.545550 +- 1.2e-04  var 2.97e-05  rhat 1.225  acc 0.18  1535s
+full it   610  E/site -0.545333 +- 6.6e-05  var 9.20e-06  rhat 1.225  acc 0.18  1548s
+full it   620  E/site -0.545417 +- 6.5e-05  var 8.77e-06  rhat 1.225  acc 0.18  1577s
+full it   630  E/site -0.545266 +- 7.0e-05  var 9.21e-06  rhat 1.225  acc 0.19  1606s
+full it   640  E/site -0.545527 +- 7.9e-05  var 1.27e-05  rhat 1.225  acc 0.18  1635s
+full it   650  E/site -0.545367 +- 6.0e-05  var 6.96e-06  rhat 1.225  acc 0.18  1664s
+full it   660  E/site -0.545487 +- 6.3e-05  var 7.84e-06  rhat 1.225  acc 0.19  1692s
+full it   670  E/site -0.545368 +- 7.1e-05  var 1.02e-05  rhat 1.225  acc 0.18  1721s
+full it   680  E/site -0.545371 +- 6.6e-05  var 9.88e-06  rhat 1.225  acc 0.18  1750s
+full it   690  E/site -0.545306 +- 1.2e-04  var 2.86e-05  rhat 1.225  acc 0.19  1779s
+full it   700  E/site -0.545487 +- 7.7e-05  var 1.19e-05  rhat 1.225  acc 0.19  1808s
+full it   710  E/site -0.545468 +- 7.0e-05  var 1.02e-05  rhat 1.225  acc 0.19  1837s
+full it   720  E/site -0.545432 +- 5.6e-05  var 6.53e-06  rhat 1.225  acc 0.18  1866s
+full it   730  E/site -0.545402 +- 1.0e-04  var 2.18e-05  rhat 1.225  acc 0.19  1895s
+full it   740  E/site -0.545360 +- 8.6e-05  var 1.52e-05  rhat 1.225  acc 0.18  1914s
+full it   750  E/site -0.545446 +- 6.2e-05  var 7.95e-06  rhat 1.225  acc 0.18  1927s
+full it   760  E/site -0.545428 +- 1.1e-04  var 2.37e-05  rhat 1.225  acc 0.18  1955s
+full it   770  E/site -0.545396 +- 9.3e-05  var 1.79e-05  rhat 1.225  acc 0.19  1984s
+full it   780  E/site -0.545520 +- 8.0e-05  var 1.27e-05  rhat 1.225  acc 0.19  2013s
+full it   790  E/site -0.545246 +- 1.2e-04  var 3.07e-05  rhat 1.225  acc 0.19  2042s
+{"instance": "J1J2/square_36_P_0.35", "energy_per_site": -0.5454151748392675, "sigma_per_site": 1.4888199483431261e-05, "variance": 1.3941170998573707e-05, "rhat": 1.0087045105413535, "samples": 65536, "parameters": 46416, "train_seconds": 2129.899304628372}
