@@ -14,8 +14,8 @@ state:
   entry_point: "heg/nbf.py:build"
   build: null
   kernel: null
-  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/COMMIT_SHA_TO_FILL"
-  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/COMMIT_SHA_TO_FILL/checkpoints/HEG2D__square_37_P_37_0_40.npz"
+  code_url: "https://github.com/Yiannosste/qmbl-agent/tree/2094adfad32e466755723028803c4f0341150bca"
+  checkpoint_url: "https://github.com/Yiannosste/qmbl-agent/raw/2094adfad32e466755723028803c4f0341150bca/checkpoints/HEG2D__square_37_P_37_0_40.npz"
   checkpoint_sha256: "86bd35a7e2d4f30275ab00f9e8f71e8adf293c8122ede1cdd55cb056c0d3e1a3"
   licence: "Apache-2.0"
 compute:
