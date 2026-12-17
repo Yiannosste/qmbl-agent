@@ -88,5 +88,104 @@
   "train": "2048 samples per step from 1024 Metropolis chains with exchange moves on the bonds, 300 steps from NetKet's default initialisation, learning rate 0.02 with cosine decay to 5 %, diagonal shift from 1e-2 to 1e-4.",
   "bar_energy": -0.37642,
   "bar_sigma": null
+ },
+ "heg-square_113_P_113_0_30": {
+  "instance": "HEG2D/square_113_P_113_0_30",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.03182150 (VMC, Tanatar and Ceperley 1989)",
+  "bar_energy": -0.031821499999999996,
+  "bar_sigma": 3e-06,
+  "bar_reference": "B. Tanatar & D. M. Ceperley, Ground state of the two-dimensional electron gas, Phys. Rev. B 39, 5005 (1989), doi:10.1103/PhysRevB.39.5005",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
+ },
+ "heg-square_21_P_21_0_30": {
+  "instance": "HEG2D/square_21_P_21_0_30",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.03201713 (Slater-Jastrow-backflow entry by patunz, 2026)",
+  "bar_energy": -0.032017130000000005,
+  "bar_sigma": 2.7159999999999997e-07,
+  "bar_reference": "patunz, https://github.com/patunz/qmbl-heg2d @ 7ea9812, QMBL: Open Problems entry 2026-12-09_patunz_sjb (unpublished, https://github.com/quantum-many-body-leaderboard/open-problems/pull/7)",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
+ },
+ "heg-square_37_P_37_0_40": {
+  "instance": "HEG2D/square_37_P_37_0_40",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.02437850 (VMC, Tanatar and Ceperley 1989)",
+  "bar_energy": -0.0243785,
+  "bar_sigma": 4e-06,
+  "bar_reference": "B. Tanatar & D. M. Ceperley, Ground state of the two-dimensional electron gas, Phys. Rev. B 39, 5005 (1989), doi:10.1103/PhysRevB.39.5005",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
+ },
+ "heg-square_57_P_57_0_10": {
+  "instance": "HEG2D/square_57_P_57_0_10",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.08390000 (VMC, Tanatar and Ceperley 1989)",
+  "bar_energy": -0.0839,
+  "bar_sigma": 5e-05,
+  "bar_reference": "B. Tanatar & D. M. Ceperley, Ground state of the two-dimensional electron gas, Phys. Rev. B 39, 5005 (1989), doi:10.1103/PhysRevB.39.5005",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
+ },
+ "heg-square_57_P_57_0_20": {
+  "instance": "HEG2D/square_57_P_57_0_20",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.04607000 (VMC, Tanatar and Ceperley 1989)",
+  "bar_energy": -0.04607,
+  "bar_sigma": 2.5e-05,
+  "bar_reference": "B. Tanatar & D. M. Ceperley, Ground state of the two-dimensional electron gas, Phys. Rev. B 39, 5005 (1989), doi:10.1103/PhysRevB.39.5005",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
+ },
+ "heg-square_57_P_57_0_30": {
+  "instance": "HEG2D/square_57_P_57_0_30",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.03182500 (VMC, Tanatar and Ceperley 1989)",
+  "bar_energy": -0.031825,
+  "bar_sigma": 4.9999999999999996e-06,
+  "bar_reference": "B. Tanatar & D. M. Ceperley, Ground state of the two-dimensional electron gas, Phys. Rev. B 39, 5005 (1989), doi:10.1103/PhysRevB.39.5005",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
+ },
+ "heg-square_57_P_57_0_40": {
+  "instance": "HEG2D/square_57_P_57_0_40",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.02436000 (VMC, Tanatar and Ceperley 1989)",
+  "bar_energy": -0.02436,
+  "bar_sigma": 4.9999999999999996e-06,
+  "bar_reference": "B. Tanatar & D. M. Ceperley, Ground state of the two-dimensional electron gas, Phys. Rev. B 39, 5005 (1989), doi:10.1103/PhysRevB.39.5005",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
+ },
+ "heg-square_69_P_69_0_20": {
+  "instance": "HEG2D/square_69_P_69_0_20",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.04608500 (VMC, Tanatar and Ceperley 1989)",
+  "bar_energy": -0.046085,
+  "bar_sigma": 4.9999999999999996e-06,
+  "bar_reference": "B. Tanatar & D. M. Ceperley, Ground state of the two-dimensional electron gas, Phys. Rev. B 39, 5005 (1989), doi:10.1103/PhysRevB.39.5005",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
+ },
+ "heg-square_69_P_69_0_30": {
+  "instance": "HEG2D/square_69_P_69_0_30",
+  "state": "heg/nbf.py:build",
+  "method": "neural-backflow",
+  "label": "Neural backflow, VMC",
+  "bar": "-0.03185250 (VMC, Tanatar and Ceperley 1989)",
+  "bar_energy": -0.0318525,
+  "bar_sigma": 4e-06,
+  "bar_reference": "B. Tanatar & D. M. Ceperley, Ground state of the two-dimensional electron gas, Phys. Rev. B 39, 5005 (1989), doi:10.1103/PhysRevB.39.5005",
+  "system": "Neural Slater-Jastrow-backflow (QMBL agent)"
  }
 }

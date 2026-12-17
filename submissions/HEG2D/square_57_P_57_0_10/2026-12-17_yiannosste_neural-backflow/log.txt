@@ -1,0 +1,85 @@
+# last training run (python heg/train.py)
+N=57 dim=2 L=133.8173 params=741
+it    0 E -4.941514 var 0.01653 acc 0.50 21s
+it   10 E -4.859428 var 0.00556 acc 0.50 116s
+it   20 E -4.825174 var 0.00301 acc 0.50 246s
+it   30 E -4.813673 var 0.00185 acc 0.50 375s
+it   40 E -4.811270 var 0.00147 acc 0.51 505s
+it   50 E -4.811017 var 0.00143 acc 0.50 634s
+it   60 E -4.810498 var 0.00125 acc 0.49 764s
+it   70 E -4.811441 var 0.00116 acc 0.50 894s
+it   80 E -4.812180 var 0.00100 acc 0.50 1023s
+it   90 E -4.812824 var 0.00089 acc 0.51 1153s
+it  100 E -4.813457 var 0.00083 acc 0.49 1282s
+it  110 E -4.814690 var 0.00086 acc 0.50 1412s
+it  120 E -4.816032 var 0.00078 acc 0.50 1541s
+it  130 E -4.815835 var 0.00081 acc 0.50 1671s
+it  140 E -4.816792 var 0.00078 acc 0.50 1801s
+it  150 E -4.817856 var 0.00072 acc 0.50 1930s
+it  160 E -4.817271 var 0.00069 acc 0.50 2060s
+it  170 E -4.818200 var 0.00066 acc 0.50 2189s
+it  180 E -4.818786 var 0.00062 acc 0.50 2319s
+it  190 E -4.818455 var 0.00060 acc 0.51 2449s
+it  200 E -4.818352 var 0.00057 acc 0.51 2578s
+it  210 E -4.819070 var 0.00053 acc 0.50 2707s
+it  220 E -4.819235 var 0.00055 acc 0.51 2837s
+it  230 E -4.819552 var 0.00058 acc 0.50 2967s
+it  240 E -4.819689 var 0.00057 acc 0.50 3096s
+it  250 E -4.819167 var 0.00051 acc 0.51 3227s
+it  260 E -4.820151 var 0.00050 acc 0.50 3358s
+it  270 E -4.819514 var 0.00048 acc 0.50 3489s
+it  280 E -4.819854 var 0.00049 acc 0.49 3620s
+it  290 E -4.820028 var 0.00055 acc 0.50 3751s
+it  300 E -4.819466 var 0.00049 acc 0.51 3878s
+it  310 E -4.820027 var 0.00050 acc 0.50 4002s
+it  320 E -4.820881 var 0.00047 acc 0.50 4133s
+it  330 E -4.819646 var 0.00050 acc 0.49 4263s
+it  340 E -4.819195 var 0.00046 acc 0.49 4393s
+it  350 E -4.819535 var 0.00048 acc 0.51 4525s
+it  360 E -4.819261 var 0.00046 acc 0.51 4655s
+it  370 E -4.819166 var 0.00047 acc 0.50 4780s
+it  380 E -4.818916 var 0.00046 acc 0.50 4905s
+it  390 E -4.819390 var 0.00049 acc 0.49 5032s
+it  400 E -4.820168 var 0.00044 acc 0.50 5156s
+it  410 E -4.819966 var 0.00047 acc 0.48 5254s
+it  420 E -4.819832 var 0.00046 acc 0.49 5351s
+it  430 E -4.820881 var 0.00045 acc 0.50 5449s
+it  440 E -4.820138 var 0.00042 acc 0.51 5547s
+it  450 E -4.820064 var 0.00047 acc 0.50 5645s
+it  460 E -4.819918 var 0.00042 acc 0.50 5743s
+it  470 E -4.820227 var 0.00046 acc 0.50 5841s
+it  480 E -4.820333 var 0.00042 acc 0.51 5938s
+it  490 E -4.820845 var 0.00046 acc 0.51 6036s
+it  500 E -4.820267 var 0.00042 acc 0.50 6134s
+it  510 E -4.820015 var 0.00044 acc 0.49 6232s
+it  520 E -4.820188 var 0.00047 acc 0.49 6330s
+it  530 E -4.819941 var 0.00043 acc 0.50 6428s
+it  540 E -4.819860 var 0.00044 acc 0.51 6525s
+it  550 E -4.820356 var 0.00042 acc 0.50 6625s
+it  560 E -4.819643 var 0.00043 acc 0.50 6724s
+it  570 E -4.819763 var 0.00047 acc 0.51 6824s
+it  580 E -4.820202 var 0.00045 acc 0.51 6923s
+it  590 E -4.819804 var 0.00044 acc 0.51 7023s
+it  599 E -4.819682 var 0.00041 acc 0.50 7113s
+{"energy_total": -4.820090785954826, "sigma_total": 7.517269106071675e-05, "blocks": 150, "chains": 2048}
+exit 0
+
+# measurement by the training code after training (measure.json)
+{"energy_total": -4.820090785954826, "sigma_total": 7.517269106071675e-05, "blocks": 150, "chains": 2048}
+
+# op_verify.py score, seed 1: E/electron -0.08456095 +- 2.2e-06, status pass, qualified True, 65536 samples, 30.9 min
+
+# op_verify.py score, seed 2: E/electron -0.08456270 +- 2.3e-06, status pass, qualified True, 65536 samples, 16.7 min
+
+# op_verify.py combine
+{"instance_id": "HEG2D/square_57_P_57_0_10", "verifier": "op-verify 1 (qrec_verify v1.12)", "second_sampler": true, "agreement_sigmas": 0.5488814300812015, "energy_per_site": -0.08456177558789407, "sigma_per_site": 1.5947551260977978e-06, "energy_total": -4.820021208509962, "sigma_total": 9.090104218757448e-05, "gap": -0.00788767089265876, "new_record": true, "verified": true, "claim_ready": true}
+
+# op_verify.py logpsi-check (16 random configurations, configs.npz)
+{
+ "n": 16,
+ "max_abs_dlog_abs": 9.094947017729282e-13,
+ "max_abs_dphase": 0.0,
+ "pass": true,
+ "framework": "jax",
+ "isolation": "child process without namespaces (QMBL_CHILD_SANDBOX=0)"
+}

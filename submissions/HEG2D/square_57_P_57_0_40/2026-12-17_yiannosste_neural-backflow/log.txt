@@ -1,0 +1,45 @@
+# last training run (python heg/train.py)
+N=57 dim=2 L=535.2693 params=741
+it    0 E -1.351632 var 0.00038 acc 0.51 23s
+it   10 E -1.366965 var 0.00019 acc 0.49 115s
+it   20 E -1.375999 var 0.00010 acc 0.50 212s
+it   30 E -1.381546 var 0.00006 acc 0.50 310s
+it   40 E -1.384735 var 0.00004 acc 0.50 408s
+it   50 E -1.386578 var 0.00003 acc 0.50 505s
+it   60 E -1.387665 var 0.00003 acc 0.49 603s
+it   70 E -1.388240 var 0.00003 acc 0.49 701s
+it   80 E -1.388675 var 0.00003 acc 0.51 798s
+it   90 E -1.388989 var 0.00003 acc 0.50 896s
+it  100 E -1.389084 var 0.00003 acc 0.49 994s
+it  110 E -1.389267 var 0.00003 acc 0.51 1091s
+it  120 E -1.389277 var 0.00002 acc 0.50 1189s
+it  130 E -1.389372 var 0.00003 acc 0.50 1287s
+it  140 E -1.389360 var 0.00002 acc 0.50 1384s
+it  150 E -1.389392 var 0.00002 acc 0.51 1482s
+it  160 E -1.389417 var 0.00002 acc 0.50 1580s
+it  170 E -1.389582 var 0.00002 acc 0.50 1678s
+it  180 E -1.389445 var 0.00002 acc 0.50 1775s
+it  190 E -1.389569 var 0.00002 acc 0.50 1874s
+it  199 E -1.389687 var 0.00002 acc 0.51 1962s
+{"energy_total": -1.3897488741781157, "sigma_total": 1.4605171846846037e-05, "blocks": 150, "chains": 2048}
+exit 0
+
+# measurement by the training code after training (measure.json)
+{"energy_total": -1.3897488741781157, "sigma_total": 1.4605171846846037e-05, "blocks": 150, "chains": 2048}
+
+# op_verify.py score, seed 1: E/electron -0.02438115 +- 8.1e-07, status warn, qualified True, 65536 samples, 30.5 min
+
+# op_verify.py score, seed 2: E/electron -0.02438087 +- 7.9e-07, status warn, qualified True, 65536 samples, 17.0 min
+
+# op_verify.py combine
+{"instance_id": "HEG2D/square_57_P_57_0_40", "verifier": "op-verify 1 (qrec_verify v1.12)", "second_sampler": true, "agreement_sigmas": 0.24479311201251952, "energy_per_site": -0.024381004517482777, "sigma_per_site": 5.662105037781261e-07, "energy_total": -1.3897172574965182, "sigma_total": 3.227399871535319e-05, "gap": -0.0008622544122650628, "new_record": true, "verified": true, "claim_ready": true}
+
+# op_verify.py logpsi-check (16 random configurations, configs.npz)
+{
+ "n": 16,
+ "max_abs_dlog_abs": 3.637978807091713e-12,
+ "max_abs_dphase": 0.0,
+ "pass": true,
+ "framework": "jax",
+ "isolation": "child process without namespaces (QMBL_CHILD_SANDBOX=0)"
+}

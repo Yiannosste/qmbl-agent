@@ -16,7 +16,7 @@ for run, e in E.items():
         continue
     source = e["bar"][e["bar"].index(" (") + 2:-1]
     rows.append((e["instance"], ent["energy_per_site"], ent["sigma_per_site"], e["bar_energy"], e["bar_sigma"],
-                 source, "GCNN, VMC", "2 seeds: " + ", ".join(x["status"] for x in sorted(ent["measurements"], key=lambda x: x["seed"]))))
+                 source, e.get("label", "GCNN, VMC"), "2 seeds: " + ", ".join(x["status"] for x in sorted(ent["measurements"], key=lambda x: x["seed"]))))
 for f in sorted(glob.glob(REPO + "results/*/summary.json")):
     d = json.load(open(f))
     if d.get("status") != "record":
@@ -27,7 +27,8 @@ for f in sorted(glob.glob(REPO + "results/*/summary.json")):
 
 
 def fmt(e, s):
-    return f"{e:.6f}" + (f" ± {s:.0e}" if s else "")
+    d = 8 if abs(e) < 0.1 else 6                   # electron gas energies per electron are small
+    return f"{e:.{d}f}" + (f" ± {s:.0e}" if s else "")
 
 
 out = ["| Instance | Energy per site | Energy to beat | Gain | Bar from | Method | Verifier |",

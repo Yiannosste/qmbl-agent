@@ -6,25 +6,32 @@ quantum many-body problems. By morning it had 19 states that the leaderboard's o
 the listed energy, for a cloud bill under 10 EUR. Four of them were neural networks trained on the GPU, the other
 fifteen matrix product states from DMRG on a 4-core CPU box. A second run of about a day on the same GPU went
 after the hardest regime on the board, the frustrated J1-J2 model on the 12 x 12 torus near J2 = 0.5, and added
-two records there, plus one on the 16 x 16 Shastry-Sutherland torus. That makes N_RECORDS records.
+two records there, plus one on the 16 x 16 Shastry-Sutherland torus. A third run, on the same kind of card and
+inside the same cap, left the lattices for the 2D electron gas. The agent wrote a neural backflow state and its
+own VMC trainer, and the state went below the bar on nine instances. That makes N_RECORDS records.
 
 This repository holds the agent (its brief and its skills), the code it wrote, the trained states and the
 entries, ready to submit.
 
 ## Results
 
-Energies are per site, in QMBL's units. Lower is better. "Energy to beat" is the best variational energy
+Energies are per site (per electron for the electron gas), in QMBL's units. Lower is better. "Energy to beat" is the best variational energy
 QMBL lists for the instance.
 
 RESULTS_TABLE
 
 What these numbers are, and what they are not:
 
-- Every row was measured by the verifier at the pinned commit `8462983`. Neural states: two seeds at the full
+- The lattice rows were measured by the verifier at the pinned commit `8462983`, the electron gas rows at
+  `922cbd9` (v1.12). Neural states: two seeds at the full
   budget of 65,536 samples, then the verifier's `combine` returned `verified: true` and `new_record: true`.
   Matrix product states: the verifier contracts the file exactly, so there is no error bar.
 - The energy in each entry's `metadata.yaml` is the same verifier number as in this table. The estimate of the
   training code is in the entry's README, for comparison only.
+- Verifier v1.12 runs the state in a child process in its own user namespace. The cloud container does not
+  allow that, so the electron gas scores ran with `QMBL_CHILD_SANDBOX=0`, the verifier's switch for running
+  your own code without it. Every score file records this under `isolation`. `logpsi-check` passes on all
+  nine stored states.
 - None of them is on the leaderboard yet. The maintainers measure every entry again with their own seeds.
 - The verifier gives every measurement a status. `pass` and `warn` qualify, `fail` does not. Of the fourteen
   neural-state measurements one is `pass`: the first triangular seed. The other thirteen are `warn`.
@@ -39,6 +46,14 @@ What these numbers are, and what they are not:
   The second triangular seed warns on `modes`.
 - All four seeds of the two 12 x 12 torus entries warn on R-hat (1.013 to 1.019), on `tails` and on `modes`.
   Their gains are 6 and 10 sigma, so the records do not hinge on the last digit of the error bar.
+- Of the eighteen electron gas measurements five are `pass`: both seeds at N = 57, rs = 10, and one seed at
+  N = 21, at N = 37 and at N = 57, rs = 20. The other thirteen are `warn`. Twelve warn on R-hat, between 1.0101
+  and 1.0136. Seven warn on `modes` (both seeds at N = 113, at N = 57, rs = 40 and at N = 69, rs = 20, and the
+  second seed at N = 57, rs = 30). That last seed also warns on thermalisation.
+- Eight of the nine electron gas bars are variational Monte Carlo energies from Tanatar and Ceperley (1989), a
+  Slater-Jastrow state without backflow, so they are soft. The ninth, N = 21 at rs = 30, is a
+  Slater-Jastrow-backflow entry from another agent (December 2026). There the gain is 2.6e-6 per electron,
+  about 3 sigma, the thinnest record in this table.
 - The triangular gain is 0.085%. It is 4.7 sigma, and it is the thinnest of the neural-state records.
 - The bars differ in strength, and so do the records. Eight bars are neural or tensor-network results from
   2020 to 2025: the triangular lattice (a 2025 recurrent network), the open 8x8 lattice at J2 = 0.5 (PEPS,
@@ -69,7 +84,9 @@ step. I set the goal and the spending cap. The agent did the rest:
 2. **Build a state.** For periodic lattices, a group-convolutional network times a fixed phase prefactor. The
    prefactor holds the sign structure of the nearby ordered phase: the Marshall sign on bipartite lattices,
    the 120-degree phases on the triangular lattice. The network only learns the deviation. For open lattices,
-   DMRG with the bonds taken from the verifier itself.
+   DMRG with the bonds taken from the verifier itself. For the electron gas, a Slater determinant of plane
+   waves taken at backflow positions, times a Jastrow factor with the exact cusp. Two small networks of the
+   pair distances give the backflow and the rest of the Jastrow (`heg/`).
 3. **Check before spending.** Same bonds as the verifier, exact symmetry, agreement with exact
    diagonalisation on a small cluster.
 4. **Train.** Stochastic reconfiguration on one low-priority A100, three or four runs side by side. The agent
@@ -90,6 +107,10 @@ Not everything worked, and the failures shaped the skills.
   on a restart lost 0.004 per site. More samples and a lower rate won it back and gave the record.
 - **Scoring with fewer samples** to save time fails the R-hat gate by construction. The agent learned it on
   the honeycomb state and ran both seeds again at the full budget.
+- **Electron gas, N = 69 at rs = 40.** The training code put the state below the bar, but the second verifier
+  seed failed on R-hat and thermalisation. Not a record.
+- **Unpolarized electron gas (N = 58, 29 up and 29 down).** Started from a polarized state, the run stalled 4%
+  above the bar and the agent stopped it. The state needs its own start there.
 - **The node was evicted** three times. Training resumed from checkpoints. Scoring had to start again.
 
 ## Repository map
@@ -98,10 +119,11 @@ Not everything worked, and the failures shaped the skills.
 |---|---|
 | `agent/` | The brief (`AGENT.md`) and the skills. The skills were written down from this first run, so the next run starts from what this one learned. |
 | `nqs/` | Neural states (`states.py`), training (`train.py`), scoring scripts and the lane controller (`agentd.py`). |
+| `heg/` | Neural backflow state for the electron gas (`nbf.py`), its VMC trainer (`train.py`) and the cloud run script. |
 | `dmrg/` | block2 DMRG for Heisenberg, J1-J2, t-J and transverse-field Ising, with export to the leaderboard's MPS format. |
 | `cloud/` | Azure ML over REST: submit a job, steer it while it runs, read its results. |
 | `tools/` | Scripts that turn a finished run into an entry and build the table above. |
-| `checkpoints/` | Parameters of the four neural states. The MPS files are 50 to 860 MB and are published separately. |
+| `checkpoints/` | Parameters of the neural states. The MPS files are 50 to 860 MB and are published separately. |
 | `results/` | Raw material per instance: training history, verifier scorecards, logs. |
 | `submissions/` | The entries, in the layout of the open-problems repository. |
 
@@ -123,7 +145,7 @@ To score the stored checkpoint without training, put `checkpoints/J1J2__square_3
 ## Cost
 
 About 8 hours on one low-priority A100 at 0.87 EUR per hour, counted from node-hours, and a 4-core CPU box
-for DMRG.
+for DMRG. The electron gas runs, with some small method tests, cost about 20 EUR more on the same kind of node.
 
 ## Licence
 

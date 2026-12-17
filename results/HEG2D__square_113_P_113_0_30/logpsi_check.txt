@@ -1,0 +1,8 @@
+{
+ "n": 16,
+ "max_abs_dlog_abs": 7.275957614183426e-12,
+ "max_abs_dphase": 0.0,
+ "pass": true,
+ "framework": "jax",
+ "isolation": "child process without namespaces (QMBL_CHILD_SANDBOX=0)"
+}
