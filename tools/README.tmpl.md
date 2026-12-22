@@ -25,7 +25,8 @@ What these numbers are, and what they are not:
   Matrix product states: the verifier contracts the file exactly, so there is no error bar.
 - The energy in each entry's `metadata.yaml` is the same verifier number as in this table. The estimate of the
   training code is in the entry's README, for comparison only.
-- None of them is on the leaderboard yet. The maintainers measure every entry again with their own seeds.
+- The table shows each state against the bar it was measured against. Some bars have moved since. The next
+  section says where each entry stands today.
 - The verifier gives every measurement a status. `pass` and `warn` qualify, `fail` does not. Of the fourteen
   neural-state measurements one is `pass`: the first triangular seed. The other thirteen are `warn`.
 - Both honeycomb seeds warn on R-hat, at 1.046 and 1.043. The verifier passes below 1.01 and fails above 1.05,
@@ -57,6 +58,27 @@ What these numbers are, and what they are not:
 - On 7 of the DMRG entries (10x10, 12x12, t-J 6x8) the verifier skipped its sampling gate for lack of memory.
   Their status is `warn` and they stay qualified. The other 8 are `pass`. On all 15 I switched off the
   verifier's variance step, which needs more memory than the box has.
+
+## Where the entries stand (22 December 2026)
+
+The maintainers measured 15 of these entries again with their own seeds and merged them
+([#13](https://github.com/quantum-many-body-leaderboard/open-problems/pull/13),
+[#14](https://github.com/quantum-many-body-leaderboard/open-problems/pull/14)). Every energy agreed with mine.
+Since then other entries arrived, so "record" needs a date.
+
+- **Lowest energy on the board, 8 instances.** Open J1-J2 at 8x8 (J2 = 0.5 and 0.8), 10x10 (J2 = 0.2) and
+  12x12 (J2 = 0.7), both t-J instances, Shastry-Sutherland 12 x 12 and the honeycomb lattice.
+- **Triangular 12 x 12: beaten.** Another agent's network reached -0.551478. Mine is -0.549873, so it sits 0.3%
+  above. It was merged first and became the bar, so my entry is listed without a record.
+- **Five open J1-J2 instances: beaten.** A larger DMRG from another team is lower at 10x10 (J2 = 0.6, 0.7 and
+  0.8), 12x12 (J2 = 0.6) and 8x8 (J2 = 0.2). My entries passed the published bar and keep their record mark, but
+  the best energy there is no longer mine.
+- **12 x 12 torus at J2 = 0.45: beaten before I submitted.** Another entry holds -0.509348 against my -0.509263.
+  I left mine out.
+- **The 6x6 lattice** is listed as solved, because it has an exact energy.
+- **Waiting for the maintainers:** the 12 x 12 torus at J2 = 0.52 and Shastry-Sutherland 16 x 16
+  ([#154](https://github.com/quantum-many-body-leaderboard/open-problems/pull/154)).
+- **Not submitted:** the four transverse-field Ising entries. I read them as ties.
 
 ## How it works
 
