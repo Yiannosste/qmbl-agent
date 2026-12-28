@@ -1,0 +1,12 @@
+Phase 2 protocol (version 1) frozen 2026-12-25T14:14:22Z, before any run of the hidden test of Phase 1
+SHA-256 of the files Phase 2 adds:
+c5a82a8cb0a26e3a3977cc69c1f6bee2cdd95f5733ce6f4d14778652074c1eb1  PHASE2.md
+0fb4fb6016c0be3a1d8cd3e87a8b8f94579f94e1122a5f4fbef151d21b08f33b  p2_start.py
+b546cb14aeb479ca99a5e092c995cd3db2316adf8cc463dcc0fdae3c2d6d73c2  jobs/q5_phase2.txt
+2799f328de4a28e905f116bf0f0b50395a5d0fcd5466db3988dd0af3fc3ced9d  jobs/q6_phase2_long.txt
+SHA-256 of the frozen files of Phase 1 that it calls (unchanged, as in FREEZE_v1.txt):
+70c091d6e6b0961f883316b7c6451f7af38d87d0ea124298760f191c68c6150a  judge.py
+655ca65f227b9aab100cf48d0a33791052a3255db983ef5588ffcded38dd7fd4  h3.py
+fd8990f3adad64db01655267b804ecedef653ea75a71fd2c72454caf42ba0cf5  analyze.py
+65468e16317e75ae4693ca5aa3d1b352f86bfb47ad331c48703eb75d3a7c31b2  fitness2.py
+568c078840d667a4993ad945309c360860f13373357ed8dc6444da59b956bd8f  base.py
