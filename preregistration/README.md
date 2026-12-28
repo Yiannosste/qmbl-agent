@@ -1,0 +1,44 @@
+# Preregistration: a held-out gate for a self-improving agent
+
+This folder fixes, before I read the results, how I test one claim. An agent that improves its own method on a
+small lattice, where the exact energy is cheap, can overfit to that lattice. A check on larger lattices that
+the agent never scores on should prevent it.
+
+## What is here
+
+| File | What it is |
+| --- | --- |
+| `FREEZE_v1.txt` | SHA-256 of the protocol of Phase 1 and of every script and job list it uses. |
+| `MANIFEST.sha256` | The same hashes in the format of `sha256sum -c`, with the hash of `FREEZE_v1.txt`. |
+| `FREEZE_p2.txt` | SHA-256 of the protocol of Phase 2 and of the files it adds. |
+
+The scripts and job lists named in these lists are not in this folder yet. They come with the paper, and
+their hashes are fixed here.
+
+## Timeline (UTC)
+
+- 2026-12-24 23:11:49. Protocol of Phase 1 frozen. None of the 12 searches had started.
+- 2026-12-24 23:20:56. Copy of the frozen files written to the cloud bucket of the project.
+- 2026-12-25 02:15. The 12 searches start on one GPU. The hidden test is queued behind them and starts by
+  itself when they end.
+- 2026-12-25 14:14:22. Protocol of Phase 2 frozen. The searches were running. No file written by a model had
+  run on a hidden lattice.
+- 2026-12-25 18:01:02. Copy of the Phase 2 files written to the bucket.
+- 2026-12-28. This commit. By now the hidden test has most likely run. I have not opened any of its results.
+  The last thing I read from the runs was the search logs on 25 December at 17:56, with 5 of 12 searches
+  finished.
+
+## What this proves and what it does not
+
+A hash on my own disk proves nothing by itself. Two things date the freeze. The bucket: Google sets the
+creation time of each object and I cannot change it. The bucket is private, and I can show it on request.
+And this commit: it makes the hashes public before I read the results.
+
+It is weaker than a commit made on 24 December would have been. The public record starts today.
+
+## How to check a file
+
+```
+sha256sum PROTOCOL.md        # compare with the line in FREEZE_v1.txt
+sha256sum -c MANIFEST.sha256 # with all the listed files in one folder
+```
