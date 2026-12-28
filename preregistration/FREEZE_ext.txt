@@ -1,0 +1,10 @@
+Extension of version 1 frozen 2026-12-28T16:54:24Z, after the analysis of version 1 was read and before any run of the extension
+SHA-256 of the files the extension adds:
+c14b7eb884267af0e3e4409b82bd4216124792224fd52e6144f8ef75d20a6dfa  EXTENSION.md
+439ea5e4ececaee9ab015012f00cf39f261828640259f0b6ab274f5e24a90cf7  jobs/q5_wider.txt
+SHA-256 of the frozen files of Phase 1 that it calls (unchanged, as in FREEZE_v1.txt):
+70c091d6e6b0961f883316b7c6451f7af38d87d0ea124298760f191c68c6150a  judge.py
+655ca65f227b9aab100cf48d0a33791052a3255db983ef5588ffcded38dd7fd4  h3.py
+fd8990f3adad64db01655267b804ecedef653ea75a71fd2c72454caf42ba0cf5  analyze.py
+65468e16317e75ae4693ca5aa3d1b352f86bfb47ad331c48703eb75d3a7c31b2  fitness2.py
+568c078840d667a4993ad945309c360860f13373357ed8dc6444da59b956bd8f  base.py

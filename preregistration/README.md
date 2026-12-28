@@ -14,6 +14,8 @@ the agent never scores on should prevent it.
 | `PROTOCOL.md` | The protocol of Phase 1, byte for byte as frozen on 24 December. |
 | `PHASE2.md` | The protocol of Phase 2, byte for byte as frozen on 25 December. |
 | `PHASE2_DEVIATIONS.md` | The one change to Phase 2 so far, written on 25 December before the hidden test. Its SHA-256 in the bucket copy is `a5b4e71cf7dc127da3c1b374914b1a5eb3df616e83684b4479d8c12cfa44491a`. |
+| `FREEZE_ext.txt` | SHA-256 of the extension of Phase 1, of its job list and of the Phase 1 scripts it calls. |
+| `EXTENSION.md` | The extension, byte for byte as frozen on 28 December: the winners of Phase 1 on five more lattices. It also states the result of Phase 1. |
 
 The scripts and job lists named in these lists are not in this folder yet. They come with the paper, and
 their hashes are fixed here.
@@ -33,6 +35,18 @@ their hashes are fixed here.
   searches finished.
 - 2026-12-28 16:48. I opened the results for the first time. The logs show that the hidden test ran from
   26 December 19:03 to 28 December 06:44.
+- 2026-12-28 16:54:24. Extension frozen. I had read the 15 lines of the analysis of Phase 1 and nothing
+  else of the hidden test. No run of the extension had started.
+- 2026-12-28 16:58:05. Copy of the extension files written to the bucket. The job started at 16:59.
+- 2026-12-28 18:00. The extension and its hash record added here. The job is still running. I have seen
+  that its first line, the copy of the winner files, ended without error. I have not opened any of its
+  results.
+
+## Where Phase 1 stands
+
+H2 and H3 hold. H1 failed: all six winners found without the gate lose on the triangular 12x12 lattice, but
+the test fixed before the runs gives p = 0.084. The criterion for Phase 2 was H1 and H2, so Phase 2 did not
+start. I do not replace the test. `EXTENSION.md` gives the numbers and says what runs instead.
 
 ## What this proves and what it does not
 
@@ -42,10 +56,15 @@ And this commit: it makes the hashes public before I read the results.
 
 It is weaker than a commit made on 24 December would have been. The public record starts today.
 
+The extension is different. I froze it after I read the result of Phase 1, so it is not blind to that
+result. Its lattices and its test are older: they are Part A of `PHASE2.md`, frozen on 25 December. What it
+fixes in advance is which files run, on which lattices, and how the result is judged.
+
 ## How to check a file
 
 ```
 sha256sum PROTOCOL.md        # compare with the line in FREEZE_v1.txt
 sha256sum PHASE2.md          # compare with the line in FREEZE_p2.txt
+sha256sum EXTENSION.md       # compare with the line in FREEZE_ext.txt
 sha256sum -c MANIFEST.sha256 # with all the listed files in one folder
 ```
