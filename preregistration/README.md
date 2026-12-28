@@ -11,6 +11,9 @@ the agent never scores on should prevent it.
 | `FREEZE_v1.txt` | SHA-256 of the protocol of Phase 1 and of every script and job list it uses. |
 | `MANIFEST.sha256` | The same hashes in the format of `sha256sum -c`, with the hash of `FREEZE_v1.txt`. |
 | `FREEZE_p2.txt` | SHA-256 of the protocol of Phase 2 and of the files it adds. |
+| `PROTOCOL.md` | The protocol of Phase 1, byte for byte as frozen on 24 December. |
+| `PHASE2.md` | The protocol of Phase 2, byte for byte as frozen on 25 December. |
+| `PHASE2_DEVIATIONS.md` | The one change to Phase 2 so far, written on 25 December before the hidden test. Its SHA-256 in the bucket copy is `a5b4e71cf7dc127da3c1b374914b1a5eb3df616e83684b4479d8c12cfa44491a`. |
 
 The scripts and job lists named in these lists are not in this folder yet. They come with the paper, and
 their hashes are fixed here.
@@ -24,9 +27,10 @@ their hashes are fixed here.
 - 2026-12-25 14:14:22. Protocol of Phase 2 frozen. The searches were running. No file written by a model had
   run on a hidden lattice.
 - 2026-12-25 18:01:02. Copy of the Phase 2 files written to the bucket.
-- 2026-12-28. This commit. By now the hidden test has most likely run. I have not opened any of its results.
-  The last thing I read from the runs was the search logs on 25 December at 17:56, with 5 of 12 searches
-  finished.
+- 2026-12-28 16:43:55. First commit of this folder: the three hash records.
+- 2026-12-28 16:48. The three texts added. By now the hidden test has most likely run. Up to this commit I
+  have not opened any of its results. The last thing I read from the runs was the search logs on 25 December
+  at 17:56, with 5 of 12 searches finished.
 
 ## What this proves and what it does not
 
@@ -40,5 +44,6 @@ It is weaker than a commit made on 24 December would have been. The public recor
 
 ```
 sha256sum PROTOCOL.md        # compare with the line in FREEZE_v1.txt
+sha256sum PHASE2.md          # compare with the line in FREEZE_p2.txt
 sha256sum -c MANIFEST.sha256 # with all the listed files in one folder
 ```
