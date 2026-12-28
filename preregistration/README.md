@@ -28,9 +28,11 @@ their hashes are fixed here.
   run on a hidden lattice.
 - 2026-12-25 18:01:02. Copy of the Phase 2 files written to the bucket.
 - 2026-12-28 16:43:55. First commit of this folder: the three hash records.
-- 2026-12-28 16:48. The three texts added. By now the hidden test has most likely run. Up to this commit I
-  have not opened any of its results. The last thing I read from the runs was the search logs on 25 December
-  at 17:56, with 5 of 12 searches finished.
+- 2026-12-28 16:47:33. The three texts added. Up to this commit I had not opened any result of the hidden
+  test. The last thing I had read from the runs was the search logs on 25 December at 17:56, with 5 of 12
+  searches finished.
+- 2026-12-28 16:48. I opened the results for the first time. The logs show that the hidden test ran from
+  26 December 19:03 to 28 December 06:44.
 
 ## What this proves and what it does not
 
