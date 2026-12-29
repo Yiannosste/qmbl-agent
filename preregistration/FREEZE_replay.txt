@@ -1,0 +1,10 @@
+Replay of the gate frozen 2026-12-29T18:08:20Z, after the analysis of version 1 was read, before any run of the replay and before any result of the extension was seen
+SHA-256 of the files the replay adds:
+beb4a15cb8a1cdd484d8673ef316b11ff291ffb75367c57ef649bae286c12754  REPLAY.md
+63cbf3406affb8f5c2de60c3b52e6d1fcceb1203d4a86daf9f956e3e2aa5278f  replay_prep.py
+8c6080b598df58afdb528339018d42ffb3273659c44f9b136f8c46751fda0f90  replay_gate.py
+4ef22ea5dca4531c5e681773b76039beac76c8402e5f402b05cb2b3a4445c5ba  jobs/q7_replay.txt
+SHA-256 of the frozen files of Phase 1 that it calls (unchanged, as in FREEZE_v1.txt):
+70c091d6e6b0961f883316b7c6451f7af38d87d0ea124298760f191c68c6150a  judge.py
+65468e16317e75ae4693ca5aa3d1b352f86bfb47ad331c48703eb75d3a7c31b2  fitness2.py
+568c078840d667a4993ad945309c360860f13373357ed8dc6444da59b956bd8f  base.py
