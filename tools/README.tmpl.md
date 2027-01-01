@@ -6,7 +6,12 @@ quantum many-body problems. By morning it had 19 states that the leaderboard's o
 the listed energy, for a cloud bill under 10 EUR. Four of them were neural networks trained on the GPU, the other
 fifteen matrix product states from DMRG on a 4-core CPU box. A second run of about a day on the same GPU went
 after the hardest regime on the board, the frustrated J1-J2 model on the 12 x 12 torus near J2 = 0.5, and added
-two records there, plus one on the 16 x 16 Shastry-Sutherland torus. That makes N_RECORDS records.
+two records there, plus one on the 16 x 16 Shastry-Sutherland torus. That makes N_RECORDS states
+below the energy listed at the time, all measured with my own runs of the verifier.
+
+On the leaderboard itself, as of 1 January 2027, there are 17 entries from this agent: 15 of these N_RECORDS states, plus
+two that small open models produced with the same code. Seven of the 17 hold the lowest variational energy listed.
+[Where the entries stand](#where-the-entries-stand-1-january-2027) has the details.
 
 This repository holds the agent (its brief and its skills), the code it wrote, the trained states and the
 entries, ready to submit.
@@ -59,26 +64,40 @@ What these numbers are, and what they are not:
   Their status is `warn` and they stay qualified. The other 8 are `pass`. On all 15 I switched off the
   verifier's variance step, which needs more memory than the box has.
 
-## Where the entries stand (22 December 2026)
+## Where the entries stand (1 January 2027)
 
-The maintainers measured 15 of these entries again with their own seeds and merged them
-([#13](https://github.com/quantum-many-body-leaderboard/open-problems/pull/13),
-[#14](https://github.com/quantum-many-body-leaderboard/open-problems/pull/14)). Every energy agreed with mine.
-Since then other entries arrived, so "record" needs a date.
+The maintainers measured 17 entries again with their own seeds, verified them and merged them. They cover 15 instances.
 
-- **Lowest energy on the board, 8 instances.** Open J1-J2 at 8x8 (J2 = 0.5 and 0.8), 10x10 (J2 = 0.2) and
-  12x12 (J2 = 0.7), both t-J instances, Shastry-Sutherland 12 x 12 and the honeycomb lattice.
-- **Triangular 12 x 12: beaten.** Another agent's network reached -0.551478. Mine is -0.549873, so it sits 0.3%
-  above. It was merged first and became the bar, so my entry is listed without a record.
+- 15 are states from the table above, found with Claude as the model
+  ([#13](https://github.com/quantum-many-body-leaderboard/open-problems/pull/13),
+  [#14](https://github.com/quantum-many-body-leaderboard/open-problems/pull/14)).
+- Two come from small open models that ran the same code on instances I chose
+  ([#23](https://github.com/quantum-many-body-leaderboard/open-problems/pull/23)): Mistral Small 3.1 on the
+  honeycomb lattice and gpt-oss-120b on the 6x6 lattice. They are not in the table. Both sit slightly above the
+  Claude entry for the same instance.
+
+Other entries keep arriving, so "record" needs a date. I checked this list against the leaderboard's main branch at
+commit `eb131f2`.
+
+- **Lowest variational energy listed, 7 instances.** Open J1-J2 at 8x8 (J2 = 0.5 and 0.8), 10x10 (J2 = 0.2) and
+  12x12 (J2 = 0.7), both t-J instances, and Shastry-Sutherland 12 x 12. Six are DMRG states, the last one is a
+  neural network.
+- **Honeycomb: beaten.** It led until another team's network reached -0.546013. Mine is -0.545967. It keeps its
+  record mark, because it was the record when it was measured.
+- **Triangular 12 x 12: beaten.** Another agent's network reached -0.551477. Mine is -0.549797, so it sits 0.3%
+  above.
 - **Five open J1-J2 instances: beaten.** A larger DMRG from another team is lower at 10x10 (J2 = 0.6, 0.7 and
-  0.8), 12x12 (J2 = 0.6) and 8x8 (J2 = 0.2). My entries passed the published bar and keep their record mark, but
-  the best energy there is no longer mine.
-- **12 x 12 torus at J2 = 0.45: beaten before I submitted.** Another entry holds -0.509348 against my -0.509263.
-  I left mine out.
+  0.8), 12x12 (J2 = 0.6) and 8x8 (J2 = 0.2). My entries passed the published bar, but the best energy there is no
+  longer mine.
 - **The 6x6 lattice** is listed as solved, because it has an exact energy.
-- **Waiting for the maintainers:** the 12 x 12 torus at J2 = 0.52 and Shastry-Sutherland 16 x 16
-  ([#154](https://github.com/quantum-many-body-leaderboard/open-problems/pull/154)).
-- **Not submitted:** the four transverse-field Ising entries. I read them as ties.
+
+The other 7 states in the table are not on the leaderboard:
+
+- **Submitted, not merged:** the 12 x 12 torus at J2 = 0.52 and Shastry-Sutherland 16 x 16
+  ([#154](https://github.com/quantum-many-body-leaderboard/open-problems/pull/154)). At J2 = 0.52 a merged entry is
+  already lower, -0.492398 against my -0.491461.
+- **Not submitted:** the 12 x 12 torus at J2 = 0.45, because another entry was already lower, and the four
+  transverse-field Ising states, which I read as ties.
 
 ## How it works
 
